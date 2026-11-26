@@ -1,44 +1,57 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/garden_plot.gd" id="1_plot"]
-[ext_resource type="Texture2D" path="res://assets/garden/plot.svg" id="2_base"]
+[ext_resource type="Texture2D" path="res://assets/garden/garden_01.png" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/garden/sprout.svg" id="3_sprout"]
 [ext_resource type="Texture2D" path="res://assets/garden/growing.svg" id="4_growing"]
 [ext_resource type="Texture2D" path="res://assets/garden/leafy.svg" id="5_leafy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plot"]
-size = Vector2(160, 84)
+size = Vector2(190, 156)
 
 [node name="GardenPlot" type="Area2D"]
 script = ExtResource("1_plot")
-max_distance = 150.0
+max_distance = 165.0
 
 [node name="Plot" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+scale = Vector2(0.36, 0.30)
 texture = ExtResource("2_base")
 
 [node name="Sprout" type="Sprite2D" parent="."]
-position = Vector2(0, -48)
-scale = Vector2(0.72, 0.72)
+position = Vector2(0, -22)
+scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_sprout")
 visible = false
 
 [node name="Growing" type="Sprite2D" parent="."]
-position = Vector2(0, -52)
-scale = Vector2(0.68, 0.68)
+position = Vector2(0, -24)
+scale = Vector2(0.48, 0.48)
 texture = ExtResource("4_growing")
 visible = false
 
 [node name="Leafy" type="Sprite2D" parent="."]
-position = Vector2(0, -58)
-scale = Vector2(0.66, 0.66)
+position = Vector2(0, -26)
+scale = Vector2(0.46, 0.46)
 texture = ExtResource("5_leafy")
 visible = false
 
 [node name="CropIcon" type="Sprite2D" parent="."]
-position = Vector2(0, -86)
-scale = Vector2(0.43, 0.43)
+position = Vector2(0, -14)
+scale = Vector2(0.24, 0.24)
 visible = false
 
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -100.0
+offset_top = 72.0
+offset_right = 100.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0.25, 0.35, 0.27, 1)
+theme_override_font_sizes/font_size = 17
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -30)
 shape = SubResource("RectangleShape2D_plot")

@@ -29,5 +29,20 @@ func set_highlight(active: bool) -> void:
 	modulate = Color(1.0, 1.0, 0.80) if active else Color.WHITE
 
 
+func contains_point(world_position: Vector2) -> bool:
+	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if shape_node == null or shape_node.shape == null:
+		return false
+	var local_position := shape_node.global_transform.affine_inverse() * world_position
+	var shape := shape_node.shape
+	if shape is RectangleShape2D:
+		var rectangle := shape as RectangleShape2D
+		return Rect2(-rectangle.size * 0.5, rectangle.size).has_point(local_position)
+	if shape is CircleShape2D:
+		var circle := shape as CircleShape2D
+		return local_position.length() <= circle.radius
+	return false
+
+
 func interact(actor: Node2D) -> void:
 	interacted.emit(actor)

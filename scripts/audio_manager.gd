@@ -49,6 +49,10 @@ func play_wrong() -> void:
 	_play_sfx(_wrong)
 
 
+func play_error() -> void:
+	_play_sfx(_wrong)
+
+
 func play_success() -> void:
 	_play_sfx(_success)
 

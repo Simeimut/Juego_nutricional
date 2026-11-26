@@ -7,19 +7,19 @@ content_margin_left = 14.0
 content_margin_top = 10.0
 content_margin_right = 14.0
 content_margin_bottom = 10.0
-bg_color = Color(1, 0.972549, 0.913725, 0.94)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.309804, 0.541176, 0.356863, 1)
+bg_color = Color(1, 1, 1, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.87, 0.80, 1)
 corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.18)
-shadow_size = 6
-shadow_offset = Vector2(0, 3)
+shadow_color = Color(0.152941, 0.25098, 0.176471, 0.14)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
 content_margin_left = 10.0
@@ -106,8 +106,8 @@ mouse_filter = 2
 layout_mode = 0
 offset_left = 18.0
 offset_top = 18.0
-offset_right = 470.0
-offset_bottom = 86.0
+offset_right = 450.0
+offset_bottom = 82.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
@@ -116,7 +116,7 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="BackButton" type="Button" parent="Root/TopBar/TopRow"]
-custom_minimum_size = Vector2(94, 46)
+custom_minimum_size = Vector2(88, 46)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -134,7 +134,7 @@ custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Aventura"
 vertical_alignment = 1
 
@@ -142,7 +142,7 @@ vertical_alignment = 1
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -210.0
+offset_left = -226.0
 offset_top = 18.0
 offset_right = -18.0
 offset_bottom = 78.0
@@ -234,16 +234,16 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -376.0
-offset_top = -118.0
+offset_left = -366.0
+offset_top = -104.0
 offset_right = -14.0
 offset_bottom = -14.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="LeftButton" type="Button" parent="Root/TouchControls"]
-custom_minimum_size = Vector2(78, 86)
+custom_minimum_size = Vector2(58, 74)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -257,7 +257,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_button")
 text = "Izq"
 
 [node name="RightButton" type="Button" parent="Root/TouchControls"]
-custom_minimum_size = Vector2(78, 86)
+custom_minimum_size = Vector2(58, 74)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -270,22 +270,37 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
 text = "Der"
 
-[node name="JumpButton" type="Button" parent="Root/TouchControls"]
-custom_minimum_size = Vector2(96, 86)
+[node name="UpButton" type="Button" parent="Root/TouchControls"]
+custom_minimum_size = Vector2(58, 74)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
-text = "Saltar"
+text = "Arriba"
+
+[node name="DownButton" type="Button" parent="Root/TouchControls"]
+custom_minimum_size = Vector2(58, 74)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+text = "Abajo"
 
 [node name="InteractButton" type="Button" parent="Root/TouchControls"]
-custom_minimum_size = Vector2(90, 86)
+custom_minimum_size = Vector2(72, 74)
+
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)

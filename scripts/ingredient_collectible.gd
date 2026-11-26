@@ -17,8 +17,15 @@ var _time: float = 0.0
 func _ready() -> void:
 	super._ready()
 	add_to_group("ingredient_collectibles")
-	if icon_texture != null:
-		icon_sprite.texture = icon_texture
+	var icon := ArtAssets.food_texture(ingredient_id)
+	if icon == null:
+		icon = icon_texture
+	if icon != null:
+		var reference_height := icon_texture.get_size().y if icon_texture != null else 96.0
+		icon_sprite.texture = icon
+		if icon != icon_texture:
+			ArtAssets.fit_sprite(icon_sprite, icon, reference_height)
+		ArtAssets.add_shadow(icon_sprite, icon)
 	_base_y = position.y
 	_time = randf() * TAU
 	if pickup_id != "" and GameState.has_collected_pickup(pickup_id):
@@ -30,7 +37,8 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	_time += delta
-	position.y = _base_y + sin(_time * 2.6) * 4.0
+	position.y = _base_y + sin(_time * 2.6) * 5.0
+	rotation = sin(_time * 1.7) * 0.045
 
 
 func get_prompt() -> String:

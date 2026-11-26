@@ -1,9 +1,10 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/character_selection.gd" id="1_selection"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/bg_character_selection.svg" id="2_background"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/boy_frames.tres" id="3_boy"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/girl_frames.tres" id="4_girl"]
+[ext_resource type="Shader" path="res://assets/ui/gingham.gdshader" id="5_gingham"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 content_margin_left = 32.0
@@ -152,6 +153,9 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gingham"]
+shader = ExtResource("5_gingham")
+
 [node name="CharacterSelection" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -162,6 +166,7 @@ grow_vertical = 2
 script = ExtResource("1_selection")
 
 [node name="Background" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_gingham")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

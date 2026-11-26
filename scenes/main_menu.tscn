@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/bg_main_menu.svg" id="2_background"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/icon_food.svg" id="4_food"]
 [ext_resource type="Texture2D" path="res://assets/ui/icon_kitchen.svg" id="5_kitchen"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/boy_frames.tres" id="6_boy"]
+[ext_resource type="Shader" path="res://assets/ui/gingham.gdshader" id="7_gingham"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_garden"]
 content_margin_left = 10.0
@@ -121,6 +122,9 @@ shadow_color = Color(0.152941, 0.25098, 0.176471, 0.26)
 shadow_size = 10
 shadow_offset = Vector2(0, 6)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gingham"]
+shader = ExtResource("7_gingham")
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -131,6 +135,7 @@ grow_vertical = 2
 script = ExtResource("1_menu")
 
 [node name="Background" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_gingham")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

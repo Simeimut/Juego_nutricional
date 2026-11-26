@@ -1,0 +1,116 @@
+class_name ArtAssets
+extends RefCounted
+
+const SHADOW_SHADER_PATH := "res://assets/ui/drop_shadow.gdshader"
+
+const CHARACTER_PNGS := {
+	"nina": "res://assets/characters/characters_01.png",
+	"nino": "res://assets/characters/characters_02.png"
+}
+
+const FOOD_PNGS := {
+	"arroz": "res://assets/food/food_10.png",
+	"avena": "res://assets/food/food_11.png",
+	"brocoli": "res://assets/food/food_07.png",
+	"fresa": "res://assets/food/food_02.png",
+	"frijoles": "res://assets/food/food_12.png",
+	"lechuga": "res://assets/food/food_06.png",
+	"maiz": "res://assets/food/food_09.png",
+	"manzana": "res://assets/food/food_01.png",
+	"naranja": "res://assets/food/food_03.png",
+	"platano": "res://assets/food/food_04.png",
+	"tomate": "res://assets/food/food_08.png",
+	"zanahoria": "res://assets/food/food_05.png"
+}
+
+const KITCHEN_PNGS := {
+	"empty_plate": "res://assets/kitchen/kitchen_01.png",
+	"cutting_board": "res://assets/kitchen/kitchen_02.png",
+	"dressing_bowl": "res://assets/kitchen/kitchen_03.png",
+	"tongs": "res://assets/kitchen/kitchen_04.png",
+	"finished_salad": "res://assets/kitchen/kitchen_05.png"
+}
+
+const GARDEN_PNGS := {
+	"plot": "res://assets/garden/garden_01.png",
+	"watering_can": "res://assets/garden/garden_02.png",
+	"shovel": "res://assets/garden/garden_03.png",
+	"seeds": "res://assets/garden/garden_04.png",
+	"basket": "res://assets/garden/garden_05.png"
+}
+
+
+static func texture(png_path: String, fallback_path: String = "") -> Texture2D:
+	if png_path != "" and ResourceLoader.exists(png_path):
+		var png := load(png_path) as Texture2D
+		if png != null:
+			return png
+	if fallback_path != "" and ResourceLoader.exists(fallback_path):
+		return load(fallback_path) as Texture2D
+	return null
+
+
+static func food_texture(ingredient_id: String, fallback_path: String = "") -> Texture2D:
+	return texture(String(FOOD_PNGS.get(ingredient_id, "")), fallback_path)
+
+
+static func character_texture(character_id: String) -> Texture2D:
+	return texture(String(CHARACTER_PNGS.get(character_id, "")))
+
+
+static func kitchen_texture(asset_id: String, fallback_path: String = "") -> Texture2D:
+	return texture(String(KITCHEN_PNGS.get(asset_id, "")), fallback_path)
+
+
+static func garden_texture(asset_id: String, fallback_path: String = "") -> Texture2D:
+	return texture(String(GARDEN_PNGS.get(asset_id, "")), fallback_path)
+
+
+static func character_frames(character_id: String, fallback_frames: SpriteFrames) -> SpriteFrames:
+	var png := character_texture(character_id)
+	if png == null:
+		return fallback_frames
+	var frames := SpriteFrames.new()
+	for animation_name in ["idle", "walk", "jump"]:
+		frames.add_animation(animation_name)
+		frames.add_frame(animation_name, png)
+	frames.set_animation_speed("idle", 2.0)
+	frames.set_animation_speed("walk", 7.0)
+	frames.set_animation_speed("jump", 1.0)
+	frames.set_animation_loop("idle", true)
+	frames.set_animation_loop("walk", true)
+	frames.set_animation_loop("jump", false)
+	return frames
+
+
+static func fit_sprite(node: Node2D, new_texture: Texture2D, reference_height: float) -> void:
+	if new_texture == null or reference_height <= 0.0:
+		return
+	var new_height := new_texture.get_size().y
+	if new_height <= 0.0:
+		return
+	node.scale *= reference_height / new_height
+
+
+static func add_shadow(node: CanvasItem, texture: Texture2D = null) -> void:
+	if node.material != null:
+		return
+	var shader := load(SHADOW_SHADER_PATH) as Shader
+	if shader == null:
+		return
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	var rendered_scale := 1.0
+	if node is Node2D:
+		rendered_scale = absf((node as Node2D).scale.x)
+	elif node is Control and texture != null:
+		var control := node as Control
+		var texture_size := texture.get_size()
+		rendered_scale = minf(
+			control.size.x / maxf(texture_size.x, 1.0),
+			control.size.y / maxf(texture_size.y, 1.0)
+		)
+	rendered_scale = maxf(rendered_scale, 0.01)
+	material.set_shader_parameter("shadow_offset", Vector2(3.0, 5.0) / rendered_scale)
+	material.set_shader_parameter("shadow_softness", 4.0 / rendered_scale)
+	node.material = material

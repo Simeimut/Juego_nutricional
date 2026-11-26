@@ -1,5 +1,8 @@
 extends Control
 
+const BOY_FRAMES := preload("res://assets/characters/boy_frames.tres")
+const GIRL_FRAMES := preload("res://assets/characters/girl_frames.tres")
+
 @onready var boy_card: Button = $Content/Cards/BoyCard
 @onready var girl_card: Button = $Content/Cards/GirlCard
 @onready var boy_badge: PanelContainer = $Content/Cards/BoyCard/SelectedBadge
@@ -17,6 +20,8 @@ var _return_path: String = "res://scenes/main_menu.tscn"
 
 func _ready() -> void:
 	_original_character = GameState.selected_character()
+	_apply_character_art(boy_sprite, "nino", BOY_FRAMES)
+	_apply_character_art(girl_sprite, "nina", GIRL_FRAMES)
 
 	boy_card.pressed.connect(_select_character.bind("nino", true))
 	girl_card.pressed.connect(_select_character.bind("nina", true))
@@ -36,6 +41,15 @@ func _ready() -> void:
 		confirmation.text = "Elige un personaje para comenzar."
 
 	content_entrance()
+
+
+func _apply_character_art(sprite: AnimatedSprite2D, character_id: String, fallback_frames: SpriteFrames) -> void:
+	var frames := ArtAssets.character_frames(character_id, fallback_frames)
+	if frames != fallback_frames:
+		var reference_height := fallback_frames.get_frame_texture("idle", 0).get_size().y
+		sprite.sprite_frames = frames
+		ArtAssets.fit_sprite(sprite, frames.get_frame_texture("idle", 0), reference_height)
+	ArtAssets.add_shadow(sprite, frames.get_frame_texture("idle", 0))
 
 
 func _select_character(character_id: String, play_sound: bool) -> void:

@@ -4,10 +4,14 @@ extends CanvasLayer
 signal interact_pressed
 signal left_changed(pressed: bool)
 signal right_changed(pressed: bool)
+signal up_changed(pressed: bool)
+signal down_changed(pressed: bool)
 signal jump_pressed
 
 @export var title_text: String = "Aventura"
 @export var show_inventory: bool = true
+@export var show_touch_controls: bool = true
+@export var show_vertical_controls: bool = true
 @export_multiline var info_text: String = ""
 
 @onready var title_label: Label = $Root/TopBar/TopRow/TitleLabel
@@ -21,7 +25,8 @@ signal jump_pressed
 @onready var message_label: Label = $Root/MessagePanel/MessageLabel
 @onready var left_button: Button = $Root/TouchControls/LeftButton
 @onready var right_button: Button = $Root/TouchControls/RightButton
-@onready var jump_button: Button = $Root/TouchControls/JumpButton
+@onready var up_button: Button = $Root/TouchControls/UpButton
+@onready var down_button: Button = $Root/TouchControls/DownButton
 @onready var interact_button: Button = $Root/TouchControls/InteractButton
 
 var _message_tween: Tween
@@ -30,6 +35,9 @@ var _message_tween: Tween
 func _ready() -> void:
 	title_label.text = title_text
 	inventory_panel.visible = show_inventory
+	$Root/TouchControls.visible = show_touch_controls
+	up_button.visible = show_vertical_controls
+	down_button.visible = show_vertical_controls
 	message_panel.visible = false
 	prompt_panel.visible = false
 	set_info(info_text)
@@ -41,7 +49,10 @@ func _ready() -> void:
 	left_button.button_up.connect(func() -> void: left_changed.emit(false))
 	right_button.button_down.connect(func() -> void: right_changed.emit(true))
 	right_button.button_up.connect(func() -> void: right_changed.emit(false))
-	jump_button.pressed.connect(func() -> void: jump_pressed.emit())
+	up_button.button_down.connect(func() -> void: up_changed.emit(true))
+	up_button.button_up.connect(func() -> void: up_changed.emit(false))
+	down_button.button_down.connect(func() -> void: down_changed.emit(true))
+	down_button.button_up.connect(func() -> void: down_changed.emit(false))
 	interact_button.pressed.connect(func() -> void: interact_pressed.emit())
 
 
