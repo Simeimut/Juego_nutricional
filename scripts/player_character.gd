@@ -3,9 +3,6 @@ extends CharacterBody2D
 
 signal interact_requested
 
-const BOY_FRAMES := preload("res://assets/characters/boy_frames.tres")
-const GIRL_FRAMES := preload("res://assets/characters/girl_frames.tres")
-
 @export var speed: float = 228.0
 @export var min_x: float = 78.0
 @export var max_x: float = 1202.0
@@ -23,14 +20,7 @@ var _touch_direction := Vector2.ZERO
 func _ready() -> void:
 	_spawn_position = global_position
 	_base_sprite_y = sprite.position.y
-	var character_id := GameState.selected_character()
-	var fallback_frames := GIRL_FRAMES if character_id == "nina" else BOY_FRAMES
-	var frames := ArtAssets.character_frames(character_id, fallback_frames)
-	if frames != fallback_frames:
-		var reference_height := fallback_frames.get_frame_texture("idle", 0).get_size().y
-		sprite.sprite_frames = frames
-		ArtAssets.fit_sprite(sprite, frames.get_frame_texture("idle", 0), reference_height)
-	ArtAssets.add_shadow(sprite, frames.get_frame_texture("idle", 0))
+	ArtAssets.apply_character_art(sprite, GameState.selected_character())
 	sprite.play("idle")
 
 

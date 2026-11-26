@@ -1,8 +1,5 @@
 extends Control
 
-const BOY_FRAMES := preload("res://assets/characters/boy_frames.tres")
-const GIRL_FRAMES := preload("res://assets/characters/girl_frames.tres")
-
 const SCENES := {
 	"GardenButton": "res://scenes/garden.tscn",
 	"FoodButton": "res://scenes/food_world.tscn",
@@ -14,14 +11,7 @@ const SCENES := {
 
 
 func _ready() -> void:
-	var character_id := GameState.selected_character()
-	var fallback_frames := GIRL_FRAMES if character_id == "nina" else BOY_FRAMES
-	var frames := ArtAssets.character_frames(character_id, fallback_frames)
-	if frames != fallback_frames:
-		var reference_height := fallback_frames.get_frame_texture("idle", 0).get_size().y
-		character_preview.sprite_frames = frames
-		ArtAssets.fit_sprite(character_preview, frames.get_frame_texture("idle", 0), reference_height)
-	ArtAssets.add_shadow(character_preview, frames.get_frame_texture("idle", 0))
+	ArtAssets.apply_character_art(character_preview, GameState.selected_character())
 	character_preview.play("idle")
 
 	for button_name in SCENES.keys():

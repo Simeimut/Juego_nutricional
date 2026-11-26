@@ -2,6 +2,7 @@ class_name ArtAssets
 extends RefCounted
 
 const SHADOW_SHADER_PATH := "res://assets/ui/drop_shadow.gdshader"
+const CHARACTER_REFERENCE_HEIGHT := 160.0
 
 const CHARACTER_PNGS := {
 	"nina": "res://assets/characters/characters_01.png",
@@ -66,10 +67,10 @@ static func garden_texture(asset_id: String, fallback_path: String = "") -> Text
 	return texture(String(GARDEN_PNGS.get(asset_id, "")), fallback_path)
 
 
-static func character_frames(character_id: String, fallback_frames: SpriteFrames) -> SpriteFrames:
+static func character_frames(character_id: String) -> SpriteFrames:
 	var png := character_texture(character_id)
 	if png == null:
-		return fallback_frames
+		return null
 	var frames := SpriteFrames.new()
 	for animation_name in ["idle", "walk", "jump"]:
 		frames.add_animation(animation_name)
@@ -81,6 +82,18 @@ static func character_frames(character_id: String, fallback_frames: SpriteFrames
 	frames.set_animation_loop("walk", true)
 	frames.set_animation_loop("jump", false)
 	return frames
+
+
+static func apply_character_art(sprite: AnimatedSprite2D, character_id: String) -> void:
+	var resolved_id := character_id if character_id != "" else "nina"
+	var frames := character_frames(resolved_id)
+	if frames == null:
+		return
+	sprite.sprite_frames = frames
+	var texture := frames.get_frame_texture("idle", 0)
+	if texture != null:
+		fit_sprite(sprite, texture, CHARACTER_REFERENCE_HEIGHT)
+		add_shadow(sprite, texture)
 
 
 static func fit_sprite(node: Node2D, new_texture: Texture2D, reference_height: float) -> void:
