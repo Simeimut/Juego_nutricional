@@ -12,6 +12,7 @@ var _selected_tool := ""
 var _selected_tool_node: BoardTool
 var _pressed_plot: GardenPlot
 var _time := 0.0
+var _tool_tweens: Dictionary = {}
 
 
 func _ready() -> void:
@@ -39,19 +40,11 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	var screen_position := Vector2.ZERO
-	var is_press := false
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		screen_position = event.position
-		is_press = event.pressed
-	elif event is InputEventScreenTouch:
-		screen_position = event.position
-		is_press = event.pressed
-	else:
+	var pointer := _decode_pointer(event)
+	if pointer.is_empty():
 		return
-
-	var world_position := get_viewport().get_canvas_transform().affine_inverse() * screen_position
-	if is_press:
+	var world_position := pointer["world_position"] as Vector2
+	if bool(pointer["is_press"]):
 		_handle_press(world_position)
 	else:
 		_handle_release(world_position)
@@ -165,7 +158,11 @@ func _animate_tool(tool: BoardTool, plot: GardenPlot) -> void:
 		tilt = -34.0
 	elif tool.tool_id == "seeds":
 		tilt = 12.0
+	var previous: Tween = _tool_tweens.get(tool, null)
+	if previous != null and previous.is_valid():
+		previous.kill()
 	var tween := create_tween()
+	_tool_tweens[tool] = tween
 	tween.tween_property(icon, "global_position", target, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(icon, "scale", base_scale * 1.22, 0.22)
 	tween.chain().tween_property(icon, "rotation", deg_to_rad(tilt), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -198,7 +195,8 @@ func _spawn_tool_particles(tool_id: String, plot: GardenPlot) -> void:
 			particles.color = Color("#c8b090")
 	add_child(particles)
 	await get_tree().create_timer(0.8).timeout
-	particles.queue_free()
+	if is_instance_valid(particles):
+		particles.queue_free()
 
 
 func _rejection_message(plot: GardenPlot, tool_id: String) -> String:

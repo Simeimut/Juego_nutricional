@@ -8,6 +8,10 @@ const SCENES := {
 
 @onready var character_preview: AnimatedSprite2D = $CharacterPreview
 @onready var title_label: Label = $Content/TitleLabel
+@onready var subtitle_label: Label = $Content/SubtitleLabel
+@onready var hint_label: Label = $HintLabel
+
+var _menu_buttons: Array[Button] = []
 
 
 func _ready() -> void:
@@ -17,6 +21,7 @@ func _ready() -> void:
 	for button_name in SCENES.keys():
 		var button := find_child(button_name, true, false)
 		if button is Button:
+			_menu_buttons.append(button)
 			_connect_button(button, String(SCENES[button_name]))
 	_animate_title()
 	entrance()
@@ -34,8 +39,12 @@ func _connect_button(button: Button, path: String) -> void:
 
 
 func _animate_button(button: Button, target: Vector2) -> void:
+	var previous: Variant = button.get_meta("button_tween", null)
+	if previous is Tween and (previous as Tween).is_valid():
+		(previous as Tween).kill()
 	button.pivot_offset = button.size * 0.5
 	var tween := create_tween()
+	button.set_meta("button_tween", tween)
 	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(button, "scale", target, 0.16)
 
@@ -50,5 +59,22 @@ func _animate_title() -> void:
 
 func entrance() -> void:
 	modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 1.0, 0.35)
+	var root_tween := create_tween()
+	root_tween.tween_property(self, "modulate:a", 1.0, 0.35)
+
+	subtitle_label.modulate.a = 0.0
+	hint_label.modulate.a = 0.0
+	var text_tween := create_tween()
+	text_tween.tween_property(subtitle_label, "modulate:a", 1.0, 0.45)
+	text_tween.parallel().tween_property(hint_label, "modulate:a", 1.0, 0.45)
+
+	for index in _menu_buttons.size():
+		var button := _menu_buttons[index]
+		button.modulate.a = 0.0
+		button.pivot_offset = button.size * 0.5
+		button.scale = Vector2(0.94, 0.94)
+		var tween := create_tween()
+		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_interval(index * 0.08)
+		tween.parallel().tween_property(button, "modulate:a", 1.0, 0.28)
+		tween.parallel().tween_property(button, "scale", Vector2.ONE, 0.38)

@@ -348,14 +348,16 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 	if reward_empty_plate == null or reward_empty_plate.visible:
 		_fail(level_path, "el plato vacio sigue visible tras la felicitacion")
 	var dressing_overlay = instance.get("_dressing_overlay")
-	if dressing_overlay == null or dressing_overlay.visible or not (dressing_overlay.get("points") as Array).is_empty():
+	var dressing_points: PackedVector2Array = dressing_overlay.get("points") if dressing_overlay != null else PackedVector2Array()
+	if dressing_overlay == null or dressing_overlay.visible or not dressing_points.is_empty():
 		_fail(level_path, "el trazo de limon sigue visible tras la felicitacion")
 	instance.call("_repeat_recipe")
 	if instance._reward_overlay.visible:
 		_fail(level_path, "la tarjeta no se cierra al preparar otra")
 	if reward_empty_plate == null or not reward_empty_plate.visible or dressing_overlay == null or not dressing_overlay.visible:
 		_fail(level_path, "el plato y el trazo no vuelven al preparar otra")
-	if not (dressing_overlay.get("points") as Array).is_empty():
+	var repeated_points: PackedVector2Array = dressing_overlay.get("points")
+	if not repeated_points.is_empty():
 		_fail(level_path, "el trazo de limon no se limpio al preparar otra")
 	if not bool(_state.call("recipe_cooked", RECIPE_ID)):
 		_fail(level_path, "no se guardo la receta en GameState")

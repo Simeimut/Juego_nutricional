@@ -1,11 +1,18 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3 uid="uid://bbpon1vpshmwm"]
 
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_main_menu.svg" id="2_background"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_garden.svg" id="3_garden"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_food.svg" id="4_food"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_kitchen.svg" id="5_kitchen"]
-[ext_resource type="Shader" path="res://assets/ui/gingham.gdshader" id="7_gingham"]
+[ext_resource type="Script" uid="uid://c228x2br3v710" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://bkmseg0q42ker" path="res://assets/backgrounds/bg_main_menu.svg" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://cbtmntry4ahmu" path="res://assets/ui/icon_garden.svg" id="3_garden"]
+[ext_resource type="Texture2D" uid="uid://ce1enpklwjjos" path="res://assets/ui/icon_food.svg" id="4_food"]
+[ext_resource type="Texture2D" uid="uid://blfbi78pggt31" path="res://assets/ui/icon_kitchen.svg" id="5_kitchen"]
+[ext_resource type="Shader" uid="uid://dhdl0dmeenyks" path="res://assets/ui/gingham.gdshader" id="7_gingham"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gingham"]
+shader = ExtResource("7_gingham")
+shader_parameter/base_color = Color(0.99, 0.96, 0.91, 1)
+shader_parameter/check_color = Color(0.88, 0.94, 0.86, 1)
+shader_parameter/stripe_color = Color(0.82, 0.9, 0.79, 1)
+shader_parameter/checks = Vector2(32, 18)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_garden"]
 content_margin_left = 10.0
@@ -44,6 +51,20 @@ corner_radius_bottom_left = 26
 shadow_color = Color(0.152941, 0.25098, 0.176471, 0.26)
 shadow_size = 10
 shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.88)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.152941, 0.25098, 0.176471, 0.18)
+shadow_size = 5
+shadow_offset = Vector2(0, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_food"]
 content_margin_left = 10.0
@@ -121,10 +142,7 @@ shadow_color = Color(0.152941, 0.25098, 0.176471, 0.26)
 shadow_size = 10
 shadow_offset = Vector2(0, 6)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gingham"]
-shader = ExtResource("7_gingham")
-
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=595608807]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,7 +151,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=235001429]
 material = SubResource("ShaderMaterial_gingham")
 layout_mode = 1
 anchors_preset = 15
@@ -146,19 +164,17 @@ texture = ExtResource("2_background")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Content" type="VBoxContainer" parent="." unique_id=1166669689]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 0.0
 offset_top = 48.0
-offset_right = 0.0
 offset_bottom = 218.0
 grow_horizontal = 2
 theme_override_constants/separation = 2
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="Content"]
+[node name="TitleLabel" type="Label" parent="Content" unique_id=1690603493]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
 theme_override_colors/font_outline_color = Color(1, 0.972549, 0.913725, 1)
@@ -168,7 +184,7 @@ text = "AVENTURA NUTRICIONAL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="Content"]
+[node name="SubtitleLabel" type="Label" parent="Content" unique_id=1300765422]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.784314, 0.466667, 0.219608, 1)
 theme_override_colors/font_outline_color = Color(1, 0.972549, 0.913725, 1)
@@ -178,7 +194,7 @@ text = "Aprende, descubre y disfruta"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Menu" type="HBoxContainer" parent="."]
+[node name="Menu" type="HBoxContainer" parent="." unique_id=1078214021]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -194,18 +210,17 @@ grow_vertical = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="GardenButton" type="Button" parent="Menu"]
+[node name="GardenButton" type="Button" parent="Menu" unique_id=1786980560]
 custom_minimum_size = Vector2(340, 170)
 layout_mode = 2
+tooltip_text = "Mi huerto"
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_garden")
-theme_override_styles/hover = SubResource("StyleBoxFlat_garden_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_garden_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_garden_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_garden_hover")
-tooltip_text = "Mi huerto"
-text = ""
 
-[node name="Icon" type="TextureRect" parent="Menu/GardenButton"]
+[node name="Icon" type="TextureRect" parent="Menu/GardenButton" unique_id=1447850681]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 33.0
@@ -216,43 +231,78 @@ texture = ExtResource("3_garden")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Menu/GardenButton"]
+[node name="Title" type="Label" parent="Menu/GardenButton" unique_id=1461015290]
 layout_mode = 0
 offset_left = 132.0
 offset_top = 44.0
 offset_right = 320.0
 offset_bottom = 82.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
 theme_override_font_sizes/font_size = 26
 text = "Mi huerto"
 vertical_alignment = 1
 
-[node name="Hint" type="Label" parent="Menu/GardenButton"]
+[node name="Hint" type="Label" parent="Menu/GardenButton" unique_id=1065987451]
 layout_mode = 0
 offset_left = 132.0
 offset_top = 86.0
 offset_right = 320.0
 offset_bottom = 124.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.266667, 0.396078, 0.286275, 1)
 theme_override_font_sizes/font_size = 14
 text = "Siembra, riega y cosecha"
+vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="Accent" type="ColorRect" parent="Menu/GardenButton" unique_id=56831715]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 158.0
+offset_right = 324.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.309804, 0.541176, 0.356863, 1)
+
+[node name="StepBadge" type="PanelContainer" parent="Menu/GardenButton" unique_id=1307840927]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 10.0
+offset_right = 326.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="StepNumber" type="Label" parent="Menu/GardenButton/StepBadge" unique_id=982151224]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
+theme_override_font_sizes/font_size = 15
+text = "01"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FoodButton" type="Button" parent="Menu"]
+[node name="CallToAction" type="Label" parent="Menu/GardenButton" unique_id=37673180]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 130.0
+offset_right = 320.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
+theme_override_font_sizes/font_size = 14
+text = "Explorar  →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FoodButton" type="Button" parent="Menu" unique_id=366240084]
 custom_minimum_size = Vector2(340, 170)
 layout_mode = 2
+tooltip_text = "Mundo de alimentos"
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_food")
-theme_override_styles/hover = SubResource("StyleBoxFlat_food_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_food_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_food_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_food_hover")
-tooltip_text = "Mundo de alimentos"
-text = ""
 
-[node name="Icon" type="TextureRect" parent="Menu/FoodButton"]
+[node name="Icon" type="TextureRect" parent="Menu/FoodButton" unique_id=393064934]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 33.0
@@ -263,44 +313,79 @@ texture = ExtResource("4_food")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Menu/FoodButton"]
+[node name="Title" type="Label" parent="Menu/FoodButton" unique_id=30764003]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 40.0
-offset_right = 320.0
-offset_bottom = 78.0
-mouse_filter = 2
+offset_left = 131.0
+offset_top = 26.0
+offset_right = 319.0
+offset_bottom = 99.0
 theme_override_colors/font_color = Color(0.380392, 0.211765, 0.0862745, 1)
 theme_override_font_sizes/font_size = 25
 text = "Mundo de alimentos"
-autowrap_mode = 2
 vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="Hint" type="Label" parent="Menu/FoodButton"]
+[node name="Hint" type="Label" parent="Menu/FoodButton" unique_id=931456113]
 layout_mode = 0
 offset_left = 132.0
-offset_top = 86.0
+offset_top = 88.0
 offset_right = 320.0
-offset_bottom = 124.0
-mouse_filter = 2
+offset_bottom = 126.0
 theme_override_colors/font_color = Color(0.454902, 0.286275, 0.145098, 1)
 theme_override_font_sizes/font_size = 14
 text = "Frutas, verduras y mercado"
+vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="Accent" type="ColorRect" parent="Menu/FoodButton" unique_id=709283618]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 158.0
+offset_right = 324.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.784314, 0.466667, 0.219608, 1)
+
+[node name="StepBadge" type="PanelContainer" parent="Menu/FoodButton" unique_id=320357985]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 10.0
+offset_right = 326.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="StepNumber" type="Label" parent="Menu/FoodButton/StepBadge" unique_id=314039599]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.380392, 0.211765, 0.0862745, 1)
+theme_override_font_sizes/font_size = 15
+text = "02"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KitchenButton" type="Button" parent="Menu"]
+[node name="CallToAction" type="Label" parent="Menu/FoodButton" unique_id=1304953663]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 130.0
+offset_right = 320.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(0.380392, 0.211765, 0.0862745, 1)
+theme_override_font_sizes/font_size = 14
+text = "Explorar  →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KitchenButton" type="Button" parent="Menu" unique_id=1537671678]
 custom_minimum_size = Vector2(340, 170)
 layout_mode = 2
+tooltip_text = "Cocina saludable"
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_kitchen")
-theme_override_styles/hover = SubResource("StyleBoxFlat_kitchen_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kitchen_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kitchen_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_kitchen_hover")
-tooltip_text = "Cocina saludable"
-text = ""
 
-[node name="Icon" type="TextureRect" parent="Menu/KitchenButton"]
+[node name="Icon" type="TextureRect" parent="Menu/KitchenButton" unique_id=781933287]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 33.0
@@ -311,45 +396,79 @@ texture = ExtResource("5_kitchen")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Menu/KitchenButton"]
+[node name="Title" type="Label" parent="Menu/KitchenButton" unique_id=1161462691]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 44.0
-offset_right = 320.0
-offset_bottom = 82.0
-mouse_filter = 2
+offset_left = 133.0
+offset_top = 23.0
+offset_right = 321.0
+offset_bottom = 96.0
 theme_override_colors/font_color = Color(0.380392, 0.286275, 0.0862745, 1)
 theme_override_font_sizes/font_size = 25
 text = "Cocina saludable"
-autowrap_mode = 2
 vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="Hint" type="Label" parent="Menu/KitchenButton"]
+[node name="Hint" type="Label" parent="Menu/KitchenButton" unique_id=7986749]
 layout_mode = 0
 offset_left = 132.0
 offset_top = 86.0
 offset_right = 320.0
 offset_bottom = 124.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.454902, 0.376471, 0.160784, 1)
 theme_override_font_sizes/font_size = 14
 text = "Prepara una receta"
+vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="Accent" type="ColorRect" parent="Menu/KitchenButton" unique_id=185591182]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 158.0
+offset_right = 324.0
+offset_bottom = 164.0
+mouse_filter = 2
+color = Color(0.788235, 0.603922, 0.180392, 1)
+
+[node name="StepBadge" type="PanelContainer" parent="Menu/KitchenButton" unique_id=83105968]
+layout_mode = 0
+offset_left = 288.0
+offset_top = 10.0
+offset_right = 326.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+
+[node name="StepNumber" type="Label" parent="Menu/KitchenButton/StepBadge" unique_id=285165292]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.380392, 0.286275, 0.0862745, 1)
+theme_override_font_sizes/font_size = 15
+text = "03"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CharacterPreview" type="AnimatedSprite2D" parent="."]
+[node name="CallToAction" type="Label" parent="Menu/KitchenButton" unique_id=248729450]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 130.0
+offset_right = 320.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(0.380392, 0.286275, 0.0862745, 1)
+theme_override_font_sizes/font_size = 14
+text = "Explorar  →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterPreview" type="AnimatedSprite2D" parent="." unique_id=1329989601]
 position = Vector2(92, 612)
 scale = Vector2(1.05, 1.05)
 
-[node name="HintLabel" type="Label" parent="."]
+[node name="HintLabel" type="Label" parent="." unique_id=1686013633]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
 offset_top = -48.0
-offset_right = 0.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0

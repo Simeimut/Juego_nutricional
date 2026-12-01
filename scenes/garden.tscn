@@ -94,6 +94,21 @@ position = Vector2(1210, 660)
 scale = Vector2(0.14, 0.14)
 texture = ExtResource("16_basket")
 
+[node name="TreeRight" type="Sprite2D" parent="Decor"]
+position = Vector2(1164, 168)
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("8_tree")
+
+[node name="FlowersLeftLower" type="Sprite2D" parent="Decor"]
+position = Vector2(112, 548)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("10_flowers")
+
+[node name="BushRightLower" type="Sprite2D" parent="Decor"]
+position = Vector2(1184, 632)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("9_bush")
+
 [node name="Plots" type="Node2D" parent="."]
 z_index = 2
 

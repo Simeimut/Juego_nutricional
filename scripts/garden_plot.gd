@@ -17,6 +17,8 @@ const PLOT_SCALE := Vector2(0.36, 0.30)
 @onready var plot_sprite: Sprite2D = $Plot
 @onready var name_label: Label = $NameLabel
 
+var _bump_tween: Tween
+
 
 func _ready() -> void:
 	super._ready()
@@ -107,9 +109,12 @@ func can_harvest() -> bool:
 
 
 func _bump() -> void:
-	var tween := create_tween()
-	tween.tween_property(plot_sprite, "scale", PLOT_SCALE * 1.06, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(plot_sprite, "scale", PLOT_SCALE, 0.16)
+	if _bump_tween != null and _bump_tween.is_valid():
+		_bump_tween.kill()
+	plot_sprite.scale = PLOT_SCALE
+	_bump_tween = create_tween()
+	_bump_tween.tween_property(plot_sprite, "scale", PLOT_SCALE * 1.06, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_bump_tween.tween_property(plot_sprite, "scale", PLOT_SCALE, 0.16)
 
 
 func _harvest(plot: Dictionary) -> void:
