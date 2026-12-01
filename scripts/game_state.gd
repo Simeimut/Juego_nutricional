@@ -35,7 +35,8 @@ func _default_data() -> Dictionary:
 		"collected_ingredients": {},
 		"garden": {"plots": plots},
 		"cooked_recipes": {},
-		"settings": {"music": true, "sfx": true}
+		"tutorial": {"completed": false},
+		"settings": {"music": true, "sfx": true, "reduced_motion": false}
 	}
 
 
@@ -50,13 +51,14 @@ func _merge_dict(base: Dictionary, incoming: Dictionary) -> Dictionary:
 
 
 func _ensure_integrity() -> void:
-	var valid_keys := _default_data().keys()
+	var defaults := _default_data()
+	var valid_keys := defaults.keys()
 	for key in data.keys():
 		if not valid_keys.has(key):
 			data.erase(key)
 	for key in valid_keys:
 		if not data.has(key):
-			data[key] = _default_data()[key]
+			data[key] = defaults[key]
 
 	var character_id := String(data.get("selected_character", ""))
 	if character_id != "nino" and character_id != "nina":
@@ -82,11 +84,18 @@ func _ensure_integrity() -> void:
 	if typeof(data.get("cooked_recipes")) != TYPE_DICTIONARY:
 		data["cooked_recipes"] = {}
 
+	var tutorial: Dictionary = data.get("tutorial", {})
+	if typeof(tutorial) != TYPE_DICTIONARY:
+		tutorial = {}
+	tutorial["completed"] = bool(tutorial.get("completed", false))
+	data["tutorial"] = tutorial
+
 	var settings: Dictionary = data.get("settings", {})
 	if typeof(settings) != TYPE_DICTIONARY:
 		settings = {}
 	settings["music"] = bool(settings.get("music", true))
 	settings["sfx"] = bool(settings.get("sfx", true))
+	settings["reduced_motion"] = bool(settings.get("reduced_motion", false))
 	data["settings"] = settings
 
 	if typeof(data.get("garden")) != TYPE_DICTIONARY:
@@ -212,12 +221,35 @@ func mark_recipe_cooked(recipe_id: String) -> void:
 	progress_changed.emit()
 
 
+func tutorial_completed() -> bool:
+	return bool((data.get("tutorial", {}) as Dictionary).get("completed", false))
+
+
+func mark_tutorial_completed() -> void:
+	if tutorial_completed():
+		return
+	var tutorial: Dictionary = data.get("tutorial", {})
+	tutorial["completed"] = true
+	data["tutorial"] = tutorial
+	save_game()
+
+
 func music_enabled() -> bool:
 	return bool(data.get("settings", {}).get("music", true))
 
 
 func sfx_enabled() -> bool:
 	return bool(data.get("settings", {}).get("sfx", true))
+
+
+func reduce_motion_enabled() -> bool:
+	return bool(data.get("settings", {}).get("reduced_motion", false))
+
+
+func set_reduce_motion_enabled(value: bool) -> void:
+	data["settings"]["reduced_motion"] = value
+	save_game()
+	settings_changed.emit()
 
 
 func set_music_enabled(value: bool) -> void:
