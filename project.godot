@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Aventura Nutricional"
 config/description="Videojuego educativo 2D sobre alimentación saludable para niños de primaria."
-run/main_scene="res://scenes/character_selection.tscn"
+run/main_scene="res://scenes/portada.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -31,12 +31,7 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
-[physics]
-
-3d/physics_engine="Jolt Physics"
-
 [rendering]
 
-rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
