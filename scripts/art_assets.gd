@@ -40,15 +40,39 @@ const GARDEN_PNGS := {
 	"basket": "res://assets/garden/garden_05.png"
 }
 
+static var _texture_cache: Dictionary = {}
+static var _shader_cache: Dictionary = {}
+static var _frames_cache: Dictionary = {}
+
+
+static func cached_texture(resource_path: String) -> Texture2D:
+	if resource_path == "":
+		return null
+	if _texture_cache.has(resource_path):
+		return _texture_cache[resource_path] as Texture2D
+	if not ResourceLoader.exists(resource_path):
+		return null
+	var texture := load(resource_path) as Texture2D
+	_texture_cache[resource_path] = texture
+	return texture
+
+
+static func shader(shader_path: String) -> Shader:
+	if shader_path == "":
+		return null
+	if _shader_cache.has(shader_path):
+		return _shader_cache[shader_path] as Shader
+	var loaded_shader := load(shader_path) as Shader
+	if loaded_shader != null:
+		_shader_cache[shader_path] = loaded_shader
+	return loaded_shader
+
 
 static func texture(png_path: String, fallback_path: String = "") -> Texture2D:
-	if png_path != "" and ResourceLoader.exists(png_path):
-		var png := load(png_path) as Texture2D
-		if png != null:
-			return png
-	if fallback_path != "" and ResourceLoader.exists(fallback_path):
-		return load(fallback_path) as Texture2D
-	return null
+	var png := cached_texture(png_path)
+	if png != null:
+		return png
+	return cached_texture(fallback_path)
 
 
 static func food_texture(ingredient_id: String, fallback_path: String = "") -> Texture2D:
@@ -68,6 +92,8 @@ static func garden_texture(asset_id: String, fallback_path: String = "") -> Text
 
 
 static func character_frames(character_id: String) -> SpriteFrames:
+	if _frames_cache.has(character_id):
+		return _frames_cache[character_id] as SpriteFrames
 	var png := character_texture(character_id)
 	if png == null:
 		return null
@@ -81,6 +107,7 @@ static func character_frames(character_id: String) -> SpriteFrames:
 	frames.set_animation_loop("idle", true)
 	frames.set_animation_loop("walk", true)
 	frames.set_animation_loop("jump", false)
+	_frames_cache[character_id] = frames
 	return frames
 
 
@@ -108,11 +135,11 @@ static func fit_sprite(node: Node2D, new_texture: Texture2D, reference_height: f
 static func add_shadow(node: CanvasItem, texture: Texture2D = null) -> void:
 	if node.material != null:
 		return
-	var shader := load(SHADOW_SHADER_PATH) as Shader
-	if shader == null:
+	var shadow_shader := shader(SHADOW_SHADER_PATH)
+	if shadow_shader == null:
 		return
 	var material := ShaderMaterial.new()
-	material.shader = shader
+	material.shader = shadow_shader
 	var rendered_scale := 1.0
 	if node is Node2D:
 		rendered_scale = absf((node as Node2D).scale.x)
