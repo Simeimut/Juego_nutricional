@@ -6,11 +6,14 @@ signal interacted(actor: Node2D)
 @export var prompt_text: String = "Usar"
 @export var max_distance: float = 135.0
 
+var _collision_shape: CollisionShape2D
+
 
 func _ready() -> void:
 	add_to_group("interactable")
 	monitoring = false
 	monitorable = false
+	_collision_shape = get_node_or_null("CollisionShape2D") as CollisionShape2D
 
 
 func get_prompt() -> String:
@@ -20,9 +23,9 @@ func get_prompt() -> String:
 func can_interact(actor: Node2D) -> bool:
 	if not is_visible_in_tree() or actor == null:
 		return false
-	if get_prompt() == "":
+	if global_position.distance_to(actor.global_position) > max_distance:
 		return false
-	return global_position.distance_to(actor.global_position) <= max_distance
+	return get_prompt() != ""
 
 
 func set_highlight(active: bool) -> void:
@@ -30,11 +33,10 @@ func set_highlight(active: bool) -> void:
 
 
 func contains_point(world_position: Vector2) -> bool:
-	var shape_node := get_node_or_null("CollisionShape2D") as CollisionShape2D
-	if shape_node == null or shape_node.shape == null:
+	if _collision_shape == null or _collision_shape.shape == null:
 		return false
-	var local_position := shape_node.global_transform.affine_inverse() * world_position
-	var shape := shape_node.shape
+	var local_position := _collision_shape.global_transform.affine_inverse() * world_position
+	var shape := _collision_shape.shape
 	if shape is RectangleShape2D:
 		var rectangle := shape as RectangleShape2D
 		return Rect2(-rectangle.size * 0.5, rectangle.size).has_point(local_position)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="Script" path="res://scripts/food_world_scene.gd" id="1_scene"]
 [ext_resource type="Script" path="res://scripts/board_backdrop.gd" id="2_backdrop"]
@@ -13,6 +13,11 @@
 [ext_resource type="Texture2D" path="res://assets/market/crate.svg" id="11_crate"]
 [ext_resource type="Texture2D" path="res://assets/market/sack.svg" id="12_sack"]
 [ext_resource type="Texture2D" path="res://assets/garden/garden_05.png" id="13_basket_art"]
+[ext_resource type="Script" path="res://scripts/market_basket.gd" id="14_basket_script"]
+[ext_resource type="Script" path="res://scripts/market_ambient.gd" id="15_ambient"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_basket"]
+radius = 46.0
 
 [node name="FoodWorld" type="Node2D"]
 script = ExtResource("1_scene")
@@ -28,8 +33,23 @@ z_index = -100
 script = ExtResource("2_backdrop")
 mode = "market"
 
+[node name="MarketAmbient" type="Node2D" parent="."]
+script = ExtResource("15_ambient")
+
 [node name="ZoneLabels" type="Node2D" parent="."]
 z_index = 1
+
+[node name="FruitSignIcon" type="Sprite2D" parent="ZoneLabels"]
+position = Vector2(130, 146)
+scale = Vector2(0.14, 0.14)
+
+[node name="VegetableSignIcon" type="Sprite2D" parent="ZoneLabels"]
+position = Vector2(528, 146)
+scale = Vector2(0.14, 0.14)
+
+[node name="GrainSignIcon" type="Sprite2D" parent="ZoneLabels"]
+position = Vector2(926, 146)
+scale = Vector2(0.14, 0.14)
 
 [node name="FruitsLabel" type="Label" parent="ZoneLabels"]
 offset_left = 66.0
@@ -37,6 +57,8 @@ offset_top = 124.0
 offset_right = 418.0
 offset_bottom = 166.0
 theme_override_colors/font_color = Color(0.29, 0.35, 0.28, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.85)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 25
 text = "Frutas"
 horizontal_alignment = 1
@@ -49,6 +71,8 @@ offset_top = 124.0
 offset_right = 816.0
 offset_bottom = 166.0
 theme_override_colors/font_color = Color(0.25, 0.36, 0.26, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.85)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 25
 text = "Verduras"
 horizontal_alignment = 1
@@ -61,6 +85,8 @@ offset_top = 124.0
 offset_right = 1214.0
 offset_bottom = 166.0
 theme_override_colors/font_color = Color(0.41, 0.32, 0.20, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.85)
+theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 24
 text = "Granos y legumbres"
 horizontal_alignment = 1
@@ -121,89 +147,207 @@ position = Vector2(900, 540)
 scale = Vector2(0.48, 0.48)
 texture = ExtResource("12_sack")
 
-[node name="PicnicBasket" type="Sprite2D" parent="Props"]
-position = Vector2(1124, 566)
+[node name="CrateFruit" type="Sprite2D" parent="Props"]
+z_index = 1
+position = Vector2(76, 502)
+scale = Vector2(0.12, 0.12)
+
+[node name="CrateFruit2" type="Sprite2D" parent="Props"]
+z_index = 1
+position = Vector2(104, 502)
+scale = Vector2(0.11, 0.11)
+
+[node name="CrateVegetable" type="Sprite2D" parent="Props"]
+z_index = 1
+position = Vector2(1184, 502)
+scale = Vector2(0.12, 0.12)
+
+[node name="CrateVegetable2" type="Sprite2D" parent="Props"]
+z_index = 1
+position = Vector2(1212, 502)
+scale = Vector2(0.11, 0.11)
+
+[node name="SackGrain" type="Sprite2D" parent="Props"]
+z_index = 1
+position = Vector2(900, 516)
+scale = Vector2(0.10, 0.10)
+
+[node name="MarketBasket" type="Area2D" parent="Props"]
+position = Vector2(1124, 560)
+script = ExtResource("14_basket_script")
+max_distance = 140.0
+carry_offset = Vector2(0, -58)
+drop_offset = Vector2(0, 30)
+
+[node name="Art" type="Sprite2D" parent="Props/MarketBasket"]
 scale = Vector2(0.18, 0.18)
 texture = ExtResource("13_basket_art")
+
+[node name="Content_manzana" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(-20, -8)
+scale = Vector2(0.10, 0.10)
+
+[node name="Content_platano" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(16, -10)
+scale = Vector2(0.09, 0.09)
+
+[node name="Content_naranja" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(0, -18)
+scale = Vector2(0.10, 0.10)
+
+[node name="Content_fresa" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(-8, 8)
+scale = Vector2(0.09, 0.09)
+
+[node name="Content_tomate" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(22, 6)
+scale = Vector2(0.09, 0.09)
+
+[node name="Content_lechuga" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(-24, 10)
+scale = Vector2(0.09, 0.09)
+
+[node name="Content_zanahoria" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(8, 14)
+scale = Vector2(0.08, 0.08)
+
+[node name="Content_brocoli" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(-4, -2)
+scale = Vector2(0.09, 0.09)
+
+[node name="Content_maiz" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(26, -2)
+scale = Vector2(0.08, 0.08)
+
+[node name="Content_arroz" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(-28, -2)
+scale = Vector2(0.08, 0.08)
+
+[node name="Content_avena" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(12, 20)
+scale = Vector2(0.08, 0.08)
+
+[node name="Content_frijoles" type="Sprite2D" parent="Props/MarketBasket"]
+visible = false
+z_index = 1
+position = Vector2(-14, 20)
+scale = Vector2(0.08, 0.08)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Props/MarketBasket"]
+shape = SubResource("CircleShape2D_basket")
 
 [node name="Pickups" type="Node2D" parent="."]
 z_index = 4
 
 [node name="Apple" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(160, 224)
+position = Vector2(174, 436)
 ingredient_id = "manzana"
 pickup_id = "market_manzana"
 display_name = "manzana"
+icon_scale = 0.58
 
 [node name="Banana" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(322, 224)
+position = Vector2(268, 436)
 ingredient_id = "platano"
 pickup_id = "market_platano"
 display_name = "plátano"
+icon_scale = 0.58
 
 [node name="Orange" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(160, 294)
+position = Vector2(208, 482)
 ingredient_id = "naranja"
 pickup_id = "market_naranja"
 display_name = "naranja"
+icon_scale = 0.58
 
 [node name="Strawberry" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(322, 294)
+position = Vector2(298, 482)
 ingredient_id = "fresa"
 pickup_id = "market_fresa"
 display_name = "fresa"
+icon_scale = 0.58
 
 [node name="Tomato" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(558, 224)
+position = Vector2(572, 436)
 ingredient_id = "tomate"
 pickup_id = "market_tomate"
 display_name = "tomate"
+icon_scale = 0.58
 
 [node name="Lettuce" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(720, 224)
+position = Vector2(666, 436)
 ingredient_id = "lechuga"
 pickup_id = "market_lechuga"
 display_name = "lechuga"
+icon_scale = 0.58
 
 [node name="Carrot" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(558, 294)
+position = Vector2(606, 482)
 ingredient_id = "zanahoria"
 pickup_id = "market_zanahoria"
 display_name = "zanahoria"
+icon_scale = 0.58
 
 [node name="Broccoli" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(720, 294)
+position = Vector2(696, 482)
 ingredient_id = "brocoli"
 pickup_id = "market_brocoli"
 display_name = "brócoli"
+icon_scale = 0.58
 
 [node name="Corn" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(958, 224)
+position = Vector2(970, 436)
 ingredient_id = "maiz"
 pickup_id = "market_maiz"
 display_name = "maíz"
+icon_scale = 0.58
 
 [node name="Rice" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(1120, 224)
+position = Vector2(1064, 436)
 ingredient_id = "arroz"
 pickup_id = "market_arroz"
 display_name = "arroz"
+icon_scale = 0.58
 
 [node name="Oats" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(958, 294)
+position = Vector2(1004, 482)
 ingredient_id = "avena"
 pickup_id = "market_avena"
 display_name = "avena"
+icon_scale = 0.58
 
 [node name="Beans" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(1120, 294)
+position = Vector2(1094, 482)
 ingredient_id = "frijoles"
 pickup_id = "market_frijoles"
 display_name = "frijoles"
+icon_scale = 0.58
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 position = Vector2(640, 556)
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
 title_text = "Mundo de alimentos"
-info_text = "Recoge frutas, verduras y granos para llevarlos a la cocina."
+info_text = "Coge la canasta con G, recoge alimentos con E y llévalos a la cocina."
