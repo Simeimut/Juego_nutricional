@@ -1,5 +1,7 @@
 extends Node2D
 
+const KitchenUtensilsScript := preload("res://scripts/kitchen_utensils.gd")
+
 const RECIPE_ID := "ensalada_colorida"
 const REQUIRED := {
 	"lechuga": 1,
@@ -45,10 +47,12 @@ const LEMON := Color("#edf0bd")
 const WASH := Color("#dceef2")
 
 
-class IngredientCard extends Button:
+class KitchenCard extends Button:
 	var controller: Node
 	var ingredient_id: String
 	var ingredient_name: String
+	var font_size: int = 16
+	var extra: bool = false
 
 	func _get_drag_data(_at_position: Vector2) -> Variant:
 		if disabled or controller == null:
@@ -56,25 +60,21 @@ class IngredientCard extends Button:
 		var preview := Label.new()
 		preview.text = ingredient_name
 		preview.add_theme_color_override("font_color", INK)
-		preview.add_theme_font_size_override("font_size", 18)
+		preview.add_theme_font_size_override("font_size", font_size)
 		set_drag_preview(preview)
-		return {"ingredient_id": ingredient_id, "extra": false}
+		return {"ingredient_id": ingredient_id, "extra": extra}
 
 
-class ExtraCard extends Button:
-	var controller: Node
-	var ingredient_id: String
-	var ingredient_name: String
+class IngredientCard extends KitchenCard:
+	func _init() -> void:
+		font_size = 18
+		extra = false
 
-	func _get_drag_data(_at_position: Vector2) -> Variant:
-		if disabled or controller == null:
-			return null
-		var preview := Label.new()
-		preview.text = ingredient_name
-		preview.add_theme_color_override("font_color", INK)
-		preview.add_theme_font_size_override("font_size", 16)
-		set_drag_preview(preview)
-		return {"ingredient_id": ingredient_id, "extra": true}
+
+class ExtraCard extends KitchenCard:
+	func _init() -> void:
+		font_size = 16
+		extra = true
 
 
 class PlateDropArea extends Control:
@@ -96,6 +96,9 @@ class PlateDropArea extends Control:
 
 
 class DressingOverlay extends Control:
+	const MAX_POINTS := 256
+	const MIN_POINT_DISTANCE_SQ := 16.0
+
 	var points := PackedVector2Array()
 	var drawing := false
 
@@ -104,31 +107,37 @@ class DressingOverlay extends Control:
 			if event.pressed:
 				drawing = true
 				points.clear()
-				points.append(event.position)
-				queue_redraw()
+				_append_point(event.position)
 			elif drawing:
 				drawing = false
 				queue_redraw()
 		elif event is InputEventMouseMotion and drawing:
-			points.append(event.position)
-			queue_redraw()
+			_append_point(event.position)
 		elif event is InputEventScreenTouch:
 			drawing = event.pressed
 			if event.pressed:
 				points.clear()
-				points.append(event.position)
-			queue_redraw()
+				_append_point(event.position)
+			else:
+				queue_redraw()
 		elif event is InputEventScreenDrag and drawing:
-			points.append(event.position)
-			queue_redraw()
+			_append_point(event.position)
 		if event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventScreenDrag:
 			accept_event()
+
+	func _append_point(point: Vector2) -> void:
+		if not points.is_empty() and points[points.size() - 1].distance_squared_to(point) < MIN_POINT_DISTANCE_SQ:
+			return
+		points.append(point)
+		if points.size() > MAX_POINTS:
+			points.remove_at(0)
+		queue_redraw()
 
 	func _draw() -> void:
 		if points.size() > 1:
 			draw_polyline(points, Color("#efad69"), 7.0, true)
-			for point in points:
-				draw_circle(point, 3.0, Color("#ffdf9a"))
+			for index in range(0, points.size(), 2):
+				draw_circle(points[index], 3.0, Color("#ffdf9a"))
 
 
 @onready var hud: GameHUD = $HUD
@@ -162,15 +171,23 @@ var _reward_overlay: ColorRect
 var _character: TextureRect
 var _reaction_label: Label
 var _character_tween: Tween
+var _style_cache: Dictionary = {}
 var _time: float = 0.0
 var _washed := false
 var _cut := false
 var _eating := false
 var _salad_finished := false
 var _dressing_mode := ""
+var _reduce := false
+var _utensils: Control
+var _utensils_announced := false
+var _board_base_rotation := 0.0
+var _tongs_base_rotation := 0.0
+var _bowl_base_scale := Vector2.ONE
 
 
 func _ready() -> void:
+	_reduce = GameState.reduce_motion_enabled()
 	hud.show_touch_controls = false
 	hud.show_inventory = false
 	hud.info_text = ""
@@ -179,24 +196,61 @@ func _ready() -> void:
 	var inventory_panel := hud.get_node("Root/InventoryPanel") as Control
 	inventory_panel.visible = false
 	var message_panel := hud.get_node("Root/MessagePanel") as Control
-	message_panel.anchor_left = 0.5
+	message_panel.anchor_left = 0.0
 	message_panel.anchor_top = 0.0
-	message_panel.anchor_right = 0.5
+	message_panel.anchor_right = 0.0
 	message_panel.anchor_bottom = 0.0
-	message_panel.offset_left = -250.0
-	message_panel.offset_right = 250.0
-	message_panel.offset_top = 110.0
-	message_panel.offset_bottom = 170.0
+	message_panel.offset_left = 40.0
+	message_panel.offset_right = 312.0
+	message_panel.offset_top = 78.0
+	message_panel.offset_bottom = 142.0
 	_connect_kitchen_art()
 	_build_flatlay()
+	_setup_utensils()
 	GameState.progress_changed.connect(_refresh_inventory)
 	_refresh_inventory()
 
 
+func _exit_tree() -> void:
+	if _character_tween != null and _character_tween.is_valid():
+		_character_tween.kill()
+	if GameState.progress_changed.is_connected(_refresh_inventory):
+		GameState.progress_changed.disconnect(_refresh_inventory)
+
+
 func _process(delta: float) -> void:
 	_time += delta
+	if _reduce:
+		return
 	if _character != null:
 		_character.position.y = sin(_time * 2.3) * 1.2
+	if cutting_board != null:
+		cutting_board.rotation = _board_base_rotation + sin(_time * 0.7) * 0.015
+	if tongs != null:
+		tongs.rotation = _tongs_base_rotation + sin(_time * 1.2 + 1.0) * 0.05
+	if dressing_bowl != null:
+		dressing_bowl.scale = _bowl_base_scale * (1.0 + sin(_time * 1.1) * 0.008)
+
+
+func _setup_utensils() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "UtensilCanvas"
+	layer.layer = 3
+	add_child(layer)
+	_utensils = KitchenUtensilsScript.new()
+	_utensils.name = "KitchenUtensils"
+	layer.add_child(_utensils)
+	_utensils.connect("processed_changed", _on_utensils_processed)
+
+
+func _on_utensils_processed(count: int, total: int) -> void:
+	if hud == null:
+		return
+	if count >= total and not _utensils_announced:
+		_utensils_announced = true
+		hud.show_message("¡Ya usaste todos los utensilios! La cocina está viva.", 3.2)
+	elif count == 1:
+		hud.show_message("¡Bien! Arrastra los utensilios y descubre qué hacen.", 2.6)
 
 
 func _connect_kitchen_art() -> void:
@@ -205,6 +259,9 @@ func _connect_kitchen_art() -> void:
 	_apply_kitchen_sprite(dressing_bowl, "dressing_bowl")
 	_apply_kitchen_sprite(tongs, "tongs")
 	_apply_kitchen_sprite(finished_salad, "finished_salad")
+	_board_base_rotation = cutting_board.rotation
+	_tongs_base_rotation = tongs.rotation
+	_bowl_base_scale = dressing_bowl.scale
 	finished_salad.visible = false
 	finished_salad.modulate = Color.WHITE
 	finished_salad.scale = Vector2.ONE * PLATE_ART_SCALE
@@ -274,7 +331,7 @@ func _build_flatlay() -> void:
 	background.name = "GinghamTablecloth"
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var gingham := ShaderMaterial.new()
-	gingham.shader = load("res://assets/ui/gingham.gdshader") as Shader
+	gingham.shader = ArtAssets.shader("res://assets/ui/gingham.gdshader")
 	gingham.set_shader_parameter("checks", Vector2(26.0, 15.0))
 	background.material = gingham
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -423,7 +480,7 @@ func _build_right_column() -> void:
 	_character.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_character.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_character.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var circle_shader := load("res://assets/ui/circle_mask.gdshader") as Shader
+	var circle_shader := ArtAssets.shader("res://assets/ui/circle_mask.gdshader")
 	if circle_shader != null:
 		var circle_material := ShaderMaterial.new()
 		circle_material.shader = circle_shader
@@ -552,6 +609,7 @@ func _make_ingredient_card(ingredient_id: String) -> IngredientCard:
 	var icon := TextureRect.new()
 	icon.texture = ArtAssets.food_texture(ingredient_id)
 	icon.custom_minimum_size = Vector2(54.0, 54.0)
+	icon.size = Vector2(54.0, 54.0)
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -626,18 +684,22 @@ func _make_button(value: String, color: Color) -> Button:
 
 
 func _panel_style(fill: Color, outline: Color, radius: int = 20) -> StyleBoxFlat:
+	var key := "%s|%s|%d" % [fill.to_html(true), outline.to_html(true), radius]
+	if _style_cache.has(key):
+		return _style_cache[key] as StyleBoxFlat
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
 	style.border_color = outline
-	style.set_border_width_all(2)
+	style.set_border_width_all(3)
 	style.set_corner_radius_all(radius)
-	style.content_margin_left = 10.0
-	style.content_margin_top = 6.0
-	style.content_margin_right = 10.0
-	style.content_margin_bottom = 6.0
-	style.shadow_color = Color(0.19, 0.23, 0.19, 0.12)
-	style.shadow_size = 5
-	style.shadow_offset = Vector2(0.0, 3.0)
+	style.content_margin_left = 11.0
+	style.content_margin_top = 7.0
+	style.content_margin_right = 11.0
+	style.content_margin_bottom = 7.0
+	style.shadow_color = Color(0.19, 0.23, 0.19, 0.18)
+	style.shadow_size = 7
+	style.shadow_offset = Vector2(0.0, 4.0)
+	_style_cache[key] = style
 	return style
 
 
@@ -817,6 +879,8 @@ func _eat_salad() -> void:
 	_cut_button.disabled = true
 	_eat_button.disabled = true
 	await _play_eating_animation()
+	if not is_instance_valid(self) or not is_inside_tree():
+		return
 	_show_reward()
 
 
@@ -868,7 +932,10 @@ func _play_eating_animation() -> void:
 			flight.parallel().tween_property(morsel, "scale", Vector2(0.2, 0.2), 0.42)
 			flight.parallel().tween_property(morsel, "rotation", 2.4, 0.42)
 			await flight.finished
-			morsel.queue_free()
+			if not is_instance_valid(self) or not is_inside_tree():
+				return
+			if is_instance_valid(morsel):
+				morsel.queue_free()
 		_spawn_particles(mouth)
 		var factor := 0.84 - float(bite) * 0.13
 		var shrink := create_tween()
@@ -876,6 +943,8 @@ func _play_eating_animation() -> void:
 		shrink.parallel().tween_property(finished_salad, "modulate:a", 0.82 - float(bite) * 0.18, 0.3)
 		shrink.parallel().tween_property(ingredient_layer, "scale", Vector2.ONE * factor, 0.3)
 		await shrink.finished
+		if not is_instance_valid(self) or not is_inside_tree():
+			return
 	finished_salad.visible = false
 	ingredient_layer.visible = false
 
@@ -897,7 +966,8 @@ func _spawn_particles(target: Vector2) -> void:
 	particles.color = Color("#f3c46c")
 	_root_ui.add_child(particles)
 	await get_tree().create_timer(0.9).timeout
-	particles.queue_free()
+	if is_instance_valid(particles):
+		particles.queue_free()
 
 
 func _spawn_sparkles() -> void:
@@ -960,6 +1030,7 @@ func _show_reward() -> void:
 	empty_plate.visible = false
 	if _dressing_overlay != null:
 		_dressing_overlay.visible = false
+		_dressing_overlay.drawing = false
 		_dressing_overlay.points.clear()
 		_dressing_overlay.queue_redraw()
 	_reward_overlay.visible = true
@@ -979,6 +1050,7 @@ func _repeat_recipe() -> void:
 	empty_plate.visible = true
 	if _dressing_overlay != null:
 		_dressing_overlay.visible = true
+		_dressing_overlay.drawing = false
 		_dressing_overlay.points.clear()
 		_dressing_overlay.queue_redraw()
 	ingredient_layer.visible = true
