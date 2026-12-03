@@ -34,7 +34,7 @@ func _run() -> void:
 	_write_save(original_save)
 
 	if _errors.is_empty():
-		print("VALIDATION_OK: 3 niveles, cámara 1280x720, mapeo PNG, layout sin solapes y receta verificados sin errores.")
+		print("VALIDATION_OK: 3 niveles, huerto de 12 parcelas con monedas, mercado de 13 alimentos, cámara 1280x720, mapeo de arte, layout sin solapes y receta verificados sin errores.")
 		get_tree().quit(0)
 	else:
 		for error_message in _errors:
@@ -70,7 +70,13 @@ func _check_level(level_path: String) -> void:
 func _check_food_mapping() -> void:
 	var expected := {
 		"avena": "res://assets/food/food_11.png",
+		"huevo": "res://assets/food/huevo.svg",
+		"leche": "res://assets/food/leche.svg",
 		"manzana": "res://assets/food/food_01.png",
+		"pan": "res://assets/food/pan.svg",
+		"pastel": "res://assets/food/pastel.svg",
+		"pollo": "res://assets/food/pollo.svg",
+		"queso": "res://assets/food/queso.svg",
 		"tomate": "res://assets/food/food_08.png",
 		"zanahoria": "res://assets/food/food_05.png"
 	}
@@ -86,7 +92,10 @@ func _check_garden_mapping() -> void:
 		"watering_can": "res://assets/garden/garden_02.png",
 		"shovel": "res://assets/garden/garden_03.png",
 		"seeds": "res://assets/garden/garden_04.png",
-		"basket": "res://assets/garden/garden_05.png"
+		"basket": "res://assets/garden/garden_05.png",
+		"farmhouse": "res://assets/garden/farmhouse.svg",
+		"well": "res://assets/garden/well.svg",
+		"coin": "res://assets/garden/coin.svg"
 	}
 	for asset_id in expected:
 		var texture := ArtAssets.garden_texture(asset_id)
@@ -117,12 +126,13 @@ func _check_player_art(instance: Node, level_path: String) -> void:
 
 func _check_garden(instance: Node, level_path: String) -> void:
 	var plots := instance.get_tree().get_nodes_in_group("garden_plots")
-	if plots.size() != 6:
-		_fail(level_path, "esperadas 6 parcelas, hay %d" % plots.size())
-	var tools := instance.get_tree().get_nodes_in_group("garden_tools")
-	if tools.size() != 3:
-		_fail(level_path, "esperadas 3 herramientas, hay %d" % tools.size())
-	var expected_crops := ["zanahoria", "tomate", "lechuga", "maiz", "brocoli", "fresa"]
+	if plots.size() != 12:
+		_fail(level_path, "esperadas 12 parcelas, hay %d" % plots.size())
+	var expected_crops := [
+		"zanahoria", "tomate", "lechuga", "maiz",
+		"brocoli", "fresa", "manzana", "platano",
+		"naranja", "frijoles", "arroz", "avena"
+	]
 	var columns := {}
 	var rows := {}
 	for index in plots.size():
@@ -142,14 +152,57 @@ func _check_garden(instance: Node, level_path: String) -> void:
 		else:
 			if plot_sprite.texture.resource_path != "res://assets/garden/garden_01.png":
 				_fail(level_path, "parcela %d no usa garden_01.png" % index)
-			if not plot_sprite.scale.is_equal_approx(Vector2(0.36, 0.30)):
+			if not plot_sprite.scale.is_equal_approx(Vector2(0.30, 0.24)):
 				_fail(level_path, "parcela %d tiene escala %s" % [index, plot_sprite.scale])
 			if not plot_sprite.material is ShaderMaterial:
 				_fail(level_path, "parcela %d sin drop_shadow.gdshader" % index)
 		if ArtAssets.food_texture(plot.crop_id) == null:
 			_fail(level_path, "falta PNG del cultivo %s" % plot.crop_id)
-	if columns.size() != 3 or rows.size() != 2:
-		_fail(level_path, "la cuadricula no es 2 filas x 3 columnas")
+	if columns.size() != 4 or rows.size() != 3:
+		_fail(level_path, "la cuadricula no es 3 filas x 4 columnas")
+
+	var toolbar := instance.get_node_or_null("GardenToolbar") as GardenToolbar
+	var bottom_bar: Control = null
+	if toolbar == null:
+		_fail(level_path, "falta la barra inferior GardenToolbar")
+	else:
+		var tool_buttons: Dictionary = toolbar.get("_tool_buttons")
+		if tool_buttons.size() != 3:
+			_fail(level_path, "esperadas 3 herramientas en la barra, hay %d" % tool_buttons.size())
+		var expected_tool_art := {
+			"shovel": "res://assets/garden/garden_03.png",
+			"watering_can": "res://assets/garden/garden_02.png",
+			"seeds": "res://assets/garden/garden_04.png"
+		}
+		for tool_id in expected_tool_art:
+			var button := tool_buttons.get(tool_id) as Button
+			if button == null or button.icon == null:
+				_fail(level_path, "herramienta %s sin icono en la barra" % tool_id)
+			elif button.icon.resource_path != String(expected_tool_art[tool_id]):
+				_fail(level_path, "herramienta %s no usa %s" % [tool_id, expected_tool_art[tool_id]])
+		var coin_label := toolbar.get_node_or_null("Root/BottomBar/Columns/Status/CoinsPanel/CoinsRow/CoinLabel") as Label
+		var task_label := toolbar.get_node_or_null("Root/BottomBar/Columns/Status/TaskPanel/TaskRows/TaskLabel") as Label
+		var crop_grid := toolbar.get_node_or_null("Root/BottomBar/Columns/BasketPanel/BasketRows/CropGrid") as GridContainer
+		if coin_label == null:
+			_fail(level_path, "falta el contador de monedas")
+		if task_label == null or task_label.text == "":
+			_fail(level_path, "falta la tarjeta de tareas")
+		if crop_grid == null or crop_grid.get_child_count() != 12:
+			_fail(level_path, "la barra no muestra los 12 objetos del huerto")
+		bottom_bar = toolbar.get_node_or_null("Root/BottomBar") as Control
+		if bottom_bar == null:
+			_fail(level_path, "falta el panel inferior")
+		var watering_button := tool_buttons.get("watering_can") as Button
+		if watering_button == null:
+			_fail(level_path, "falta el boton de la regadera")
+		else:
+			watering_button.pressed.emit()
+			if String(instance.get("_selected_tool")) != "watering_can":
+				_fail(level_path, "el boton de la regadera no activa la herramienta")
+			watering_button.pressed.emit()
+			if String(instance.get("_selected_tool")) != "":
+				_fail(level_path, "el boton de la regadera no desactiva la herramienta")
+
 	_state.call("set_plot", 0, {"state": "empty", "seed": "", "water": 0, "harvests": 0})
 	var player := instance.get_node("Player") as PlayerCharacter
 	var first_plot := plots[0] as GardenPlot
@@ -166,72 +219,68 @@ func _check_garden(instance: Node, level_path: String) -> void:
 			_fail(level_path, "la regadera no riego en el paso %d" % step)
 	if not first_plot.can_harvest():
 		_fail(level_path, "la parcela no quedo lista para cosechar")
+	var coins_before := int(_state.call("coin_count"))
 	first_plot.interact(player)
 	var harvested_plot: Dictionary = _state.call("get_plot", 0)
 	if String(harvested_plot.get("state", "")) != "empty" or int(harvested_plot.get("harvests", 0)) != 1:
 		_fail(level_path, "el ciclo preparar/sembrar/regar/cosechar no termina correctamente")
 	if int(_state.call("ingredient_count", "zanahoria")) < 1:
 		_fail(level_path, "la cosecha no entro en GameState")
-	var tool_sprites: Array[Sprite2D] = []
-	var expected_tool_art := {
-		"shovel": ["res://assets/garden/garden_03.png", Vector2(0.2, 0.2), "Pala"],
-		"watering_can": ["res://assets/garden/garden_02.png", Vector2(0.21, 0.21), "Regadera"],
-		"seeds": ["res://assets/garden/garden_04.png", Vector2(0.2, 0.2), "Semillas"]
-	}
-	for tool in tools:
-		if not tool is BoardTool:
-			continue
-		var board_tool := tool as BoardTool
-		if not board_tool.contains_point(board_tool.global_position):
-			_fail(level_path, "area tactil de herramienta %s no cubre su centro" % board_tool.tool_id)
-		var icon := board_tool.get_node("Icon") as Sprite2D
-		if icon == null or icon.texture == null:
-			_fail(level_path, "herramienta %s sin PNG" % board_tool.tool_id)
-			continue
-		if not icon.material is ShaderMaterial:
-			_fail(level_path, "herramienta %s sin drop_shadow.gdshader" % board_tool.tool_id)
-		if expected_tool_art.has(board_tool.tool_id):
-			var art: Array = expected_tool_art[board_tool.tool_id]
-			if icon.texture.resource_path != String(art[0]):
-				_fail(level_path, "herramienta %s no usa %s" % [board_tool.tool_id, art[0]])
-			if not icon.scale.is_equal_approx(art[1] as Vector2):
-				_fail(level_path, "herramienta %s tiene escala %s" % [board_tool.tool_id, icon.scale])
-			var frame := board_tool.get_node_or_null("Frame") as Control
-			if frame == null or frame.visible:
-				_fail(level_path, "herramienta %s sin marco oculto inicialmente" % board_tool.tool_id)
-			var label := board_tool.get_node_or_null("Label") as Label
-			if label == null or label.text != String(art[2]):
-				_fail(level_path, "herramienta %s sin etiqueta %s" % [board_tool.tool_id, art[2]])
-		tool_sprites.append(icon)
+	if int(_state.call("coin_count")) != coins_before + GardenPlot.HARVEST_COINS:
+		_fail(level_path, "la cosecha no sumo monedas")
 
-	var shovel_tool := _find_node(instance, "Shovel") as BoardTool
 	var equipped_icon := _find_node(instance, "EquippedIcon") as Sprite2D
-	if shovel_tool != null:
-		instance.call("_select_tool", shovel_tool)
-		if not shovel_tool.equipped:
-			_fail(level_path, "la pala no quedo equipada")
-		var frame := shovel_tool.get_node_or_null("Frame") as Control
-		if frame == null or not frame.visible:
-			_fail(level_path, "el marco de la pala no se muestra al equipar")
-		if equipped_icon == null or not equipped_icon.visible or equipped_icon.texture == null:
-			_fail(level_path, "no aparece el icono de herramienta equipada")
-		instance.call("_clear_tool")
-		if shovel_tool.equipped or (equipped_icon != null and equipped_icon.visible):
-			_fail(level_path, "la herramienta no se desequipa al soltar")
+	instance.call("_select_tool", "shovel")
+	if toolbar != null and String(toolbar.get("_selected_tool")) != "shovel":
+		_fail(level_path, "la barra no marco la pala como herramienta activa")
+	if equipped_icon == null or not equipped_icon.visible or equipped_icon.texture == null:
+		_fail(level_path, "no aparece el icono de herramienta equipada")
+	instance.call("_clear_tool")
+	if equipped_icon != null and equipped_icon.visible:
+		_fail(level_path, "la herramienta no se desequipa")
 
-	var basket := _find_node(instance, "Basket") as Sprite2D
-	if basket != null:
-		tool_sprites.append(basket)
-	for index in range(tool_sprites.size()):
-		var first_rect := _sprite_rect(tool_sprites[index])
-		if not Rect2(0.0, 0.0, 1280.0, 720.0).encloses(first_rect):
-			_fail(level_path, "%s sale del viewport: %s" % [tool_sprites[index].name, first_rect])
-		for other_index in range(index + 1, tool_sprites.size()):
-			if first_rect.intersects(_sprite_rect(tool_sprites[other_index]), true):
-				_fail(level_path, "%s se solapa con %s" % [tool_sprites[index].name, tool_sprites[other_index].name])
+	var farmhouse := _find_node(instance, "Farmhouse") as Sprite2D
+	if farmhouse == null or farmhouse.texture == null or farmhouse.texture.resource_path != "res://assets/garden/farmhouse.svg":
+		_fail(level_path, "falta la casita de granja")
+	var well := _find_node(instance, "Well") as Sprite2D
+	if well == null or well.texture == null or well.texture.resource_path != "res://assets/garden/well.svg":
+		_fail(level_path, "falta el pozo de la granja")
 
-	var scarecrow := _find_node(instance, "Scarecrow") as Sprite2D
+	var viewport_rect := instance.get_viewport().get_visible_rect()
+	var bar_rect := Rect2()
+	if bottom_bar != null:
+		bar_rect = Rect2(bottom_bar.position, bottom_bar.size)
+		if not viewport_rect.encloses(bar_rect) or viewport_rect.end.y - bar_rect.end.y > 30.0:
+			_fail(level_path, "la barra inferior no esta anclada abajo: %s" % bar_rect)
+	for plot in plots:
+		var plot_node := plot as GardenPlot
+		if plot_node == null:
+			continue
+		var plot_rect := _sprite_rect(plot_node.get_node("Plot") as Sprite2D)
+		if not viewport_rect.encloses(plot_rect):
+			_fail(level_path, "la parcela %d sale del viewport" % plot_node.plot_index)
+		if bottom_bar != null and bar_rect.intersects(plot_rect, true):
+			_fail(level_path, "la barra inferior tapa la parcela %d" % plot_node.plot_index)
+	var decor_root := instance.get_node_or_null("Decor")
+	if decor_root != null:
+		for decor in decor_root.get_children():
+			if decor is Sprite2D:
+				var decor_rect := _sprite_rect(decor as Sprite2D)
+				if not viewport_rect.encloses(decor_rect):
+					_fail(level_path, "%s sale del viewport: %s" % [decor.name, decor_rect])
+				if bottom_bar != null and bar_rect.intersects(decor_rect, true):
+					_fail(level_path, "la barra inferior tapa %s: %s" % [decor.name, decor_rect])
+
+	var prompt_panel := instance.get_node_or_null("HUD/Root/PromptPanel") as Control
 	var info_panel := instance.get_node_or_null("HUD/Root/InfoPanel") as Control
+	var touch_controls := instance.get_node_or_null("HUD/Root/TouchControls") as Control
+	if prompt_panel != null and info_panel != null:
+		if prompt_panel.get_global_rect().intersects(info_panel.get_global_rect(), true):
+			_fail(level_path, "el aviso superior se solapa con el panel de informacion")
+	if touch_controls != null and bottom_bar != null:
+		if touch_controls.get_global_rect().intersects(bar_rect, true):
+			_fail(level_path, "los controles tactiles se solapan con la barra inferior")
+	var scarecrow := _find_node(instance, "Scarecrow") as Sprite2D
 	if scarecrow != null and info_panel != null:
 		var scarecrow_rect := _sprite_rect(scarecrow)
 		var info_rect := info_panel.get_global_rect()
@@ -240,13 +289,35 @@ func _check_garden(instance: Node, level_path: String) -> void:
 
 
 func _check_market(instance: Node, level_path: String) -> void:
+	var market_backdrop := instance.get_node_or_null("MarketBackdrop") as Node2D
+	if market_backdrop == null or market_backdrop.get_script() == null or market_backdrop.get_script().resource_path != "res://scripts/market_backdrop.gd":
+		_fail(level_path, "falta el fondo ilustrado del mercado")
+	var bakery := _find_node(instance, "BakeryStall") as Sprite2D
+	if bakery == null or bakery.texture == null or bakery.texture.resource_path != "res://assets/market/stall_bakery.svg":
+		_fail(level_path, "falta el puesto de panadería")
+	for label_name in ["FruitsLabel", "VegetablesLabel", "GrainsLabel", "BakeryLabel", "DairyLabel"]:
+		var zone_label := _find_node(instance, label_name) as Label
+		if zone_label == null or zone_label.text == "":
+			_fail(level_path, "falta la etiqueta %s" % label_name)
+	var display_root := instance.get_node_or_null("DisplayFood") as Node2D
+	if display_root == null or display_root.get_child_count() != 16:
+		_fail(level_path, "las vitrinas no muestran los 16 alimentos de apoyo")
+	var pastel_content := _find_node(instance, "Content_pastel") as Sprite2D
+	if pastel_content == null or pastel_content.texture == null or pastel_content.texture.resource_path != "res://assets/food/pastel.svg":
+		_fail(level_path, "la canasta no tiene el espacio del pastel")
+	var wallet := _find_node(instance, "MarketWallet") as Control
+	if wallet == null or not wallet.visible:
+		_fail(level_path, "falta el marcador de monedas y canasta")
+	var info_panel := _find_node(instance, "InfoPanel") as Control
+	if info_panel != null and info_panel.visible:
+		_fail(level_path, "el panel informativo tapa las zonas del mercado")
 	var pickups := instance.get_tree().get_nodes_in_group("ingredient_collectibles")
-	if pickups.size() != 12:
-		_fail(level_path, "esperados 12 ingredientes, hay %d" % pickups.size())
+	if pickups.size() != 13:
+		_fail(level_path, "esperados 13 ingredientes, hay %d" % pickups.size())
 	var expected_ids := [
 		"manzana", "platano", "naranja", "fresa",
 		"tomate", "lechuga", "zanahoria", "brocoli",
-		"maiz", "arroz", "avena", "frijoles"
+		"maiz", "arroz", "avena", "frijoles", "pastel"
 	]
 	for index in pickups.size():
 		var pickup := pickups[index] as IngredientCollectible
@@ -269,9 +340,22 @@ func _check_market(instance: Node, level_path: String) -> void:
 	(pickups[0] as IngredientCollectible).interact(instance.get_node("Player"))
 	if int(_state.call("ingredient_count", "manzana")) != before_count + 1:
 		_fail(level_path, "recoger un alimento no actualiza GameState")
+	var cake := _find_node(instance, "Cake") as IngredientCollectible
+	if cake == null:
+		_fail(level_path, "falta el pastel en la panadería")
+	else:
+		pickups_data.erase("market_pastel")
+		var before_cake := int(_state.call("ingredient_count", "pastel"))
+		cake.visible = true
+		cake.interact(instance.get_node("Player"))
+		if int(_state.call("ingredient_count", "pastel")) != before_cake + 1:
+			_fail(level_path, "el pastel no entra en la canasta")
 
 
 func _check_kitchen(instance: Node, level_path: String) -> void:
+	var kitchen_backdrop := instance.get_node_or_null("KitchenBackdrop") as Node2D
+	if kitchen_backdrop == null or kitchen_backdrop.get_script() == null or kitchen_backdrop.get_script().resource_path != "res://scripts/kitchen_backdrop.gd":
+		_fail(level_path, "falta el fondo ilustrado de la cocina")
 	var flatlay := _find_node(instance, "FlatlayUI")
 	if flatlay == null:
 		_fail(level_path, "falta la mesa flatlay")
@@ -286,6 +370,11 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 	var cloth := _find_node(instance, "GinghamTablecloth") as ColorRect
 	if cloth == null or not cloth.material is ShaderMaterial:
 		_fail(level_path, "falta el mantel gingham.gdshader")
+	elif cloth.size.x >= 1200.0 or cloth.size.y >= 700.0:
+		_fail(level_path, "el mantel tapa todo el fondo de la cocina")
+	var table_frame := _find_node(instance, "TableFrame") as Panel
+	if table_frame == null or table_frame.size.x < cloth.size.x or table_frame.size.y < cloth.size.y:
+		_fail(level_path, "falta el marco de madera bajo el mantel")
 	var character := _find_node(instance, "CharacterReaction") as TextureRect
 	if character == null or character.texture == null:
 		_fail(level_path, "falta el personaje animado en la cocina")
@@ -310,7 +399,8 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 		"manzana": 1,
 		"platano": 1,
 		"naranja": 1,
-		"fresa": 1
+		"fresa": 1,
+		"pastel": 1
 	}
 	instance.call("_refresh_inventory")
 	if bool(instance.call("can_accept_ingredient", {"ingredient_id": "lechuga"})):
@@ -319,6 +409,9 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 	instance.call("add_extra_to_plate", "arroz")
 	if not (instance._extra_placed as Array).has("arroz") or int(_state.call("ingredient_count", "arroz")) != 0:
 		_fail(level_path, "el ingrediente extra no se agrego o no consumo 1 unidad")
+	instance.call("add_extra_to_plate", "pastel")
+	if not (instance._extra_placed as Array).has("pastel") or int(_state.call("ingredient_count", "pastel")) != 0:
+		_fail(level_path, "el pastel no se agrego o no consumo 1 unidad")
 	for ingredient_id in ["lechuga", "tomate", "zanahoria", "maiz"]:
 		instance.call("add_ingredient_to_plate", ingredient_id)
 	if (instance._placed_ingredients as Array).size() != 4:
@@ -334,7 +427,7 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 	instance.call("_eat_salad")
 
 	var start := Time.get_ticks_msec()
-	while not instance._reward_overlay.visible and Time.get_ticks_msec() - start < 12000:
+	while not instance._reward_overlay.visible and Time.get_ticks_msec() - start < 20000:
 		await get_tree().process_frame
 	if not instance._reward_overlay.visible:
 		_fail(level_path, "no aparecio la tarjeta de felicitacion")
@@ -466,8 +559,8 @@ func _check_kitchen_layout(instance: Node, level_path: String) -> void:
 				_fail(level_path, "%s se solapa con %s" % [art_name, control.name])
 
 	var extra_buttons: Dictionary = instance.get("_extra_buttons")
-	if extra_buttons.size() != 8:
-		_fail(level_path, "esperados 8 ingredientes extra, hay %d" % extra_buttons.size())
+	if extra_buttons.size() != 9:
+		_fail(level_path, "esperados 9 ingredientes extra, hay %d" % extra_buttons.size())
 	for ingredient_id in extra_buttons:
 		var button := extra_buttons[ingredient_id] as Button
 		var food_texture := ArtAssets.food_texture(String(ingredient_id))

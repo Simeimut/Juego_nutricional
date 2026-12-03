@@ -17,7 +17,7 @@ const INGREDIENT_NAMES := {
 }
 const EXTRA_IDS := [
 	"arroz", "frijoles", "brocoli", "avena",
-	"manzana", "platano", "naranja", "fresa"
+	"manzana", "platano", "naranja", "fresa", "pastel"
 ]
 const EXTRA_NAMES := {
 	"arroz": "Arroz",
@@ -27,7 +27,23 @@ const EXTRA_NAMES := {
 	"manzana": "Manzana",
 	"platano": "Plátano",
 	"naranja": "Naranja",
-	"fresa": "Fresa"
+	"fresa": "Fresa",
+	"pastel": "Pastel"
+}
+const INGREDIENT_GROUPS := {
+	"lechuga": "Verduras",
+	"tomate": "Verduras",
+	"zanahoria": "Verduras",
+	"maiz": "Granos",
+	"arroz": "Granos",
+	"frijoles": "Legumbres",
+	"brocoli": "Verduras",
+	"avena": "Granos",
+	"manzana": "Frutas",
+	"platano": "Frutas",
+	"naranja": "Frutas",
+	"fresa": "Frutas",
+	"pastel": "Panadería"
 }
 const PLATE_ART_SCALE := 0.62
 const PLATE_OFFSETS := [
@@ -327,12 +343,47 @@ func _build_flatlay() -> void:
 	_root_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui_layer.add_child(_root_ui)
 
+	var table_shadow := Panel.new()
+	table_shadow.position = Vector2(350.0, 152.0)
+	table_shadow.size = Vector2(580.0, 408.0)
+	var shadow_style := StyleBoxFlat.new()
+	shadow_style.bg_color = Color(0.40, 0.27, 0.17, 0.16)
+	shadow_style.set_corner_radius_all(40)
+	table_shadow.add_theme_stylebox_override("panel", shadow_style)
+	table_shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root_ui.add_child(table_shadow)
+
+	var table_frame := Panel.new()
+	table_frame.name = "TableFrame"
+	table_frame.position = Vector2(360.0, 164.0)
+	table_frame.size = Vector2(560.0, 388.0)
+	table_frame.add_theme_stylebox_override("panel", _panel_style(Color("#C78B56"), Color("#9B643F"), 32))
+	table_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root_ui.add_child(table_frame)
+
+	var table_rim := Panel.new()
+	table_rim.name = "TableRim"
+	table_rim.position = Vector2(366.0, 170.0)
+	table_rim.size = Vector2(548.0, 376.0)
+	var rim_style := StyleBoxFlat.new()
+	rim_style.bg_color = Color("#D9A06B")
+	rim_style.border_color = Color("#B98556")
+	rim_style.set_border_width_all(2)
+	rim_style.set_corner_radius_all(27)
+	table_rim.add_theme_stylebox_override("panel", rim_style)
+	table_rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root_ui.add_child(table_rim)
+
 	var background := ColorRect.new()
 	background.name = "GinghamTablecloth"
-	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.position = Vector2(372.0, 174.0)
+	background.size = Vector2(536.0, 362.0)
 	var gingham := ShaderMaterial.new()
 	gingham.shader = ArtAssets.shader("res://assets/ui/gingham.gdshader")
-	gingham.set_shader_parameter("checks", Vector2(26.0, 15.0))
+	gingham.set_shader_parameter("checks", Vector2(17.0, 11.0))
+	gingham.set_shader_parameter("base_color", Color("#FFF6E8"))
+	gingham.set_shader_parameter("check_color", Color("#F7DDE0"))
+	gingham.set_shader_parameter("stripe_color", Color("#EBC9CE"))
 	background.material = gingham
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root_ui.add_child(background)
@@ -624,6 +675,9 @@ func _make_ingredient_card(ingredient_id: String) -> IngredientCard:
 	var name_label := _make_label(card.ingredient_name, 16, INK)
 	name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_column.add_child(name_label)
+	var group_label := _make_label(String(INGREDIENT_GROUPS.get(ingredient_id, "Alimentos")), 10, Color("#67845A"))
+	group_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text_column.add_child(group_label)
 	var quantity_label := _make_label("0 disponibles", 12, MUTED_INK)
 	quantity_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text_column.add_child(quantity_label)

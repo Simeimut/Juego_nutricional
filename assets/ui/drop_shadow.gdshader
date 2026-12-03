@@ -8,18 +8,18 @@ void fragment() {
 	vec4 base = texture(TEXTURE, UV);
 	if (base.a >= 0.999) {
 		COLOR = base;
-		return;
-	}
-	float shadow = 0.0;
-	vec2 texel = TEXTURE_PIXEL_SIZE;
-	vec2 spread = texel * max(shadow_softness, 0.0) * 0.75;
-	for (int y = -1; y <= 1; y++) {
-		for (int x = -1; x <= 1; x++) {
-			vec2 sample_uv = clamp(UV + shadow_offset * texel + vec2(float(x), float(y)) * spread, vec2(0.0), vec2(1.0));
-			shadow = max(shadow, texture(TEXTURE, sample_uv).a);
+	} else {
+		float shadow = 0.0;
+		vec2 texel = TEXTURE_PIXEL_SIZE;
+		vec2 spread = texel * max(shadow_softness, 0.0) * 0.75;
+		for (int y = -1; y <= 1; y++) {
+			for (int x = -1; x <= 1; x++) {
+				vec2 sample_uv = clamp(UV + shadow_offset * texel + vec2(float(x), float(y)) * spread, vec2(0.0), vec2(1.0));
+				shadow = max(shadow, texture(TEXTURE, sample_uv).a);
+			}
 		}
+		float shadow_alpha = shadow * shadow_color.a;
+		vec3 rgb = mix(shadow_color.rgb, base.rgb, base.a);
+		COLOR = vec4(rgb, max(base.a, shadow_alpha));
 	}
-	float shadow_alpha = shadow * shadow_color.a;
-	vec3 rgb = mix(shadow_color.rgb, base.rgb, base.a);
-	COLOR = vec4(rgb, max(base.a, shadow_alpha));
 }

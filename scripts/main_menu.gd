@@ -7,8 +7,8 @@ const SCENES := {
 }
 
 @onready var character_preview: AnimatedSprite2D = $CharacterPreview
-@onready var title_label: Label = $Content/TitleLabel
-@onready var subtitle_label: Label = $Content/SubtitleLabel
+@onready var title_label: Label = get_node_or_null("Content/TitleLabel") as Label
+@onready var subtitle_label: Label = get_node_or_null("Content/SubtitleLabel") as Label
 @onready var hint_label: Label = $HintLabel
 
 var _menu_buttons: Array[Button] = []
@@ -39,7 +39,9 @@ func _connect_button(button: Button, path: String) -> void:
 
 
 func _animate_button(button: Button, target: Vector2) -> void:
-	var previous: Variant = button.get_meta("button_tween", null)
+	var previous: Variant = null
+	if button.has_meta("button_tween"):
+		previous = button.get_meta("button_tween")
 	if previous is Tween and (previous as Tween).is_valid():
 		(previous as Tween).kill()
 	button.pivot_offset = button.size * 0.5
@@ -50,6 +52,8 @@ func _animate_button(button: Button, target: Vector2) -> void:
 
 
 func _animate_title() -> void:
+	if title_label == null:
+		return
 	title_label.pivot_offset = title_label.size * 0.5
 	var tween := create_tween()
 	tween.set_loops()
@@ -62,11 +66,14 @@ func entrance() -> void:
 	var root_tween := create_tween()
 	root_tween.tween_property(self, "modulate:a", 1.0, 0.35)
 
-	subtitle_label.modulate.a = 0.0
 	hint_label.modulate.a = 0.0
 	var text_tween := create_tween()
-	text_tween.tween_property(subtitle_label, "modulate:a", 1.0, 0.45)
-	text_tween.parallel().tween_property(hint_label, "modulate:a", 1.0, 0.45)
+	if subtitle_label != null:
+		subtitle_label.modulate.a = 0.0
+		text_tween.tween_property(subtitle_label, "modulate:a", 1.0, 0.45)
+		text_tween.parallel().tween_property(hint_label, "modulate:a", 1.0, 0.45)
+	else:
+		text_tween.tween_property(hint_label, "modulate:a", 1.0, 0.45)
 
 	for index in _menu_buttons.size():
 		var button := _menu_buttons[index]

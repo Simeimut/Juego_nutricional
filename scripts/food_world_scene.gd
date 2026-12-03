@@ -1,6 +1,6 @@
 extends AdventureWorld
 
-const TOTAL_INGREDIENTS := 12
+const TOTAL_INGREDIENTS := 13
 const DECOR_FOOD := {
 	"CrateFruit": "manzana",
 	"CrateFruit2": "platano",
@@ -9,13 +9,32 @@ const DECOR_FOOD := {
 	"SackGrain": "avena",
 	"FruitSignIcon": "manzana",
 	"VegetableSignIcon": "brocoli",
-	"GrainSignIcon": "avena"
+	"GrainSignIcon": "avena",
+	"BakerySignIcon": "pastel"
 }
 const PRICES := {
 	"manzana": 3, "platano": 2, "naranja": 2, "fresa": 4,
 	"tomate": 3, "lechuga": 3, "zanahoria": 2, "brocoli": 4,
-	"maiz": 3, "arroz": 2, "avena": 2, "frijoles": 2
+	"maiz": 3, "arroz": 2, "avena": 2, "frijoles": 2, "pastel": 6
 }
+const DISPLAY_ITEMS := [
+	{"id": "manzana", "position": Vector2(76.0, 270.0), "scale": 0.24},
+	{"id": "fresa", "position": Vector2(130.0, 268.0), "scale": 0.22},
+	{"id": "naranja", "position": Vector2(184.0, 270.0), "scale": 0.23},
+	{"id": "platano", "position": Vector2(238.0, 267.0), "scale": 0.22},
+	{"id": "tomate", "position": Vector2(386.0, 270.0), "scale": 0.23},
+	{"id": "lechuga", "position": Vector2(440.0, 268.0), "scale": 0.22},
+	{"id": "zanahoria", "position": Vector2(494.0, 270.0), "scale": 0.22},
+	{"id": "brocoli", "position": Vector2(548.0, 268.0), "scale": 0.23},
+	{"id": "maiz", "position": Vector2(698.0, 270.0), "scale": 0.23},
+	{"id": "arroz", "position": Vector2(752.0, 268.0), "scale": 0.22},
+	{"id": "avena", "position": Vector2(806.0, 270.0), "scale": 0.22},
+	{"id": "frijoles", "position": Vector2(860.0, 268.0), "scale": 0.23},
+	{"id": "leche", "position": Vector2(1020.0, 296.0), "scale": 0.24},
+	{"id": "queso", "position": Vector2(1080.0, 294.0), "scale": 0.24},
+	{"id": "huevo", "position": Vector2(1140.0, 296.0), "scale": 0.23},
+	{"id": "pollo", "position": Vector2(1200.0, 294.0), "scale": 0.25}
+]
 const DRAG_TAP_DISTANCE := 12.0
 
 var _reduce := false
@@ -31,12 +50,23 @@ var _drag_velocity := Vector2.ZERO
 var _drag_last_ms := 0
 var _drag_moved := 0.0
 var _audio_button: Button
+var _wallet_label: Label
+var _guide_label: Label
 
 
 func _ready() -> void:
 	super._ready()
 	_reduce = GameState.reduce_motion_enabled()
+	hud.show_inventory = false
+	hud.info_text = ""
+	var inventory_panel := hud.get_node_or_null("Root/InventoryPanel") as Control
+	if inventory_panel != null:
+		inventory_panel.visible = false
+	var info_panel := hud.get_node_or_null("Root/InfoPanel") as Control
+	if info_panel != null:
+		info_panel.visible = false
 	_decorate_display()
+	_build_display_food()
 	_basket = find_child("MarketBasket", true, false) as MarketBasket
 	if _basket != null:
 		_basket.contents_changed.connect(_on_basket_changed)
@@ -47,6 +77,8 @@ func _ready() -> void:
 	_setup_ambient_motion()
 	_setup_tooltip()
 	_setup_audio_toggle()
+	GameState.progress_changed.connect(_update_market_status)
+	_update_market_status()
 	AudioManager.start_ambience("market")
 
 
@@ -54,6 +86,8 @@ func _exit_tree() -> void:
 	AudioManager.stop_ambience()
 	if GameState.settings_changed.is_connected(_update_audio_button):
 		GameState.settings_changed.disconnect(_update_audio_button)
+	if GameState.progress_changed.is_connected(_update_market_status):
+		GameState.progress_changed.disconnect(_update_market_status)
 
 
 func _decorate_display() -> void:
@@ -65,6 +99,27 @@ func _decorate_display() -> void:
 		if texture == null:
 			continue
 		sprite.texture = texture
+		ArtAssets.add_shadow(sprite, texture)
+
+
+func _build_display_food() -> void:
+	var root := get_node_or_null("DisplayFood") as Node2D
+	if root == null:
+		root = Node2D.new()
+		root.name = "DisplayFood"
+		root.z_index = 3
+		add_child(root)
+	for entry in DISPLAY_ITEMS:
+		var ingredient_id := String(entry.get("id", ""))
+		var texture := ArtAssets.food_texture(ingredient_id)
+		if texture == null:
+			continue
+		var sprite := Sprite2D.new()
+		sprite.name = "Display_%s_%d" % [ingredient_id, root.get_child_count()]
+		sprite.texture = texture
+		sprite.position = entry.get("position", Vector2.ZERO)
+		sprite.scale = Vector2.ONE * float(entry.get("scale", 0.22))
+		root.add_child(sprite)
 		ArtAssets.add_shadow(sprite, texture)
 
 
@@ -140,6 +195,43 @@ func _setup_audio_toggle() -> void:
 	_audio_button.offset_right = 92.0
 	_audio_button.offset_bottom = 56.0
 	_audio_button.pressed.connect(_toggle_audio)
+
+	var wallet := Panel.new()
+	wallet.name = "MarketWallet"
+	wallet.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	wallet.offset_left = -260.0
+	wallet.offset_top = 18.0
+	wallet.offset_right = -18.0
+	wallet.offset_bottom = 62.0
+	wallet.add_theme_stylebox_override("panel", _button_style(Color(1.0, 0.97, 0.91, 0.96), Color("#C4573F")))
+	wallet.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(wallet)
+	_wallet_label = Label.new()
+	_wallet_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_wallet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_wallet_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_wallet_label.add_theme_font_size_override("font_size", 14)
+	_wallet_label.add_theme_color_override("font_color", Color("#2D3A2E"))
+	_wallet_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wallet.add_child(_wallet_label)
+
+	var guide := Panel.new()
+	guide.name = "NutritionGuide"
+	guide.position = Vector2(18.0, 620.0)
+	guide.size = Vector2(334.0, 82.0)
+	guide.add_theme_stylebox_override("panel", _button_style(Color(1.0, 0.98, 0.93, 0.92), Color("#8DB36A")))
+	guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(guide)
+	_guide_label = Label.new()
+	_guide_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_guide_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_guide_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_guide_label.add_theme_font_size_override("font_size", 13)
+	_guide_label.add_theme_color_override("font_color", Color("#3F5948"))
+	_guide_label.add_theme_constant_override("line_spacing", 2)
+	_guide_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	guide.add_child(_guide_label)
+
 	GameState.settings_changed.connect(_update_audio_button)
 	_update_audio_button()
 
@@ -171,6 +263,17 @@ func _update_audio_button() -> void:
 	if _audio_button == null:
 		return
 	_audio_button.text = "Sonido: activado" if GameState.music_enabled() else "Sonido: silenciado"
+
+
+func _update_market_status() -> void:
+	if _wallet_label == null:
+		return
+	var count := 0
+	for key in GameState.data["collected_ingredients"].keys():
+		if String(key).begins_with("market_"):
+			count += 1
+	_wallet_label.text = "Monedas %d  ·  Canasta %d/%d" % [GameState.coin_count(), count, TOTAL_INGREDIENTS]
+	_guide_label.text = "Clasifica los alimentos\nFrutas · Verduras · Granos\nPanadería · Lácteos · Proteínas"
 
 
 func _process(delta: float) -> void:
@@ -301,9 +404,8 @@ func _screen_to_world(screen_position: Vector2) -> Vector2:
 	return get_viewport().get_canvas_transform().affine_inverse() * screen_position
 
 
-func _on_basket_changed(count: int) -> void:
-	if hud != null:
-		hud.set_info("Canasta: %d/%d alimentos" % [count, TOTAL_INGREDIENTS])
+func _on_basket_changed(_count: int) -> void:
+	_update_market_status()
 
 
 func _on_collected(display_name: String) -> void:

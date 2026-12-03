@@ -3,7 +3,8 @@ extends Interactable
 
 signal harvested(crop_name: String, crop_id: String)
 
-const PLOT_SCALE := Vector2(0.36, 0.30)
+const PLOT_SCALE := Vector2(0.30, 0.24)
+const HARVEST_COINS := 5
 
 @export var plot_index: int = 0
 @export var crop_id: String = "zanahoria"
@@ -124,6 +125,7 @@ func _harvest(plot: Dictionary) -> void:
 	plot["harvests"] = int(plot.get("harvests", 0)) + 1
 	GameState.set_plot(plot_index, plot)
 	GameState.add_ingredient(crop_id, 1)
+	GameState.add_coins(HARVEST_COINS)
 	AudioManager.play_success()
 	harvested.emit(crop_name, crop_id)
 

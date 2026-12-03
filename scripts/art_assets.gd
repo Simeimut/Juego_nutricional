@@ -15,11 +15,17 @@ const FOOD_PNGS := {
 	"brocoli": "res://assets/food/food_07.png",
 	"fresa": "res://assets/food/food_02.png",
 	"frijoles": "res://assets/food/food_12.png",
+	"huevo": "res://assets/food/huevo.svg",
 	"lechuga": "res://assets/food/food_06.png",
+	"leche": "res://assets/food/leche.svg",
 	"maiz": "res://assets/food/food_09.png",
 	"manzana": "res://assets/food/food_01.png",
 	"naranja": "res://assets/food/food_03.png",
+	"pan": "res://assets/food/pan.svg",
+	"pastel": "res://assets/food/pastel.svg",
 	"platano": "res://assets/food/food_04.png",
+	"pollo": "res://assets/food/pollo.svg",
+	"queso": "res://assets/food/queso.svg",
 	"tomate": "res://assets/food/food_08.png",
 	"zanahoria": "res://assets/food/food_05.png"
 }
@@ -37,7 +43,10 @@ const GARDEN_PNGS := {
 	"watering_can": "res://assets/garden/garden_02.png",
 	"shovel": "res://assets/garden/garden_03.png",
 	"seeds": "res://assets/garden/garden_04.png",
-	"basket": "res://assets/garden/garden_05.png"
+	"basket": "res://assets/garden/garden_05.png",
+	"farmhouse": "res://assets/garden/farmhouse.svg",
+	"well": "res://assets/garden/well.svg",
+	"coin": "res://assets/garden/coin.svg"
 }
 
 static var _texture_cache: Dictionary = {}

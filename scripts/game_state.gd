@@ -4,7 +4,7 @@ signal progress_changed
 signal settings_changed
 
 const SAVE_PATH := "user://aventura_nutricional_save.json"
-const GARDEN_PLOTS := 6
+const GARDEN_PLOTS := 12
 const KITCHEN_RECIPE := "ensalada_colorida"
 
 var data: Dictionary = {}
@@ -31,6 +31,7 @@ func _default_data() -> Dictionary:
 		plots.append(_default_plot())
 	return {
 		"selected_character": "",
+		"coins": 0,
 		"inventory": {},
 		"collected_ingredients": {},
 		"garden": {"plots": plots},
@@ -64,6 +65,7 @@ func _ensure_integrity() -> void:
 	if character_id != "nino" and character_id != "nina":
 		character_id = ""
 	data["selected_character"] = character_id
+	data["coins"] = maxi(int(data.get("coins", 0)), 0)
 
 	if typeof(data.get("inventory")) != TYPE_DICTIONARY:
 		data["inventory"] = {}
@@ -157,6 +159,18 @@ func set_selected_character(character_id: String) -> void:
 	if selected_character() == character_id:
 		return
 	data["selected_character"] = character_id
+	save_game()
+	progress_changed.emit()
+
+
+func coin_count() -> int:
+	return int(data.get("coins", 0))
+
+
+func add_coins(amount: int) -> void:
+	if amount <= 0:
+		return
+	data["coins"] = coin_count() + amount
 	save_game()
 	progress_changed.emit()
 

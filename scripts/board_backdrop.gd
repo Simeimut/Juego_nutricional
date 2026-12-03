@@ -34,40 +34,152 @@ func _draw_board_shell() -> void:
 
 
 func _draw_garden_table() -> void:
-	_round_rect(Rect2(52.0, 100.0, 1176.0, 488.0), 34.0, Color(0.29, 0.36, 0.24, 0.10))
-	_round_rect(Rect2(46.0, 92.0, 1188.0, 488.0), 34.0, Color("#e5efd9"))
-	_round_rect(Rect2(60.0, 106.0, 1160.0, 460.0), 28.0, Color("#eaf3e0"))
+	draw_rect(Rect2(0.0, 0.0, WIDTH, HEIGHT), Color("#BEE4A7"))
+	_draw_farm_sky()
+	draw_rect(Rect2(0.0, 134.0, WIDTH, 586.0), Color("#B9E2A0"))
+	_draw_hill(210.0, 196.0, 300.0, 112.0, Color("#A9D98C"))
+	_draw_hill(1040.0, 206.0, 360.0, 126.0, Color("#A4D587"))
+	_draw_hill(660.0, 176.0, 280.0, 84.0, Color("#B4DF99"))
+	_draw_grass_texture()
+	_draw_field_bed()
+	_draw_farm_path()
+	_draw_farm_fences()
+	_draw_farm_flowers()
 
+
+func _draw_farm_sky() -> void:
+	draw_rect(Rect2(0.0, 0.0, WIDTH, 150.0), Color("#CDEBF7"))
+	draw_rect(Rect2(0.0, 104.0, WIDTH, 46.0), Color("#E5F5E6"))
+	draw_circle(Vector2(1128.0, 66.0), 42.0, Color("#FFE7A3"))
+	draw_circle(Vector2(1128.0, 66.0), 30.0, Color("#FFD36B"))
 	for index in range(8):
-		var x := 92.0 + float(index) * 156.0
-		_round_rect(Rect2(x, 112.0, 118.0, 12.0), 6.0, Color("#d8e8c7"))
+		var angle := TAU * float(index) / 8.0
+		var start := Vector2(1128.0, 66.0) + Vector2(cos(angle), sin(angle)) * 54.0
+		var finish := Vector2(1128.0, 66.0) + Vector2(cos(angle), sin(angle)) * 66.0
+		draw_line(start, finish, Color(1.0, 0.86, 0.48, 0.65), 5.0, true)
+	_draw_cloud(Vector2(210.0, 54.0), 1.0)
+	_draw_cloud(Vector2(620.0, 38.0), 0.82)
+	_draw_cloud(Vector2(900.0, 86.0), 0.68)
 
-	_round_rect(Rect2(118.0, 344.0, 1044.0, 72.0), 34.0, Color(0.42, 0.32, 0.19, 0.10))
-	_round_rect(Rect2(112.0, 336.0, 1044.0, 72.0), 34.0, Color("#f5e5c3"))
-	for index in range(13):
-		var x := 178.0 + float(index) * 76.0
-		draw_circle(Vector2(x, 372.0), 11.0, Color("#efd7a8"))
-		draw_circle(Vector2(x - 2.0, 369.0), 6.0, Color("#f8e9c9"))
 
-	for column in range(3):
-		for row in range(2):
-			var center := Vector2(380.0 + float(column) * 260.0, 254.0 + float(row) * 236.0)
-			var tint := Color("#dce9cb") if (column + row) % 2 == 0 else Color("#d5e6c5")
-			_round_rect(Rect2(center.x - 112.0, center.y - 92.0, 224.0, 184.0), 26.0, Color(0.28, 0.35, 0.23, 0.07))
-			_round_rect(Rect2(center.x - 108.0, center.y - 98.0, 216.0, 184.0), 26.0, tint)
-			for index in range(5):
-				var soil_x := center.x - 76.0 + float(index) * 38.0
-				_round_rect(Rect2(soil_x, center.y - 62.0, 24.0, 122.0), 12.0, Color("#c8a878"))
-				_round_rect(Rect2(soil_x + 3.0, center.y - 58.0, 18.0, 114.0), 9.0, Color("#d7b98b"))
+func _draw_cloud(center: Vector2, size: float) -> void:
+	var tint := Color(1.0, 1.0, 1.0, 0.86)
+	draw_circle(center + Vector2(-34.0, 8.0) * size, 22.0 * size, tint)
+	draw_circle(center + Vector2(-8.0, -8.0) * size, 30.0 * size, tint)
+	draw_circle(center + Vector2(28.0, 3.0) * size, 24.0 * size, tint)
+	_round_rect(Rect2(center.x - 52.0 * size, center.y + 5.0 * size, 104.0 * size, 22.0 * size), 11.0 * size, tint)
 
-	for index in range(14):
-		var x := 76.0 + float(index % 7) * 30.0
-		var y := 606.0 + float(index / 7) * 26.0
-		draw_circle(Vector2(x, y), 3.0, Color("#b8d4a8"))
-	for index in range(10):
-		var x := 1050.0 + float(index % 5) * 38.0
-		var y := 606.0 + float(index / 5) * 28.0
-		draw_circle(Vector2(x, y), 3.5, Color("#f1c5cd"))
+
+func _draw_hill(center_x: float, base_y: float, radius_x: float, radius_y: float, color: Color) -> void:
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(center_x - radius_x, base_y),
+		Vector2(center_x - radius_x * 0.72, base_y - radius_y * 0.60),
+		Vector2(center_x - radius_x * 0.24, base_y - radius_y),
+		Vector2(center_x + radius_x * 0.32, base_y - radius_y * 0.88),
+		Vector2(center_x + radius_x * 0.78, base_y - radius_y * 0.48),
+		Vector2(center_x + radius_x, base_y)
+	]), color)
+
+
+func _draw_grass_texture() -> void:
+	for index in range(150):
+		var x := float((index * 83 + 37) % 1240) + 20.0
+		var y := 154.0 + float((index * 61 + 19) % 542)
+		var tint := Color("#9FD185") if index % 3 != 0 else Color("#ADD98F")
+		draw_line(Vector2(x, y), Vector2(x - 3.0, y - 7.0), tint, 2.0, true)
+		draw_line(Vector2(x, y), Vector2(x + 4.0, y - 5.0), tint, 2.0, true)
+	for index in range(42):
+		var x := float((index * 137 + 73) % 1220) + 30.0
+		var y := 168.0 + float((index * 97 + 29) % 520)
+		draw_circle(Vector2(x, y), 2.4, Color(1.0, 1.0, 1.0, 0.24))
+
+
+func _draw_field_bed() -> void:
+	_round_rect(Rect2(356.0, 126.0, 734.0, 456.0), 34.0, Color(0.28, 0.38, 0.22, 0.10))
+	_round_rect(Rect2(348.0, 118.0, 738.0, 456.0), 34.0, Color("#D8EFC2"))
+	_round_rect(Rect2(360.0, 130.0, 714.0, 432.0), 28.0, Color("#E5F4D3"))
+	for row in range(3):
+		var y := 200.0 + float(row) * 140.0
+		_round_rect(Rect2(374.0, y + 15.0, 686.0, 44.0), 20.0, Color(0.51, 0.68, 0.36, 0.08))
+
+
+func _draw_farm_path() -> void:
+	var path_points := PackedVector2Array([
+		Vector2(220.0, 308.0),
+		Vector2(226.0, 408.0),
+		Vector2(252.0, 500.0),
+		Vector2(324.0, 566.0),
+		Vector2(448.0, 608.0),
+		Vector2(620.0, 624.0),
+		Vector2(780.0, 660.0)
+	])
+	draw_polyline(path_points, Color("#DDBA83"), 84.0, true)
+	draw_polyline(path_points, Color("#F2D8A8"), 72.0, true)
+	for point in path_points:
+		draw_circle(point, 36.0, Color("#F2D8A8"))
+	for index in range(20):
+		var t := float(index) / 19.0
+		var point := _path_point(path_points, t)
+		draw_circle(point + Vector2(cos(float(index) * 1.7) * 22.0, sin(float(index) * 1.3) * 15.0), 3.2, Color(0.72, 0.55, 0.32, 0.18))
+
+
+func _path_point(points: PackedVector2Array, weight: float) -> Vector2:
+	var scaled := weight * float(points.size() - 1)
+	var index := int(floor(scaled))
+	if index >= points.size() - 1:
+		return points[points.size() - 1]
+	return points[index].lerp(points[index + 1], scaled - float(index))
+
+
+func _draw_farm_fences() -> void:
+	_draw_fence_horizontal(354.0, 1088.0, 132.0)
+	_draw_fence_horizontal(354.0, 562.0, 584.0)
+	_draw_fence_horizontal(766.0, 1088.0, 584.0)
+	_draw_fence_vertical(354.0, 132.0, 584.0)
+	_draw_fence_vertical(1088.0, 132.0, 584.0)
+	_draw_fence_horizontal(82.0, 286.0, 494.0)
+	_draw_fence_vertical(82.0, 494.0, 634.0)
+
+
+func _draw_fence_horizontal(from_x: float, to_x: float, y: float) -> void:
+	var length := to_x - from_x
+	var posts := maxi(int(length / 54.0), 1)
+	for index in range(posts + 1):
+		var x := from_x + length * float(index) / float(posts)
+		_round_rect(Rect2(x - 6.0, y - 24.0, 12.0, 48.0), 5.0, Color("#F9EACF"))
+		_round_rect(Rect2(x - 4.0, y - 21.0, 8.0, 42.0), 4.0, Color("#FFF6E5"))
+		draw_circle(Vector2(x, y - 26.0), 7.0, Color("#F4DFBE"))
+	_round_rect(Rect2(from_x, y - 18.0, length, 8.0), 4.0, Color("#F9EACF"))
+	_round_rect(Rect2(from_x, y + 4.0, length, 8.0), 4.0, Color("#F9EACF"))
+	_round_rect(Rect2(from_x, y - 16.0, length, 4.0), 2.0, Color("#FFF8EA"))
+
+
+func _draw_fence_vertical(x: float, from_y: float, to_y: float) -> void:
+	var length := to_y - from_y
+	var posts := maxi(int(length / 54.0), 1)
+	for index in range(posts + 1):
+		var y := from_y + length * float(index) / float(posts)
+		_round_rect(Rect2(x - 6.0, y - 6.0, 12.0, 12.0), 4.0, Color("#F9EACF"))
+	_round_rect(Rect2(x - 16.0, from_y, 8.0, length), 4.0, Color("#F9EACF"))
+	_round_rect(Rect2(x + 8.0, from_y, 8.0, length), 4.0, Color("#F9EACF"))
+	_round_rect(Rect2(x - 14.0, from_y, 4.0, length), 2.0, Color("#FFF8EA"))
+
+
+func _draw_farm_flowers() -> void:
+	var patches := [
+		Vector2(84.0, 584.0), Vector2(132.0, 602.0), Vector2(1120.0, 492.0),
+		Vector2(1168.0, 558.0), Vector2(298.0, 96.0), Vector2(976.0, 98.0),
+		Vector2(70.0, 232.0), Vector2(1206.0, 316.0)
+	]
+	for patch_index in range(patches.size()):
+		var center: Vector2 = patches[patch_index]
+		for index in range(5):
+			var offset := Vector2(float((index * 19 + patch_index * 7) % 42) - 21.0, float((index * 11) % 20) - 10.0)
+			var position := center + offset
+			draw_line(position, position + Vector2(0.0, 10.0), Color("#79B56A"), 2.0, true)
+			var tint: Color = [Color("#F4A6B8"), Color("#FFD36B"), Color("#B9D8F2")][(index + patch_index) % 3]
+			draw_circle(position, 4.4, tint)
+			draw_circle(position, 1.7, Color("#FFF5C9"))
 
 
 func _draw_market_plaza() -> void:

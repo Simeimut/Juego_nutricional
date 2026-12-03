@@ -7,28 +7,56 @@ const TOOL_LABELS := {
 }
 
 @onready var equipped_icon: Sprite2D = $EquippedIcon
+@onready var toolbar: GardenToolbar = $GardenToolbar
 
 var _selected_tool := ""
-var _selected_tool_node: BoardTool
 var _pressed_plot: GardenPlot
 var _time := 0.0
-var _tool_tweens: Dictionary = {}
 
 
 func _ready() -> void:
 	super._ready()
 	pointer_interactions = false
-	var info_panel := hud.get_node("Root/InfoPanel") as Control
+	_layout_hud()
+	for node in get_tree().get_nodes_in_group("garden_plots"):
+		if node is GardenPlot:
+			(node as GardenPlot).harvested.connect(_on_harvested)
+	if toolbar != null:
+		toolbar.tool_requested.connect(_on_tool_requested)
+		toolbar.set_selected_tool("")
+
+
+func _layout_hud() -> void:
+	var prompt_panel := hud.get_node_or_null("Root/PromptPanel") as Control
+	if prompt_panel != null:
+		prompt_panel.anchor_left = 0.5
+		prompt_panel.anchor_top = 0.0
+		prompt_panel.anchor_right = 0.5
+		prompt_panel.anchor_bottom = 0.0
+		prompt_panel.offset_left = -280.0
+		prompt_panel.offset_top = 92.0
+		prompt_panel.offset_right = 250.0
+		prompt_panel.offset_bottom = 142.0
+	var info_panel := hud.get_node_or_null("Root/InfoPanel") as Control
 	if info_panel != null:
 		info_panel.anchor_left = 1.0
 		info_panel.anchor_right = 1.0
 		info_panel.offset_left = -380.0
 		info_panel.offset_right = -40.0
 		info_panel.offset_top = 68.0
-		info_panel.offset_bottom = 178.0
-	for node in get_tree().get_nodes_in_group("garden_plots"):
-		if node is GardenPlot:
-			(node as GardenPlot).harvested.connect(_on_harvested)
+		info_panel.offset_bottom = 158.0
+	var touch_controls := hud.get_node_or_null("Root/TouchControls") as Control
+	if touch_controls != null:
+		touch_controls.anchor_left = 0.0
+		touch_controls.anchor_top = 1.0
+		touch_controls.anchor_right = 0.0
+		touch_controls.anchor_bottom = 1.0
+		touch_controls.offset_left = 14.0
+		touch_controls.offset_top = -268.0
+		touch_controls.offset_right = 366.0
+		touch_controls.offset_bottom = -150.0
+		touch_controls.grow_horizontal = 1
+		touch_controls.grow_vertical = 0
 
 
 func _process(delta: float) -> void:
@@ -40,6 +68,11 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key_event := event as InputEventKey
+		if key_event.pressed and not key_event.echo and _is_cancel_key(key_event):
+			_clear_tool()
+			return
 	var pointer := _decode_pointer(event)
 	if pointer.is_empty():
 		return
@@ -51,18 +84,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
+func _is_cancel_key(event: InputEventKey) -> bool:
+	return event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE
+
+
 func _handle_press(world_position: Vector2) -> void:
-	var tool := _tool_at(world_position)
-	if tool != null:
-		_select_tool(tool)
-		_pressed_plot = null
-		return
 	var plot := _plot_at(world_position)
-	if plot != null:
-		_pressed_plot = plot
-		return
-	_pressed_plot = null
-	_clear_tool()
+	_pressed_plot = plot
 
 
 func _handle_release(world_position: Vector2) -> void:
@@ -70,37 +98,26 @@ func _handle_release(world_position: Vector2) -> void:
 	if plot == null:
 		_pressed_plot = null
 		return
-	if _selected_tool != "" and _selected_tool_node != null:
-		_apply_tool(plot, _selected_tool_node, true)
+	if plot.can_harvest():
+		plot.interact(player)
+	elif _selected_tool != "":
+		_apply_tool(plot, _selected_tool)
 	elif _pressed_plot == plot:
-		if plot.can_harvest():
-			plot.interact(player)
-		else:
-			_show_plot_hint(plot)
+		_show_plot_hint(plot)
 	_pressed_plot = null
 
 
 func _on_interact() -> void:
-	if _nearby is BoardTool:
-		_select_tool(_nearby as BoardTool)
-		return
 	if _nearby is GardenPlot:
 		var plot := _nearby as GardenPlot
-		if _selected_tool != "" and _selected_tool_node != null:
-			_apply_tool(plot, _selected_tool_node, false)
-		elif plot.can_harvest():
+		if plot.can_harvest():
 			plot.interact(player)
+		elif _selected_tool != "":
+			_apply_tool(plot, _selected_tool)
 		else:
 			_show_plot_hint(plot)
 		return
 	super._on_interact()
-
-
-func _tool_at(world_position: Vector2) -> BoardTool:
-	for node in get_tree().get_nodes_in_group("garden_tools"):
-		if node is BoardTool and node.contains_point(world_position):
-			return node as BoardTool
-	return null
 
 
 func _plot_at(world_position: Vector2) -> GardenPlot:
@@ -110,66 +127,69 @@ func _plot_at(world_position: Vector2) -> GardenPlot:
 	return null
 
 
-func _select_tool(tool: BoardTool) -> void:
-	_clear_tool()
-	_selected_tool = tool.tool_id
-	_selected_tool_node = tool
-	tool.set_equipped(true)
-	var texture := tool.icon.texture
+func _on_tool_requested(tool_id: String) -> void:
+	if tool_id == "" or tool_id == _selected_tool:
+		_clear_tool()
+		return
+	_select_tool(tool_id)
+
+
+func _select_tool(tool_id: String) -> void:
+	_selected_tool = tool_id
+	if toolbar != null:
+		toolbar.set_selected_tool(tool_id)
+	var texture := ArtAssets.garden_texture(tool_id)
 	if texture != null:
 		equipped_icon.texture = texture
 		ArtAssets.add_shadow(equipped_icon, texture)
 		equipped_icon.visible = true
 	AudioManager.play_click()
-	hud.show_message("%s equipada: toca una parcela o arrastra hasta ella." % String(TOOL_LABELS.get(tool.tool_id, tool.tool_name)), 2.4)
+	hud.show_message("%s lista: toca una parcela o acércate y pulsa Usar." % String(TOOL_LABELS.get(tool_id, "Herramienta")), 2.4)
 
 
 func _clear_tool() -> void:
-	if _selected_tool_node != null and is_instance_valid(_selected_tool_node):
-		_selected_tool_node.set_equipped(false)
 	_selected_tool = ""
-	_selected_tool_node = null
 	equipped_icon.visible = false
+	if toolbar != null:
+		toolbar.set_selected_tool("")
 
 
-func _apply_tool(plot: GardenPlot, tool: BoardTool, clear_after: bool) -> void:
-	if plot == null or tool == null:
+func _apply_tool(plot: GardenPlot, tool_id: String) -> void:
+	if plot == null:
 		return
-	if plot.use_tool(tool.tool_id, player):
-		_animate_tool(tool, plot)
-		_spawn_tool_particles(tool.tool_id, plot)
+	if plot.use_tool(tool_id, player):
+		_animate_tool(tool_id, plot)
+		_spawn_tool_particles(tool_id, plot)
 	else:
 		AudioManager.play_error()
-		hud.show_message(_rejection_message(plot, tool.tool_id), 3.0)
-	if clear_after:
-		_clear_tool()
+		hud.show_message(_rejection_message(plot, tool_id), 3.0)
 
 
-func _animate_tool(tool: BoardTool, plot: GardenPlot) -> void:
-	var icon := tool.icon
-	if icon == null:
+func _animate_tool(tool_id: String, plot: GardenPlot) -> void:
+	var texture := ArtAssets.garden_texture(tool_id)
+	if texture == null or player == null:
 		return
-	var origin := icon.global_position
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	ArtAssets.fit_sprite(sprite, texture, 74.0)
+	sprite.global_position = player.global_position + Vector2(0.0, -62.0)
+	sprite.z_index = 40
+	ArtAssets.add_shadow(sprite, texture)
+	add_child(sprite)
+	var base_scale := sprite.scale
 	var target := plot.global_position + Vector2(0.0, -18.0)
-	var base_scale := icon.scale
-	var base_rotation := icon.rotation
-	var tilt := -22.0
-	if tool.tool_id == "watering_can":
+	var tilt := -20.0
+	if tool_id == "watering_can":
 		tilt = -34.0
-	elif tool.tool_id == "seeds":
+	elif tool_id == "seeds":
 		tilt = 12.0
-	var previous: Tween = _tool_tweens.get(tool, null)
-	if previous != null and previous.is_valid():
-		previous.kill()
 	var tween := create_tween()
-	_tool_tweens[tool] = tween
-	tween.tween_property(icon, "global_position", target, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(icon, "scale", base_scale * 1.22, 0.22)
-	tween.chain().tween_property(icon, "rotation", deg_to_rad(tilt), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.chain().tween_property(icon, "rotation", deg_to_rad(tilt * 0.35), 0.14)
-	tween.chain().tween_property(icon, "global_position", origin, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	tween.parallel().tween_property(icon, "scale", base_scale, 0.28)
-	tween.parallel().tween_property(icon, "rotation", base_rotation, 0.28)
+	tween.tween_property(sprite, "global_position", target, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(sprite, "scale", base_scale * 1.16, 0.20)
+	tween.chain().tween_property(sprite, "rotation", deg_to_rad(tilt), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(sprite, "rotation", deg_to_rad(tilt * 0.35), 0.14)
+	tween.chain().tween_property(sprite, "modulate:a", 0.0, 0.16)
+	tween.tween_callback(sprite.queue_free)
 
 
 func _spawn_tool_particles(tool_id: String, plot: GardenPlot) -> void:
@@ -225,16 +245,16 @@ func _rejection_message(plot: GardenPlot, tool_id: String) -> String:
 func _show_plot_hint(plot: GardenPlot) -> void:
 	AudioManager.play_error()
 	var state := plot.get_state()
-	var message := "Elige una herramienta para trabajar la tierra"
+	var message := "Elige una herramienta en la barra inferior"
 	match state:
 		"empty":
-			message = "Toca la pala para preparar la tierra"
+			message = "Toca la pala en la barra y prepara la tierra"
 		"prepared":
-			message = "Ahora toca el saco de semillas"
+			message = "Ahora elige las semillas para sembrar"
 		"planted":
 			message = "Faltan %d riegos con la regadera" % (3 - plot.get_water())
 	hud.show_message(message, 2.8)
 
 
 func _on_harvested(crop_name: String, _crop_id: String) -> void:
-	hud.show_message("Cosechaste %s. Ya está en tu canasta." % crop_name, 3.0)
+	hud.show_message("Cosechaste %s. +%d monedas para tu granja." % [crop_name, GardenPlot.HARVEST_COINS], 3.0)

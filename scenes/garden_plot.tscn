@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/garden/leafy.svg" id="5_leafy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plot"]
-size = Vector2(190, 156)
+size = Vector2(182, 148)
 
 [node name="GardenPlot" type="Area2D"]
 script = ExtResource("1_plot")
@@ -15,39 +15,41 @@ max_distance = 165.0
 
 [node name="Plot" type="Sprite2D" parent="."]
 position = Vector2(0, -6)
-scale = Vector2(0.36, 0.30)
+scale = Vector2(0.30, 0.24)
 texture = ExtResource("2_base")
 
 [node name="Sprout" type="Sprite2D" parent="."]
-position = Vector2(0, -22)
-scale = Vector2(0.5, 0.5)
+position = Vector2(0, -14)
+scale = Vector2(0.42, 0.42)
 texture = ExtResource("3_sprout")
 visible = false
 
 [node name="Growing" type="Sprite2D" parent="."]
-position = Vector2(0, -24)
-scale = Vector2(0.48, 0.48)
+position = Vector2(0, -17)
+scale = Vector2(0.44, 0.44)
 texture = ExtResource("4_growing")
 visible = false
 
 [node name="Leafy" type="Sprite2D" parent="."]
-position = Vector2(0, -26)
-scale = Vector2(0.46, 0.46)
+position = Vector2(0, -20)
+scale = Vector2(0.44, 0.44)
 texture = ExtResource("5_leafy")
 visible = false
 
 [node name="CropIcon" type="Sprite2D" parent="."]
-position = Vector2(0, -14)
-scale = Vector2(0.24, 0.24)
+position = Vector2(0, -12)
+scale = Vector2(0.38, 0.38)
 visible = false
 
 [node name="NameLabel" type="Label" parent="."]
 offset_left = -100.0
-offset_top = 72.0
+offset_top = 52.0
 offset_right = 100.0
-offset_bottom = 102.0
-theme_override_colors/font_color = Color(0.25, 0.35, 0.27, 1)
-theme_override_font_sizes/font_size = 17
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.231373, 0.341176, 0.223529, 1)
+theme_override_colors/font_outline_color = Color(1, 0.980392, 0.913725, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 14
 text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
