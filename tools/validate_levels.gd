@@ -292,9 +292,9 @@ func _check_market(instance: Node, level_path: String) -> void:
 	var market_backdrop := instance.get_node_or_null("MarketBackdrop") as Node2D
 	if market_backdrop == null or market_backdrop.get_script() == null or market_backdrop.get_script().resource_path != "res://scripts/market_backdrop.gd":
 		_fail(level_path, "falta el fondo ilustrado del mercado")
-	var bakery := _find_node(instance, "BakeryStall") as Sprite2D
-	if bakery == null or bakery.texture == null or bakery.texture.resource_path != "res://assets/market/stall_bakery.svg":
-		_fail(level_path, "falta el puesto de panadería")
+	var market_ambient := instance.get_node_or_null("MarketAmbient") as Node2D
+	if market_ambient == null or market_ambient.get_script() == null or market_ambient.get_script().resource_path != "res://scripts/market_ambient.gd":
+		_fail(level_path, "falta el ambiente cálido del mercado")
 	for label_name in ["FruitsLabel", "VegetablesLabel", "GrainsLabel", "BakeryLabel", "DairyLabel"]:
 		var zone_label := _find_node(instance, label_name) as Label
 		if zone_label == null or zone_label.text == "":
@@ -342,7 +342,7 @@ func _check_market(instance: Node, level_path: String) -> void:
 		_fail(level_path, "recoger un alimento no actualiza GameState")
 	var cake := _find_node(instance, "Cake") as IngredientCollectible
 	if cake == null:
-		_fail(level_path, "falta el pastel en la panadería")
+		_fail(level_path, "falta el pastel en el mercado")
 	else:
 		pickups_data.erase("market_pastel")
 		var before_cake := int(_state.call("ingredient_count", "pastel"))

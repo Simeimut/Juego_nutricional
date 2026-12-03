@@ -36,6 +36,7 @@ func _default_data() -> Dictionary:
 		"collected_ingredients": {},
 		"garden": {"plots": plots},
 		"cooked_recipes": {},
+		"market_shop_ready": false,
 		"tutorial": {"completed": false},
 		"settings": {"music": true, "sfx": true, "reduced_motion": false}
 	}
@@ -121,6 +122,31 @@ func _ensure_integrity() -> void:
 			"harvests": maxi(int(plot.get("harvests", 0)), 0)
 		}
 	data["garden"]["plots"] = plots
+
+	data["market_shop_ready"] = bool(data.get("market_shop_ready", false))
+	if not bool(data["market_shop_ready"]):
+		_reset_market_basket()
+
+
+func _reset_market_basket() -> void:
+	var collected: Dictionary = data.get("collected_ingredients", {})
+	var inventory: Dictionary = data.get("inventory", {})
+	var keys := collected.keys()
+	for key in keys:
+		var pickup_id := String(key)
+		if not pickup_id.begins_with("market_"):
+			continue
+		var ingredient_id := String(collected[pickup_id])
+		var remaining := int(inventory.get(ingredient_id, 0)) - 1
+		if remaining > 0:
+			inventory[ingredient_id] = remaining
+		else:
+			inventory.erase(ingredient_id)
+		collected.erase(pickup_id)
+	data["collected_ingredients"] = collected
+	data["inventory"] = inventory
+	data["market_shop_ready"] = true
+	save_game()
 
 
 func load_game() -> void:
@@ -220,6 +246,33 @@ func use_ingredients(requirements: Dictionary) -> bool:
 			data["inventory"].erase(String(ingredient_id))
 		else:
 			data["inventory"][String(ingredient_id)] = remaining
+	save_game()
+	progress_changed.emit()
+	return true
+
+
+func spend_coins(amount: int) -> bool:
+	var cost := maxi(amount, 0)
+	if coin_count() < cost:
+		return false
+	if cost > 0:
+		data["coins"] = coin_count() - cost
+		save_game()
+		progress_changed.emit()
+	return true
+
+
+func purchase_ingredient(ingredient_id: String, pickup_id: String, price: int) -> bool:
+	if ingredient_id == "" or pickup_id == "":
+		return false
+	if data["collected_ingredients"].has(pickup_id):
+		return false
+	var cost := maxi(price, 0)
+	if coin_count() < cost:
+		return false
+	data["coins"] = coin_count() - cost
+	data["collected_ingredients"][pickup_id] = ingredient_id
+	data["inventory"][ingredient_id] = int(data["inventory"].get(ingredient_id, 0)) + 1
 	save_game()
 	progress_changed.emit()
 	return true

@@ -1,46 +1,29 @@
 extends AdventureWorld
 
-const TOTAL_INGREDIENTS := 13
-const DECOR_FOOD := {
-	"CrateFruit": "manzana",
-	"CrateFruit2": "platano",
-	"CrateVegetable": "brocoli",
-	"CrateVegetable2": "tomate",
-	"SackGrain": "avena",
-	"FruitSignIcon": "manzana",
-	"VegetableSignIcon": "brocoli",
-	"GrainSignIcon": "avena",
-	"BakerySignIcon": "pastel"
-}
+const TOTAL_INGREDIENTS := 17
 const PRICES := {
 	"manzana": 3, "platano": 2, "naranja": 2, "fresa": 4,
 	"tomate": 3, "lechuga": 3, "zanahoria": 2, "brocoli": 4,
-	"maiz": 3, "arroz": 2, "avena": 2, "frijoles": 2, "pastel": 6
+	"maiz": 3, "arroz": 2, "avena": 2, "frijoles": 2, "pastel": 6,
+	"leche": 3, "queso": 4, "huevo": 2, "pollo": 5
 }
 const DISPLAY_ITEMS := [
-	{"id": "manzana", "position": Vector2(76.0, 270.0), "scale": 0.24},
-	{"id": "fresa", "position": Vector2(130.0, 268.0), "scale": 0.22},
-	{"id": "naranja", "position": Vector2(184.0, 270.0), "scale": 0.23},
-	{"id": "platano", "position": Vector2(238.0, 267.0), "scale": 0.22},
-	{"id": "tomate", "position": Vector2(386.0, 270.0), "scale": 0.23},
-	{"id": "lechuga", "position": Vector2(440.0, 268.0), "scale": 0.22},
-	{"id": "zanahoria", "position": Vector2(494.0, 270.0), "scale": 0.22},
-	{"id": "brocoli", "position": Vector2(548.0, 268.0), "scale": 0.23},
-	{"id": "maiz", "position": Vector2(698.0, 270.0), "scale": 0.23},
-	{"id": "arroz", "position": Vector2(752.0, 268.0), "scale": 0.22},
-	{"id": "avena", "position": Vector2(806.0, 270.0), "scale": 0.22},
-	{"id": "frijoles", "position": Vector2(860.0, 268.0), "scale": 0.23},
-	{"id": "leche", "position": Vector2(1020.0, 296.0), "scale": 0.24},
-	{"id": "queso", "position": Vector2(1080.0, 294.0), "scale": 0.24},
-	{"id": "huevo", "position": Vector2(1140.0, 296.0), "scale": 0.23},
-	{"id": "pollo", "position": Vector2(1200.0, 294.0), "scale": 0.25}
+	{"id": "manzana", "position": Vector2(72.0, 322.0), "scale": 0.22},
+	{"id": "fresa", "position": Vector2(128.0, 320.0), "scale": 0.21},
+	{"id": "naranja", "position": Vector2(184.0, 322.0), "scale": 0.22},
+	{"id": "platano", "position": Vector2(240.0, 320.0), "scale": 0.21},
+	{"id": "tomate", "position": Vector2(420.0, 240.0), "scale": 0.22},
+	{"id": "lechuga", "position": Vector2(486.0, 240.0), "scale": 0.21},
+	{"id": "zanahoria", "position": Vector2(420.0, 458.0), "scale": 0.21},
+	{"id": "brocoli", "position": Vector2(486.0, 458.0), "scale": 0.22},
+	{"id": "maiz", "position": Vector2(592.0, 240.0), "scale": 0.22},
+	{"id": "arroz", "position": Vector2(658.0, 240.0), "scale": 0.21},
+	{"id": "avena", "position": Vector2(592.0, 458.0), "scale": 0.21},
+	{"id": "frijoles", "position": Vector2(658.0, 458.0), "scale": 0.22}
 ]
 const DRAG_TAP_DISTANCE := 12.0
 
-var _reduce := false
-var _time := 0.0
 var _basket: MarketBasket
-var _sway_nodes: Array = []
 var _tooltip: Label
 var _hovered: IngredientCollectible
 var _drag_pickup: IngredientCollectible
@@ -56,7 +39,6 @@ var _guide_label: Label
 
 func _ready() -> void:
 	super._ready()
-	_reduce = GameState.reduce_motion_enabled()
 	hud.show_inventory = false
 	hud.info_text = ""
 	var inventory_panel := hud.get_node_or_null("Root/InventoryPanel") as Control
@@ -65,16 +47,19 @@ func _ready() -> void:
 	var info_panel := hud.get_node_or_null("Root/InfoPanel") as Control
 	if info_panel != null:
 		info_panel.visible = false
-	_decorate_display()
 	_build_display_food()
 	_basket = find_child("MarketBasket", true, false) as MarketBasket
 	if _basket != null:
 		_basket.contents_changed.connect(_on_basket_changed)
 		_on_basket_changed(_basket.contents_count())
 	for node in get_tree().get_nodes_in_group("ingredient_collectibles"):
-		if node is IngredientCollectible:
-			(node as IngredientCollectible).collected.connect(_on_collected)
-	_setup_ambient_motion()
+		var pickup := node as IngredientCollectible
+		if pickup == null:
+			continue
+		pickup.price = int(PRICES.get(pickup.ingredient_id, 0))
+		pickup.collected.connect(_on_collected)
+		pickup.purchased.connect(_on_purchased)
+		pickup.purchase_failed.connect(_on_purchase_failed)
 	_setup_tooltip()
 	_setup_audio_toggle()
 	GameState.progress_changed.connect(_update_market_status)
@@ -88,18 +73,6 @@ func _exit_tree() -> void:
 		GameState.settings_changed.disconnect(_update_audio_button)
 	if GameState.progress_changed.is_connected(_update_market_status):
 		GameState.progress_changed.disconnect(_update_market_status)
-
-
-func _decorate_display() -> void:
-	for node_name in DECOR_FOOD.keys():
-		var sprite := find_child(node_name, true, false) as Sprite2D
-		if sprite == null:
-			continue
-		var texture := ArtAssets.food_texture(String(DECOR_FOOD[node_name]))
-		if texture == null:
-			continue
-		sprite.texture = texture
-		ArtAssets.add_shadow(sprite, texture)
 
 
 func _build_display_food() -> void:
@@ -121,35 +94,6 @@ func _build_display_food() -> void:
 		sprite.scale = Vector2.ONE * float(entry.get("scale", 0.22))
 		root.add_child(sprite)
 		ArtAssets.add_shadow(sprite, texture)
-
-
-func _setup_ambient_motion() -> void:
-	var groups := {
-		"Stalls": {"rot": 0.006, "y": 0.9, "x": 0.6, "scale": 0.004, "depth": 0.35},
-		"People": {"rot": 0.012, "y": 1.8, "x": 1.0, "scale": 0.008, "depth": 0.55},
-		"Props": {"rot": 0.004, "y": 0.5, "x": 0.4, "scale": 0.002, "depth": 0.2}
-	}
-	for group_name in groups.keys():
-		var parent := get_node_or_null(group_name)
-		if parent == null:
-			continue
-		var config: Dictionary = groups[group_name]
-		for child in parent.get_children():
-			if not child is Sprite2D:
-				continue
-			var sprite := child as Sprite2D
-			_sway_nodes.append({
-				"node": sprite,
-				"base_pos": sprite.position,
-				"base_rot": sprite.rotation,
-				"base_scale": sprite.scale,
-				"phase": randf() * TAU,
-				"rot": float(config["rot"]),
-				"y": float(config["y"]),
-				"x": float(config["x"]),
-				"scale": float(config["scale"]),
-				"depth": float(config["depth"])
-			})
 
 
 func _setup_tooltip() -> void:
@@ -273,34 +217,13 @@ func _update_market_status() -> void:
 		if String(key).begins_with("market_"):
 			count += 1
 	_wallet_label.text = "Monedas %d  ·  Canasta %d/%d" % [GameState.coin_count(), count, TOTAL_INGREDIENTS]
-	_guide_label.text = "Clasifica los alimentos\nFrutas · Verduras · Granos\nPanadería · Lácteos · Proteínas"
+	_guide_label.text = "Compra con monedas\nAbre el refrigerador\nSiéntate a comer: fruta = salud"
 
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	if _drag_pickup == null:
 		_update_tooltip()
-	if _reduce:
-		return
-	_time += delta
-	var mouse := get_global_mouse_position()
-	var parallax := Vector2(
-		clampf(mouse.x / 1280.0 - 0.5, -0.5, 0.5),
-		clampf(mouse.y / 720.0 - 0.5, -0.5, 0.5)
-	) * Vector2(-10.0, -6.0)
-	for entry in _sway_nodes:
-		var node: Sprite2D = entry["node"]
-		if not is_instance_valid(node):
-			continue
-		var phase := float(entry["phase"])
-		var sway := sin(_time * 0.9 + phase)
-		var bob := cos(_time * 1.15 + phase)
-		node.rotation = float(entry["base_rot"]) + sway * float(entry["rot"])
-		node.position = Vector2(entry["base_pos"]) + Vector2(
-			sway * float(entry["x"]),
-			bob * float(entry["y"])
-		) + parallax * float(entry["depth"])
-		node.scale = Vector2(entry["base_scale"]) * (1.0 + sin(_time * 1.4 + phase) * float(entry["scale"]))
 
 
 func _update_tooltip() -> void:
@@ -404,20 +327,46 @@ func _screen_to_world(screen_position: Vector2) -> Vector2:
 	return get_viewport().get_canvas_transform().affine_inverse() * screen_position
 
 
+func show_toast(message: String, duration: float = 3.0) -> void:
+	if hud != null:
+		hud.show_message(message, duration)
+
+
+func _market_collected_count() -> int:
+	var collected := 0
+	for key in GameState.data["collected_ingredients"].keys():
+		if String(key).begins_with("market_"):
+			collected += 1
+	return collected
+
+
 func _on_basket_changed(_count: int) -> void:
 	_update_market_status()
+
+
+func _on_purchased(display_name: String, price: int) -> void:
+	if player != null:
+		player.play_action_pose()
+	hud.show_message("Compraste %s por $%d." % [display_name.capitalize(), price], 2.6)
+	call_deferred("_refresh_interactables")
+	_update_market_status()
+	if _market_collected_count() >= TOTAL_INGREDIENTS:
+		get_tree().create_timer(1.0).timeout.connect(func() -> void:
+			if is_instance_valid(hud):
+				hud.show_message("¡Canasta completa! Ya puedes ir a la cocina.", 4.0)
+		)
+
+
+func _on_purchase_failed(display_name: String, price: int) -> void:
+	hud.show_message("Te faltan monedas para %s ($%d). Cosecha en el huerto." % [display_name.capitalize(), price], 3.4)
 
 
 func _on_collected(display_name: String) -> void:
 	if player != null:
 		player.play_action_pose()
 	hud.show_message("Guardaste %s en tu canasta." % display_name, 2.6)
-	var collected := 0
-	for key in GameState.data["collected_ingredients"].keys():
-		if String(key).begins_with("market_"):
-			collected += 1
-	if collected >= TOTAL_INGREDIENTS:
+	if _market_collected_count() >= TOTAL_INGREDIENTS:
 		get_tree().create_timer(1.0).timeout.connect(func() -> void:
 			if is_instance_valid(hud):
-				hud.show_message("¡Canasta llena! Ya puedes preparar tu ensalada.", 4.0)
+				hud.show_message("¡Canasta completa! Ya puedes ir a la cocina.", 4.0)
 		)

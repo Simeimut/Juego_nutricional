@@ -2,10 +2,13 @@ class_name IngredientCollectible
 extends Interactable
 
 signal collected(display_name: String)
+signal purchased(display_name: String, price: int)
+signal purchase_failed(display_name: String, price: int)
 
 @export var ingredient_id: String = ""
 @export var pickup_id: String = ""
 @export var display_name: String = ""
+@export var price: int = 0
 @export var icon_scale: float = 1.0
 @export var icon_texture: Texture2D
 
@@ -129,6 +132,8 @@ func cancel_drag() -> void:
 
 
 func get_prompt() -> String:
+	if price > 0:
+		return "Comprar %s ($%d)" % [display_name, price]
 	return "Recoger " + display_name
 
 
@@ -163,12 +168,29 @@ func interact(_actor: Node2D) -> void:
 		_velocity = Vector2.ZERO
 		scale = _node_scale
 		rotation = 0.0
+	if price > 0:
+		if GameState.has_collected_pickup(pickup_id):
+			_remove_from_world()
+			return
+		if not GameState.purchase_ingredient(ingredient_id, pickup_id, price):
+			AudioManager.play_error()
+			purchase_failed.emit(display_name, price)
+			return
+		AudioManager.play_correct()
+		purchased.emit(display_name, price)
+		_remove_from_world()
+		_animate_remove()
+		return
 	if not GameState.collect_ingredient(ingredient_id, pickup_id):
 		_remove_from_world()
 		return
 	AudioManager.play_correct()
 	collected.emit(display_name)
 	_remove_from_world()
+	_animate_remove()
+
+
+func _animate_remove() -> void:
 	var tween := create_tween()
 	tween.tween_property(self, "scale", Vector2(0.2, 0.2), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.parallel().tween_property(self, "modulate:a", 0.0, 0.18)

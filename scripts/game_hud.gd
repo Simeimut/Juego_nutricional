@@ -12,7 +12,7 @@ signal grab_pressed
 
 @export var title_text: String = "Aventura"
 @export var show_inventory: bool = true
-@export var show_touch_controls: bool = true
+@export var show_touch_controls: bool = false
 @export var show_vertical_controls: bool = true
 @export_multiline var info_text: String = ""
 

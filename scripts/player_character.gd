@@ -39,6 +39,12 @@ var _visual_frequency := 2.4
 var _visual_amplitude := 1.4
 var _move_notified := false
 var _run_notified := false
+var _sitting := false
+var _seat: Node
+var _acne := 0
+var _weight := 0
+var _healthy := 0
+var _health_overlay: PlayerHealthOverlay
 
 const DEFAULT_CARRY_OFFSET := Vector2(0.0, -78.0)
 const DEFAULT_DROP_OFFSET := Vector2(0.0, 54.0)
@@ -50,9 +56,18 @@ func _ready() -> void:
 	_base_sprite_y = sprite.position.y
 	_base_sprite_scale = sprite.scale
 	sprite.play("idle")
+	_setup_health_overlay()
 
 
 func _physics_process(delta: float) -> void:
+	if _sitting:
+		if _input_direction() != Vector2.ZERO:
+			stand_up()
+		else:
+			velocity = Vector2.ZERO
+			_update_visual(delta, Vector2.ZERO, false)
+			_update_carried_item()
+			return
 	var direction := _input_direction()
 	var running := _is_running()
 	var multiplier := run_multiplier if running else 1.0
@@ -132,7 +147,11 @@ func _update_visual(delta: float, direction: Vector2, running: bool) -> void:
 	if running and moving:
 		stretch *= Vector2(1.03, 0.97)
 	stretch *= Vector2(1.0 + pose_arc * 0.05, 1.0 - pose_arc * 0.09)
-	var target_scale := _base_sprite_scale * stretch
+	var health_scale := Vector2(
+		1.0 + float(_weight) * 0.035,
+		1.0 + float(_weight) * 0.020
+	)
+	var target_scale := _base_sprite_scale * stretch * health_scale
 	sprite.scale = sprite.scale.lerp(target_scale, smoothing)
 	if absf(direction.x) > 0.12:
 		sprite.flip_h = direction.x < 0.0
@@ -148,6 +167,63 @@ func _play_animation(animation_name: String) -> void:
 			sprite.play(animation_name)
 		return
 	sprite.play(animation_name)
+
+
+func _setup_health_overlay() -> void:
+	_health_overlay = PlayerHealthOverlay.new()
+	_health_overlay.z_index = 1
+	sprite.add_child(_health_overlay)
+	if sprite.sprite_frames != null:
+		var frame := sprite.sprite_frames.get_frame_texture("idle", 0)
+		if frame != null:
+			_health_overlay.setup(frame.get_size())
+
+
+func apply_health_effect(healthy: bool) -> void:
+	if healthy:
+		_healthy = mini(_healthy + 1, 3)
+		_acne = maxi(_acne - 1, 0)
+		_weight = maxi(_weight - 1, 0)
+	else:
+		_acne = mini(_acne + 1, 5)
+		_weight = mini(_weight + 1, 4)
+		_healthy = 0
+	_refresh_health_overlay()
+	play_action_pose()
+
+
+func _refresh_health_overlay() -> void:
+	if _health_overlay != null:
+		_health_overlay.set_state(_acne, _healthy)
+
+
+func sit_at(world_position: Vector2, seat: Node = null) -> void:
+	_sitting = true
+	_seat = seat
+	global_position = world_position
+	velocity = Vector2.ZERO
+	_touch_direction = Vector2.ZERO
+	_touch_left = false
+	_touch_right = false
+	_touch_up = false
+	_touch_down = false
+	_play_animation("idle")
+	play_action_pose()
+
+
+func stand_up() -> void:
+	if not _sitting:
+		return
+	_sitting = false
+	var seat := _seat
+	_seat = null
+	if seat != null and is_instance_valid(seat) and seat.has_method("release_seat"):
+		seat.call("release_seat", self)
+	play_action_pose()
+
+
+func is_sitting() -> bool:
+	return _sitting
 
 
 func _unhandled_input(event: InputEvent) -> void:
