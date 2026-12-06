@@ -21,7 +21,7 @@ size = Vector2(170, 130)
 
 [node name="Garden" type="Node2D"]
 script = ExtResource("1_scene")
-intro_message = "Prepara la tierra, siembra, riega y cosecha. ¡Tu granja te espera!"
+intro_message = ""
 
 [node name="BoardCamera" type="Camera2D" parent="."]
 position = Vector2(640, 360)
@@ -57,7 +57,7 @@ texture = ExtResource("7_tree")
 [node name="TreeRight" type="Sprite2D" parent="Decor"]
 visible = false
 position = Vector2(1214, 192)
-scale = Vector2(0.30, 0.30)
+scale = Vector2(0.3, 0.3)
 texture = ExtResource("7_tree")
 
 [node name="Bush" type="Sprite2D" parent="Decor"]
@@ -107,7 +107,7 @@ scale = Vector2(0.13, 0.13)
 texture = ExtResource("12_basket")
 
 [node name="Plots" type="Node2D" parent="."]
-position = Vector2(65, 173)
+position = Vector2(65, 85)
 scale = Vector2(0.95, 0.75)
 z_index = 2
 
@@ -136,49 +136,49 @@ crop_id = "maiz"
 crop_name = "Maíz"
 
 [node name="Plot5" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(468, 338)
+position = Vector2(468, 360)
 plot_index = 4
 crop_id = "brocoli"
 crop_name = "Brócoli"
 
 [node name="Plot6" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(644, 338)
+position = Vector2(644, 360)
 plot_index = 5
 crop_id = "fresa"
 crop_name = "Fresa"
 
 [node name="Plot7" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(820, 338)
+position = Vector2(820, 360)
 plot_index = 6
 crop_id = "manzana"
 crop_name = "Manzana"
 
 [node name="Plot8" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(996, 338)
+position = Vector2(996, 360)
 plot_index = 7
 crop_id = "platano"
 crop_name = "Plátano"
 
 [node name="Plot9" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(468, 476)
+position = Vector2(468, 520)
 plot_index = 8
 crop_id = "naranja"
 crop_name = "Naranja"
 
 [node name="Plot10" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(644, 476)
+position = Vector2(644, 520)
 plot_index = 9
 crop_id = "frijoles"
 crop_name = "Frijol"
 
 [node name="Plot11" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(820, 476)
+position = Vector2(820, 520)
 plot_index = 10
 crop_id = "arroz"
 crop_name = "Arroz"
 
 [node name="Plot12" parent="Plots" instance=ExtResource("5_plot")]
-position = Vector2(996, 476)
+position = Vector2(996, 520)
 plot_index = 11
 crop_id = "avena"
 crop_name = "Avena"

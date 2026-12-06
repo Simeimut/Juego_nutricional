@@ -16,11 +16,16 @@ run/main_scene="res://scenes/portada.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://dxu1t7tsekmpn"
+
 [autoload]
 
 GameState="*res://scripts/game_state.gd"
 AudioManager="*res://scripts/audio_manager.gd"
 SceneManager="*res://scripts/scene_manager.gd"
+LevelMusic="*uid://vdj7o5qt51ye"
 
 [display]
 

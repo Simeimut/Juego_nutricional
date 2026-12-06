@@ -3,6 +3,10 @@ extends CanvasLayer
 
 signal tool_requested(tool_id: String)
 
+# Carga directa (no depende del registro de clases del editor).
+# Se usa "=" (no ":=") para que Godot no intente inferir el tipo del script.
+const PillStyle = preload("res://scripts/pill_style.gd")
+
 const TOOL_ORDER := ["shovel", "seeds", "watering_can"]
 const TOOL_INFO := {
 	"shovel": {"label": "Pala", "asset": "shovel"},
@@ -34,6 +38,9 @@ const COLOR_CREAM_LIGHT := Color("#FFFDF5")
 const COLOR_BROWN := Color("#bd986b")
 const COLOR_GREEN := Color("#4A7C3A")
 const COLOR_GREEN_SOFT := Color("#83B96C")
+
+# Nivel de este toolbar (1 = verde, 2 = naranja, 3 = azul) para PillStyle.
+const LEVEL := 1
 
 # Medidas de la barra inferior.
 const BAR_HEIGHT := 118.0
@@ -85,6 +92,7 @@ func set_selected_tool(tool_id: String) -> void:
 		var button := _tool_buttons[id] as Button
 		if button != null:
 			button.set_pressed_no_signal(String(id) == tool_id)
+			_update_tool_button_look(button)
 
 
 func _make_bold_font() -> Font:
@@ -182,6 +190,7 @@ func _refresh() -> void:
 
 	_refresh_task()
 
+
 func _actionable_plot_counts() -> Dictionary:
 	var counts := {"shovel": 0, "seeds": 0, "watering_can": 0}
 	for index in range(GameState.GARDEN_PLOTS):
@@ -237,11 +246,16 @@ func _build_tool_buttons() -> void:
 		child.queue_free()
 	_tool_buttons.clear()
 
-	var normal := _button_style(COLOR_CREAM_LIGHT, Color("#D9BC8C"))
-	var hover := _button_style(Color("#FFF0C7"), Color("#E8B75D"))
-	# Seleccionada: verde del Nivel 1, bien evidente.
-	var pressed := _button_style(Color("#DDF0C9"), COLOR_GREEN)
-	var disabled := _button_style(Color("#EAE6DC"), Color("#D4CBB9"))
+	var colors: Dictionary = PillStyle.palette(LEVEL)
+
+	# Reposo: crema limpia con borde inferior grueso café (4 px) para dar volumen.
+	var normal := _pill_button_style(Color("#FFFDF7"), COLOR_BROWN, 4, 4)
+	var hover := _pill_button_style(Color("#FFF3D6"), COLOR_BROWN, 4, 4)
+	# Seleccionada: píldora verde 3D "apretada" (borde inferior de 2 px).
+	var pressed := _pill_button_style(
+		colors["pressed"] as Color, colors["border"] as Color, 2, 4
+	)
+	var disabled := _pill_button_style(Color("#EAE6DC"), Color("#CFC6B4"), 4, 4)
 
 	for tool_id in TOOL_ORDER:
 		var info: Dictionary = TOOL_INFO[tool_id]
@@ -266,12 +280,17 @@ func _build_tool_buttons() -> void:
 		button.add_theme_constant_override("icon_max_width", 28)
 		button.add_theme_constant_override("h_separation", 0)
 		button.add_theme_font_size_override("font_size", 13)
+		if _bold_font != null:
+			button.add_theme_font_override("font", _bold_font)
 
+		# Reposo: texto oscuro. Seleccionada: texto blanco con contorno.
 		button.add_theme_color_override("font_color", Color("#40533A"))
 		button.add_theme_color_override("font_hover_color", Color("#34482F"))
-		button.add_theme_color_override("font_pressed_color", Color("#2F4A2A"))
-		button.add_theme_color_override("font_hover_pressed_color", Color("#2F4A2A"))
+		button.add_theme_color_override("font_pressed_color", PillStyle.TEXT_COLOR)
+		button.add_theme_color_override("font_hover_pressed_color", PillStyle.TEXT_COLOR)
 		button.add_theme_color_override("font_disabled_color", Color("#999184"))
+		button.add_theme_color_override("font_outline_color", PillStyle.OUTLINE_COLOR)
+		button.add_theme_constant_override("outline_size", 0)
 		button.add_theme_color_override("icon_disabled_color", Color(1.0, 1.0, 1.0, 0.45))
 
 		button.add_theme_stylebox_override("normal", normal)
@@ -282,9 +301,17 @@ func _build_tool_buttons() -> void:
 		button.add_theme_stylebox_override("focus", normal)
 
 		button.pressed.connect(_on_tool_pressed.bind(String(tool_id)))
+		button.toggled.connect(func(_on: bool) -> void: _update_tool_button_look(button))
 
 		tool_buttons.add_child(button)
 		_tool_buttons[String(tool_id)] = button
+
+
+func _update_tool_button_look(button: Button) -> void:
+	# El contorno oscuro solo se ve cuando el botón está seleccionado.
+	button.add_theme_constant_override(
+		"outline_size", PillStyle.OUTLINE_SIZE if button.button_pressed else 0
+	)
 
 
 func _build_crop_slots() -> void:
@@ -383,26 +410,15 @@ func _slot_style(fill: Color, border: Color) -> StyleBoxFlat:
 	return style
 
 
-func _button_style(fill: Color, border: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-
-	style.bg_color = fill
-
-	style.set_border_width_all(2)
-	style.border_color = border
-
-	style.set_corner_radius_all(14)
-
-	style.content_margin_left = 4.0
-	style.content_margin_top = 3.0
-	style.content_margin_right = 4.0
-	style.content_margin_bottom = 3.0
-
-	style.shadow_color = Color(0.30, 0.24, 0.15, 0.12)
-	style.shadow_size = 3
-	style.shadow_offset = Vector2(0, 2)
-
-	return style
+## Helper reutilizable: píldora 3D (ver pill_style.gd). Igual para Nivel 2 y 3,
+## solo cambia LEVEL / la paleta.
+func _pill_button_style(
+	fill: Color,
+	border: Color,
+	bottom_width: int = PillStyle.RAISED_BOTTOM,
+	raised_bottom: int = PillStyle.RAISED_BOTTOM
+) -> StyleBoxFlat:
+	return PillStyle.button_style(fill, border, bottom_width, raised_bottom, 8.0, 2.0)
 
 
 func _on_tool_pressed(tool_id: String) -> void:
