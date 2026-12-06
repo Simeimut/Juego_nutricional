@@ -55,6 +55,7 @@ const FOOD_PNGS := {
 	"queso": "res://nuevo_diseño_cocina/food/lacteos_individuales/lacteos_02.png",
 	"queso_panela": "res://nuevo_diseño_cocina/food/lacteos_individuales/lacteos_06.png",
 	"tomate": "res://assets/food/food_08.png",
+	"tortilla": "res://nuevo_diseño_cocina/food/cereales_y_tuberculos_individuales/tortilla_maiz.png",
 	"tortillas": "res://nuevo_diseño_cocina/food/alimentos_faltantes_individuales/tortilla_maiz.png",
 	"yogur": "res://nuevo_diseño_cocina/food/lacteos_individuales/lacteos_03.png",
 	"zanahoria": "res://assets/food/food_05.png"

@@ -20,6 +20,9 @@ const GRABBABLE_GROUPS := ["carryables", "ingredient_collectibles"]
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var carried_item: Node2D
+var _market_fatigued := false
+var _normal_sprite_frames: SpriteFrames
+var _normal_sprite_scale := Vector2.ONE
 
 var _spawn_position: Vector2
 var _base_sprite_y: float = -82.0
@@ -71,7 +74,8 @@ func _physics_process(delta: float) -> void:
 	var direction := _input_direction()
 	var running := _is_running()
 	var multiplier := run_multiplier if running else 1.0
-	velocity = direction * speed * multiplier if direction != Vector2.ZERO else Vector2.ZERO
+	var fatigue_multiplier := 0.58 if _market_fatigued else 1.0
+	velocity = direction * speed * multiplier * fatigue_multiplier if direction != Vector2.ZERO else Vector2.ZERO
 	move_and_slide()
 	var bounded_x := clampf(global_position.x, min_x, max_x)
 	var bounded_y := clampf(global_position.y, min_y, max_y)
@@ -229,6 +233,62 @@ func stand_up() -> void:
 
 func is_sitting() -> bool:
 	return _sitting
+
+
+func set_market_fatigue(active: bool) -> void:
+	if _market_fatigued == active or sprite == null:
+		return
+	if active:
+		var character_id := GameState.selected_character()
+		if character_id != "nino":
+			character_id = "nina"
+		var directory := "res://nivel_2_batallas/personajes_cansados/"
+		var walking_path := directory + ("nino_cansado_caminando.png" if character_id == "nino" else "nina_cansada_caminando.png")
+		var sitting_path := directory + ("nino_cansado_sentado.png" if character_id == "nino" else "nina_cansada_sentada.png")
+		if not ResourceLoader.exists(walking_path) or not ResourceLoader.exists(sitting_path):
+			push_warning("No se encontraron los sprites cansados del personaje: %s" % character_id)
+			return
+		var walking_texture := load(walking_path) as Texture2D
+		var sitting_texture := load(sitting_path) as Texture2D
+		if walking_texture == null or sitting_texture == null:
+			push_warning("No se pudieron cargar los sprites cansados del personaje: %s" % character_id)
+			return
+		_normal_sprite_frames = sprite.sprite_frames
+		_normal_sprite_scale = sprite.scale
+		var tired_frames := SpriteFrames.new()
+		tired_frames.remove_animation("default")
+		for animation_name in ["idle", "walk", "run", "jump"]:
+			tired_frames.add_animation(animation_name)
+			tired_frames.set_animation_loop(animation_name, true)
+		tired_frames.set_animation_speed("idle", 1.0)
+		tired_frames.set_animation_speed("walk", 1.0)
+		tired_frames.set_animation_speed("run", 1.0)
+		tired_frames.set_animation_speed("jump", 1.0)
+		tired_frames.add_frame("idle", sitting_texture)
+		tired_frames.add_frame("walk", walking_texture)
+		tired_frames.add_frame("run", walking_texture)
+		tired_frames.add_frame("jump", walking_texture)
+		sprite.sprite_frames = tired_frames
+		sprite.scale = Vector2.ONE
+		ArtAssets.fit_sprite(sprite, walking_texture, ArtAssets.CHARACTER_REFERENCE_HEIGHT)
+		_base_sprite_scale = sprite.scale
+		_market_fatigued = true
+	else:
+		if _normal_sprite_frames != null:
+			sprite.sprite_frames = _normal_sprite_frames
+		sprite.scale = _normal_sprite_scale
+		_base_sprite_scale = _normal_sprite_scale
+		_market_fatigued = false
+		if _health_overlay != null:
+			_health_overlay.visible = true
+	if _market_fatigued and _health_overlay != null:
+		_health_overlay.visible = false
+	_play_animation("idle")
+	velocity = Vector2.ZERO
+
+
+func is_market_fatigued() -> bool:
+	return _market_fatigued
 
 
 func _unhandled_input(event: InputEvent) -> void:

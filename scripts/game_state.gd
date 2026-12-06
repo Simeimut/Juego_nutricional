@@ -36,6 +36,7 @@ func _default_data() -> Dictionary:
 		"collected_ingredients": {},
 		"garden": {"plots": plots},
 		"cooked_recipes": {},
+		"medals": {},
 		"market_shop_ready": false,
 		"tutorial": {"completed": false},
 		"settings": {"music": true, "sfx": true, "reduced_motion": false}
@@ -87,6 +88,8 @@ func _ensure_integrity() -> void:
 
 	if typeof(data.get("cooked_recipes")) != TYPE_DICTIONARY:
 		data["cooked_recipes"] = {}
+	if typeof(data.get("medals")) != TYPE_DICTIONARY:
+		data["medals"] = {}
 
 	var tutorial: Dictionary = data.get("tutorial", {})
 	if typeof(tutorial) != TYPE_DICTIONARY:
@@ -203,7 +206,8 @@ func add_coins(amount: int) -> void:
 
 func normalize_ingredient_id(ingredient_id: String) -> String:
 	var id := String(ingredient_id).strip_edges().to_lower()
-	id = id.replace("?","a").replace("?","e").replace("?","i").replace("?","o").replace("?","u").replace("?","n").replace("?","u")
+	id = id.replace("á", "a").replace("é", "e").replace("í", "i").replace("ó", "o").replace("ú", "u")
+	id = id.replace("ñ", "n").replace("ü", "u")
 	match id:
 		"brocoli":
 			id = "brocoli"
@@ -264,6 +268,19 @@ func add_ingredient(ingredient_id: String, amount: int = 1) -> void:
 	save_game()
 	progress_changed.emit()
 
+func add_ingredients_bulk(items: Dictionary) -> void:
+	var changed := false
+	for ingredient_id: Variant in items.keys():
+		var id := normalize_ingredient_id(String(ingredient_id))
+		var amount := int(items[ingredient_id])
+		if id == "" or amount <= 0:
+			continue
+		data["inventory"][id] = int(data["inventory"].get(id, 0)) + amount
+		changed = true
+	if changed:
+		save_game()
+		progress_changed.emit()
+
 
 func use_ingredients(requirements: Dictionary) -> bool:
 	for ingredient_id: Variant in requirements.keys():
@@ -292,6 +309,32 @@ func spend_coins(amount: int) -> bool:
 		progress_changed.emit()
 	return true
 
+func can_afford(amount: int) -> bool:
+	return coin_count() >= maxi(amount, 0)
+
+func purchase_cart(items: Dictionary, total_cost: int) -> bool:
+	if total_cost < 0 or coin_count() < total_cost:
+		return false
+	var cost := total_cost
+	# validate items
+	var clean: Dictionary = {}
+	for ingredient_id: Variant in items.keys():
+		var id := normalize_ingredient_id(String(ingredient_id))
+		var amount := int(items[ingredient_id])
+		if id == "" or amount <= 0:
+			continue
+		clean[id] = int(clean.get(id, 0)) + amount
+	if clean.is_empty():
+		return false
+	# atomic-ish: deduct then add then single save/emit
+	data["coins"] = coin_count() - cost
+	for id_v: Variant in clean.keys():
+		var id := String(id_v)
+		data["inventory"][id] = int(data["inventory"].get(id, 0)) + int(clean[id])
+	save_game()
+	progress_changed.emit()
+	return true
+
 
 func purchase_ingredient(ingredient_id: String, pickup_id: String, price: int) -> bool:
 	var id := normalize_ingredient_id(ingredient_id)
@@ -317,6 +360,19 @@ func recipe_cooked(recipe_id: String) -> bool:
 
 func mark_recipe_cooked(recipe_id: String) -> void:
 	data["cooked_recipes"][recipe_id] = true
+	save_game()
+	progress_changed.emit()
+
+
+func has_medal(medal_id: String) -> bool:
+	return bool(data.get("medals", {}).get(medal_id, false))
+
+
+func award_medal(medal_id: String) -> void:
+	var normalized_id := medal_id.strip_edges()
+	if normalized_id.is_empty() or has_medal(normalized_id):
+		return
+	data["medals"][normalized_id] = true
 	save_game()
 	progress_changed.emit()
 

@@ -12,12 +12,17 @@ const TOOL_LABELS := {
 var _selected_tool := ""
 var _pressed_plot: GardenPlot
 var _time := 0.0
+var _garden_intro_text := ""
+var _garden_intro_dismissed := false
 
 
 func _ready() -> void:
+	_garden_intro_text = intro_message
+	intro_message = ""
 	super._ready()
 	pointer_interactions = false
 	_layout_hud()
+	_show_garden_intro()
 	for node in get_tree().get_nodes_in_group("garden_plots"):
 		if node is GardenPlot:
 			(node as GardenPlot).harvested.connect(_on_harvested)
@@ -25,13 +30,36 @@ func _ready() -> void:
 		toolbar.tool_requested.connect(_on_tool_requested)
 		toolbar.set_selected_tool("")
 
+func _show_garden_intro() -> void:
+	if _garden_intro_text.is_empty():
+		return
+	get_tree().create_timer(0.55).timeout.connect(func() -> void:
+		if not is_inside_tree() or _garden_intro_dismissed or not is_instance_valid(hud):
+			return
+		hud.show_message(_garden_intro_text, 2.5)
+	)
+
+func _dismiss_garden_intro() -> void:
+	if _garden_intro_dismissed:
+		return
+	_garden_intro_dismissed = true
+	var message_label := hud.get_node_or_null("Root/MessagePanel/MessageLabel") as Label
+	if message_label != null and message_label.text == _garden_intro_text:
+		var message_panel := hud.get_node_or_null("Root/MessagePanel") as Control
+		if message_panel != null:
+			message_panel.visible = false
+
 
 func _layout_hud() -> void:
-	hud.apply_cream_style()
+	hud.apply_level_identity("01 · Mi huerto", Color("#4F8A43"), "green")
+	hud.set_currency_only(true)
 	hud.show_inventory = false
 	var inventory_panel := hud.get_node_or_null("Root/InventoryPanel") as Control
 	if inventory_panel != null:
 		inventory_panel.visible = true
+	var bottom_coins := toolbar.get_node_or_null("Root/BottomBar/Columns/Status/CoinsPanel") as Control
+	if bottom_coins != null:
+		bottom_coins.visible = false
 	var prompt_panel := hud.get_node_or_null("Root/PromptPanel") as Control
 	if prompt_panel != null:
 		prompt_panel.anchor_left = 0.5
@@ -44,12 +72,14 @@ func _layout_hud() -> void:
 		prompt_panel.offset_bottom = 142.0
 	var info_panel := hud.get_node_or_null("Root/InfoPanel") as Control
 	if info_panel != null:
-		info_panel.anchor_left = 1.0
-		info_panel.anchor_right = 1.0
-		info_panel.offset_left = -380.0
-		info_panel.offset_right = -40.0
-		info_panel.offset_top = 68.0
-		info_panel.offset_bottom = 158.0
+		info_panel.anchor_left = 0.5
+		info_panel.anchor_top = 0.0
+		info_panel.anchor_right = 0.5
+		info_panel.anchor_bottom = 0.0
+		info_panel.offset_left = -165.0
+		info_panel.offset_right = 265.0
+		info_panel.offset_top = 12.0
+		info_panel.offset_bottom = 82.0
 	var touch_controls := hud.get_node_or_null("Root/TouchControls") as Control
 	if touch_controls != null:
 		touch_controls.anchor_left = 0.0
@@ -95,6 +125,8 @@ func _is_cancel_key(event: InputEventKey) -> bool:
 
 func _handle_press(world_position: Vector2) -> void:
 	var plot := _plot_at(world_position)
+	if plot != null:
+		_dismiss_garden_intro()
 	_pressed_plot = plot
 
 
@@ -114,6 +146,7 @@ func _handle_release(world_position: Vector2) -> void:
 
 func _on_interact() -> void:
 	if _nearby is GardenPlot:
+		_dismiss_garden_intro()
 		var plot := _nearby as GardenPlot
 		if plot.can_harvest():
 			plot.interact(player)

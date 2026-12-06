@@ -15,6 +15,7 @@ signal grab_pressed
 @export var show_touch_controls: bool = false
 @export var show_vertical_controls: bool = true
 @export_multiline var info_text: String = ""
+var _currency_only := false
 
 @onready var title_label: Label = $Root/TopBar/TopRow/TitleLabel
 @onready var inventory_panel: PanelContainer = $Root/InventoryPanel
@@ -110,6 +111,14 @@ func set_info(value: String) -> void:
 	info_label.text = value
 	info_panel.visible = value != ""
 
+func apply_level_identity(level_title: String, accent: Color, button_palette: String) -> void:
+	apply_cream_style(accent, button_palette)
+	set_title(level_title)
+
+func set_currency_only(enabled: bool) -> void:
+	_currency_only = enabled
+	_refresh_inventory()
+
 
 func show_message(value: String, duration: float = 3.0) -> void:
 	if _message_tween != null and _message_tween.is_valid():
@@ -189,19 +198,19 @@ func _on_tutorial_button_pressed() -> void:
 func _refresh_inventory() -> void:
 	if inventory_label == null:
 		return
-	var value := "Monedas: %d  |  Canasta: %d" % [GameState.coin_count(), GameState.total_ingredients_collected()]
+	var value := "Monedas: %d" % GameState.coin_count() if _currency_only else "Monedas: %d  |  Canasta: %d" % [GameState.coin_count(), GameState.total_ingredients_collected()]
 	if inventory_label.text == value:
 		return
 	inventory_label.text = value
 
 
-func apply_cream_style() -> void:
+func apply_cream_style(accent: Color = Color("#4F8A43"), button_palette: String = "green") -> void:
 	if not is_node_ready():
 		return
-	var cream := Color("#FFF8E8")
-	var border := Color("#D8B37A")
-	var ink := Color("#3E2A14")
-	var green := Color("#2C5A1C")
+	$Root.theme = UiStyle.theme()
+	var cream := Color("#FFF9EB")
+	var border := Color("#BD986B")
+	var ink := Color("#4C3525")
 	var make_panel_style := func() -> StyleBoxFlat:
 		var s := StyleBoxFlat.new()
 		s.bg_color = cream
@@ -243,12 +252,12 @@ func apply_cream_style() -> void:
 			var ms: StyleBoxFlat = make_panel_style.call() as StyleBoxFlat
 			ms.bg_color = Color("#FFFDF8")
 			pc.add_theme_stylebox_override("panel", ms)
-	title_label.add_theme_color_override("font_color", green)
+	title_label.add_theme_color_override("font_color", accent)
 	inventory_label.add_theme_color_override("font_color", ink)
 	info_label.add_theme_color_override("font_color", ink)
 	prompt_label.add_theme_color_override("font_color", ink)
 	message_label.add_theme_color_override("font_color", ink)
-	tutorial_title.add_theme_color_override("font_color", green)
+	tutorial_title.add_theme_color_override("font_color", accent)
 	tutorial_text.add_theme_color_override("font_color", ink)
 	var btns := [
 		$Root/TopBar/TopRow/BackButton,
@@ -266,13 +275,7 @@ func apply_cream_style() -> void:
 		var btn := b as Button
 		if btn == null:
 			continue
-		btn.add_theme_color_override("font_color", ink)
-		btn.add_theme_color_override("font_hover_color", ink)
-		btn.add_theme_color_override("font_pressed_color", ink)
-		btn.add_theme_stylebox_override("normal", make_button_style.call(Color("#F3E3C6"), border, 6) as StyleBoxFlat as StyleBoxFlat)
-		btn.add_theme_stylebox_override("hover", make_button_style.call(Color("#FFF1D8"), Color("#E6C890"), 6) as StyleBoxFlat as StyleBoxFlat)
-		btn.add_theme_stylebox_override("pressed", make_button_style.call(Color("#E8D6B8"), border, 3) as StyleBoxFlat as StyleBoxFlat)
-		btn.add_theme_stylebox_override("focus", make_button_style.call(Color("#FFF1D8"), Color("#8DB36A"), 6) as StyleBoxFlat as StyleBoxFlat)
+		UiStyle.style_button(btn, button_palette, 15, 16)
 
 
 func _on_back_pressed() -> void:

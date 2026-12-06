@@ -6,9 +6,13 @@ extends Node2D
 const WIDTH := 1280.0
 const HEIGHT := 720.0
 const INK_SHADOW := Color(0.22, 0.28, 0.21, 0.12)
+const GARDEN_BACKGROUND := preload("res://assets/garden/fondo_huerto_nivel1.jpg")
 
 
 func _draw() -> void:
+	if mode == "garden":
+		draw_texture_rect(GARDEN_BACKGROUND, Rect2(0.0, 0.0, WIDTH, HEIGHT), false)
+		return
 	draw_rect(Rect2(0.0, 0.0, WIDTH, HEIGHT), Color("#f5eddf"))
 	_draw_grain()
 	_draw_board_shell()

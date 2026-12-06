@@ -5,7 +5,7 @@ const RECIPES := [
 	{
 		"id": "ensalada_colorida",
 		"name": "Ensalada colorida",
-		"image": "res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_01.png",
+		"image_index": 0,
 		"ingredients": ["lechuga", "tomate", "zanahoria", "maiz"],
 		"optional": ["limon"],
 		"utensils": ["Tabla", "Cuchillo", "Bowl", "Plato"],
@@ -14,7 +14,7 @@ const RECIPES := [
 	{
 		"id": "arroz_frijoles_aguacate",
 		"name": "Arroz con frijoles y aguacate",
-		"image": "res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_02.png",
+		"image_index": 1,
 		"ingredients": ["arroz", "frijoles", "aguacate", "tomate"],
 		"optional": ["limon"],
 		"utensils": ["Olla", "Cuchara", "Tabla", "Cuchillo", "Bowl"],
@@ -23,7 +23,7 @@ const RECIPES := [
 	{
 		"id": "salteado_verduras",
 		"name": "Salteado de verduras",
-		"image": "res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_03.png",
+		"image_index": 2,
 		"ingredients": ["brocoli", "zanahoria", "maiz", "tomate"],
 		"optional": [],
 		"utensils": ["Tabla", "Cuchillo", "Sartén", "Espátula"],
@@ -32,7 +32,7 @@ const RECIPES := [
 	{
 		"id": "avena_frutas",
 		"name": "Avena con frutas",
-		"image": "res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_04.png",
+		"image_index": 3,
 		"ingredients": ["avena", "platano", "fresa", "manzana"],
 		"optional": [],
 		"utensils": ["Olla", "Cuchara", "Tabla", "Cuchillo", "Bowl"],
@@ -41,7 +41,7 @@ const RECIPES := [
 	{
 		"id": "ensalada_frutas",
 		"name": "Ensalada de frutas frescas",
-		"image": "res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_05.png",
+		"image_index": 4,
 		"ingredients": ["manzana", "platano", "naranja", "fresa"],
 		"optional": ["limon"],
 		"utensils": ["Tabla", "Cuchillo", "Bowl", "Plato"],
@@ -50,7 +50,7 @@ const RECIPES := [
 	{
 		"id": "licuado_saludable",
 		"name": "Licuado saludable",
-		"image": "res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_06.png",
+		"image_index": 5,
 		"ingredients": ["fresa", "platano", "naranja", "avena"],
 		"optional": [],
 		"utensils": ["Licuadora", "Vaso"],
@@ -71,12 +71,12 @@ const BG_MAIN := "res://assets/backgrounds/cocina_principal_limpia.jpg"
 const BG_FRIDGE_CLOSED := "res://nuevo_diseño_cocina/backgrounds/estacion_refrigerador_cerrado.jpeg"
 const BG_FRIDGE_OPEN := "res://nuevo_diseño_cocina/backgrounds/estacion_refrigerador_abierto_ui.jpeg"
 const BG_SINK_EMPTY := "res://nuevo_diseño_cocina/backgrounds/fregadero_primera_persona_vacio.jpg"
-const BG_SINK_WATER := "res://nuevo_diseño_cocina/backgrounds/fregadero_primera_persona_agua.jpg"
 const BG_TABLE := "res://nuevo_diseño_cocina/backgrounds/mesa.jpeg"
 const BG_STOVE := "res://nuevo_diseño_cocina/backgrounds/estufas_primera_persona.jpg"
+const BG_STOVE_ON := "res://nuevo_diseño_cocina/backgrounds/estufas_primera_persona_encendida.jpg"
 const BG_BLENDER := "res://nuevo_diseño_cocina/backgrounds/licuadora_primera_persona.jpg"
-const BG_EAT_NINA := "res://nuevo_diseño_cocina/backgrounds/comer_nina.jpg"
-const BG_EAT_NINO := "res://nuevo_diseño_cocina/backgrounds/comer_nino.jpg"
+const BG_EAT_NINA := "res://nuevo_diseño_cocina/backgrounds/comer_nina_casi_vacio.jpg"
+const BG_EAT_NINO := "res://nuevo_diseño_cocina/backgrounds/comer_nino_casi_vacio.jpg"
 
 # Individual props/materials (no full spritesheets shown)
 const TEX_BOARD := "res://nuevo_diseño_cocina/props/materiales_cocina_cenital_individuales/materiales_cocina_cenital_03.png"
@@ -94,15 +94,7 @@ const TEX_OIL := "res://nuevo_diseño_cocina/props/aceite_oliva_acciones_individ
 const TEX_SALT := "res://nuevo_diseño_cocina/props/salero_acciones_individuales/salero_acciones_01.png"
 const TEX_HONEY := "res://nuevo_diseño_cocina/props/miel_acciones_individuales/miel_acciones_01.png"
 const TEX_COLANDER := "res://nuevo_diseño_cocina/props/acciones_batidor_y_colador_individuales/acciones_batidor_y_colador_03.png"
-# Individual recipe results (same order as RECIPES)
-const TEX_RECIPE_IMAGES := [
-	"res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_01.png",
-	"res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_02.png",
-	"res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_03.png",
-	"res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_04.png",
-	"res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_05.png",
-	"res://nuevo_diseño_cocina/food/recetas_terminadas_individuales/recetas_terminadas_06.png"
-]
+const TEX_RECIPE_SHEET := "res://nuevo_diseño_cocina/food/recetas_terminadas.png"
 # Individual whole/cut food (named real assets; avoids wrong numbered mapping)
 const TEX_WHOLE := {
 	"manzana":"res://nuevo_diseño_cocina/food/alimentos_sanos_enteros_individuales/manzana.png",
@@ -116,7 +108,6 @@ const TEX_WHOLE := {
 	"aguacate":"res://nuevo_diseño_cocina/food/alimentos_sanos_enteros_individuales/aguacate.png",
 	"fresa":"res://nuevo_diseño_cocina/food/alimentos_sanos_enteros_individuales/fresa.png",
 	"frijoles":"res://nuevo_diseño_cocina/food/alimentos_sanos_enteros_individuales/frijol.png",
-	"arroz":"res://nuevo_diseño_cocina/food/cereales_y_tuberculos_individuales/arroz.png",
 	"avena":"res://nuevo_diseño_cocina/food/alimentos_sanos_enteros_individuales/avena.png",
 	"limon":"res://nuevo_diseño_cocina/food/alimentos_sanos_enteros_individuales/limon.png"
 }
@@ -132,7 +123,6 @@ const TEX_CUT := {
 	"aguacate":"res://nuevo_diseño_cocina/food/alimentos_cortados_individuales/aguacate.png",
 	"fresa":"res://nuevo_diseño_cocina/food/alimentos_cortados_individuales/fresa.png",
 	"frijoles":"res://nuevo_diseño_cocina/food/alimentos_cortados_individuales/frijol.png",
-	"arroz":"res://nuevo_diseño_cocina/food/cereales_y_tuberculos_individuales/arroz.png",
 	"avena":"res://nuevo_diseño_cocina/food/alimentos_cortados_individuales/avena.png",
 	"limon":"res://nuevo_diseño_cocina/food/alimentos_cortados_individuales/limon_cortado.png"
 }
@@ -142,16 +132,23 @@ const EAT_CHAR_INDIV := {
 	"nino": "res://nuevo_diseño_cocina/characters/personajes_comiendo_individuales/personajes_comiendo_05.png"
 }
 
-const VFX_AGUA := "res://nuevo_diseño_cocina/vfx/efectos_agua.png"
-const VFX_ESPUMA := "res://nuevo_diseño_cocina/vfx/espuma_lavado_limpia.png"
-const VFX_FUEGO := "res://nuevo_diseño_cocina/vfx/acciones_fuego_estufa.png"
-const VFX_VAPOR := "res://nuevo_diseño_cocina/vfx/efectos_agua.png"
+const VFX_WATER_STREAM := "res://nuevo_diseño_cocina/props/agua_individuales/chorro_agua.png"
+const VFX_WATER_RIPPLES := "res://nuevo_diseño_cocina/props/agua_individuales/ondas_agua.png"
+const VFX_WATER_SPLASH := "res://nuevo_diseño_cocina/props/agua_individuales/salpicadura_agua.png"
+const VFX_WATER_DROPS := "res://nuevo_diseño_cocina/props/agua_individuales/gotas_agua.png"
+const VFX_CLEAN_SPARKLES := "res://nuevo_diseño_cocina/props/agua_individuales/brillos_limpio.png"
+const VFX_FOAM_OPTIONS := [
+	"res://nuevo_diseño_cocina/props/espuma_individuales/espuma_pequena.png",
+	"res://nuevo_diseño_cocina/props/espuma_individuales/espuma_mediana.png",
+	"res://nuevo_diseño_cocina/props/agua_individuales/espuma_jabon.png"
+]
 
-const INK := Color("#3e2a14")
-const GREEN := Color("#2c5a1c")
+const INK := UiStyle.INK
+const GREEN := UiStyle.GREEN_INK
+const BLUE := Color("#559bd0")
 const MUTED := Color("#7a6a55")
-const CREAM := Color("#fff8e6")
-const BORDER := Color("#d8b37a")
+const CREAM := UiStyle.CREAM
+const BORDER := UiStyle.TAN
 
 # --- State ------------------------------------------------------------------
 enum Mode {SELECT, EXPLORE, STATION}
@@ -189,6 +186,7 @@ var _ingredient_list: VBoxContainer
 var _work_area: Control
 var _selection_layer: Control
 var _station_panel: HBoxContainer
+var _recipe_card_list: VBoxContainer
 
 # per-recipe runtime state
 var _have: Array[String] = []
@@ -213,10 +211,25 @@ var _food_sprite: TextureRect
 var _extra_sprite: TextureRect
 var _board: TextureRect
 var _container: TextureRect
+var _water_stream: TextureRect
+var _water_ripples: TextureRect
+var _soap_foam: TextureRect
+var _rinse_splash: TextureRect
+var _rinse_drops: TextureRect
+var _clean_sparkles: TextureRect
+var _plate_contents_layer: Control
+var _blender_contents_layer: Control
+var _blender_mix_fill: Panel
+var _wash_busy := false
+var _cut_busy := false
+var _foam_tween: Tween
+var _blender_mix_tween: Tween
+var _blender_mixed := false
+var _blend_generation := 0
 
 func _ready() -> void:
 	hud.show_touch_controls = false
-	hud.apply_cream_style()
+	hud.apply_level_identity("03 · Cocina saludable", BLUE, "blue")
 	hud.show_inventory = false
 	hud.info_text = ""
 	var tb := hud.get_node_or_null("Root/TopBar") as Control
@@ -226,9 +239,11 @@ func _ready() -> void:
 	var msg := hud.get_node_or_null("Root/MessagePanel") as Control
 	if msg:
 		msg.anchor_left = 0.0; msg.anchor_top = 0.0; msg.anchor_right = 0.0; msg.anchor_bottom = 0.0
-		msg.offset_left = 360.0; msg.offset_right = 920.0; msg.offset_top = 86.0; msg.offset_bottom = 138.0
+		msg.offset_left = 360.0; msg.offset_right = 920.0; msg.offset_top = 126.0; msg.offset_bottom = 178.0
 	GameState.progress_changed.connect(_refresh_ui)
 	_build_ui()
+	ui_root.resized.connect(_layout_responsive_ui)
+	call_deferred("_layout_responsive_ui")
 	_setup_player_and_zones()
 	_refresh_ui()
 	_show_recipe_select()
@@ -263,6 +278,22 @@ func _food_cut_tex(id: String) -> Texture2D:
 		var t := _tex(p)
 		if t != null: return t
 	return _food_tex(id)
+
+func _recipe_image_texture(recipe: Dictionary) -> Texture2D:
+	var sheet := _tex(TEX_RECIPE_SHEET)
+	if sheet == null:
+		return ArtAssets.kitchen_texture("finished_salad")
+	var frame_index := clampi(int(recipe.get("image_index", 0)), 0, 5)
+	var frame_size := Vector2(sheet.get_width() / 3.0, sheet.get_height() / 2.0)
+	var column := frame_index % 3
+	var row := floori(float(frame_index) / 3.0)
+	var atlas := AtlasTexture.new()
+	atlas.atlas = sheet
+	atlas.region = Rect2(
+		Vector2(float(column) * frame_size.x, float(row) * frame_size.y),
+		frame_size
+	)
+	return atlas
 
 func _is_nina() -> bool:
 	return GameState.selected_character() == "nina"
@@ -318,7 +349,7 @@ func _build_ui() -> void:
 	_top_bar.add_theme_constant_override("separation", 12)
 	ui_root.add_child(_top_bar)
 
-	var back_btn := _make_button("← Volver", "cream", 16)
+	var back_btn := _make_button("← Volver", "blue", 16)
 	back_btn.custom_minimum_size = Vector2(120, 44)
 	back_btn.pressed.connect(func():
 		AudioManager.play_click()
@@ -330,11 +361,11 @@ func _build_ui() -> void:
 
 	var title_panel := PanelContainer.new()
 	title_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_panel.add_theme_stylebox_override("panel", UiStyle.box(Color("#fff6dc"), BORDER, 18, 3, 6, 0.18))
+	title_panel.add_theme_stylebox_override("panel", UiStyle.box(CREAM, BLUE, 18, 3, 6, 0.18))
 	_top_bar.add_child(title_panel)
 	var tc := CenterContainer.new()
 	title_panel.add_child(tc)
-	_station_title = _label("Cocina saludable", 28, GREEN)
+	_station_title = _label("03 · Cocina saludable", 24, BLUE)
 	tc.add_child(_station_title)
 
 	var basket_panel := PanelContainer.new()
@@ -352,14 +383,14 @@ func _build_ui() -> void:
 	bicon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bicon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	br.add_child(bicon)
-	_basket_label = _label("Canasta: 0", 20, INK)
+	_basket_label = _label("Ingredientes: 0", 16, INK)
 	br.add_child(_basket_label)
 
 	# step row
 	var step_panel := PanelContainer.new()
 	step_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	step_panel.offset_left = 180; step_panel.offset_top = 70; step_panel.offset_right = -180; step_panel.offset_bottom = 118
-	step_panel.add_theme_stylebox_override("panel", UiStyle.box(Color("#fffaf0"), Color("#e3cfa8"), 16, 2, 4, 0.1))
+	step_panel.offset_left = 16; step_panel.offset_top = 70; step_panel.offset_right = -16; step_panel.offset_bottom = 118
+	step_panel.add_theme_stylebox_override("panel", UiStyle.box(CREAM, BLUE, 16, 2, 4, 0.1))
 	ui_root.add_child(step_panel)
 	_step_row = HBoxContainer.new()
 	_step_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -369,7 +400,7 @@ func _build_ui() -> void:
 	# station panel (quick buttons)
 	_station_panel = HBoxContainer.new()
 	_station_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_station_panel.offset_left = 220; _station_panel.offset_top = 126; _station_panel.offset_right = -220; _station_panel.offset_bottom = 176
+	_station_panel.offset_left = 16; _station_panel.offset_top = 126; _station_panel.offset_right = -16; _station_panel.offset_bottom = 176
 	_station_panel.alignment = BoxContainer.ALIGNMENT_CENTER
 	_station_panel.add_theme_constant_override("separation", 10)
 	ui_root.add_child(_station_panel)
@@ -384,7 +415,7 @@ func _build_ui() -> void:
 	_hint_panel = PanelContainer.new()
 	_hint_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_hint_panel.offset_left = 260; _hint_panel.offset_top = -118; _hint_panel.offset_right = -260; _hint_panel.offset_bottom = -74
-	_hint_panel.add_theme_stylebox_override("panel", UiStyle.box(CREAM, BORDER, 16, 3, 5, 0.15))
+	_hint_panel.add_theme_stylebox_override("panel", UiStyle.box(CREAM, BLUE, 16, 3, 5, 0.15))
 	ui_root.add_child(_hint_panel)
 	var hm := MarginContainer.new()
 	hm.add_theme_constant_override("margin_left",14); hm.add_theme_constant_override("margin_right",14)
@@ -398,7 +429,7 @@ func _build_ui() -> void:
 	# actions
 	_action_row = HBoxContainer.new()
 	_action_row.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_action_row.offset_left = 180; _action_row.offset_top = -64; _action_row.offset_right = -180; _action_row.offset_bottom = -12
+	_action_row.offset_left = 16; _action_row.offset_top = -64; _action_row.offset_right = -16; _action_row.offset_bottom = -12
 	_action_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_action_row.add_theme_constant_override("separation", 12)
 	ui_root.add_child(_action_row)
@@ -407,14 +438,14 @@ func _build_ui() -> void:
 	_ingredient_panel = PanelContainer.new()
 	_ingredient_panel.position = Vector2(24, 190)
 	_ingredient_panel.size = Vector2(260, 420)
-	_ingredient_panel.add_theme_stylebox_override("panel", UiStyle.box(Color("#fffaf2"), Color("#e6cfaa"), 20, 3, 6, 0.16))
+	_ingredient_panel.add_theme_stylebox_override("panel", UiStyle.box(CREAM, BLUE, 20, 3, 6, 0.16))
 	ui_root.add_child(_ingredient_panel)
 	var ipm := MarginContainer.new()
 	ipm.add_theme_constant_override("margin_left",12); ipm.add_theme_constant_override("margin_right",12)
 	ipm.add_theme_constant_override("margin_top",10); ipm.add_theme_constant_override("margin_bottom",10)
 	_ingredient_panel.add_child(ipm)
 	var ipv := VBoxContainer.new(); ipv.add_theme_constant_override("separation",8); ipm.add_child(ipv)
-	var ipt := _label("Ingredientes", 20, GREEN); ipt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; ipv.add_child(ipt)
+	var ipt := _label("Ingredientes", 20, BLUE); ipt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; ipv.add_child(ipt)
 	var sc := ScrollContainer.new(); sc.size_flags_vertical = Control.SIZE_EXPAND_FILL; sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; ipv.add_child(sc)
 	_ingredient_list = VBoxContainer.new(); _ingredient_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL; _ingredient_list.add_theme_constant_override("separation",6); sc.add_child(_ingredient_list)
 
@@ -423,38 +454,50 @@ func _build_ui() -> void:
 	_work_area.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_work_area.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_root.add_child(_work_area)
+	_fridge_inventory_layer = Control.new()
+	_fridge_inventory_layer.name = "FridgeInventoryLayer"
+	_fridge_inventory_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fridge_inventory_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fridge_inventory_layer.visible = false
+	_work_area.add_child(_fridge_inventory_layer)
 
 	_food_sprite = TextureRect.new()
+	_food_sprite.z_index = 4
 	_food_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_food_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_food_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_work_area.add_child(_food_sprite)
 
 	_tool = TextureRect.new()
+	_tool.z_index = 5
 	_tool.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_tool.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_tool.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_work_area.add_child(_tool)
 
 	_vfx = TextureRect.new()
+	_vfx.z_index = 6
 	_vfx.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_vfx.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_vfx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_work_area.add_child(_vfx)
 
 	_vfx2 = TextureRect.new()
+	_vfx2.z_index = 6
 	_vfx2.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_vfx2.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_vfx2.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_work_area.add_child(_vfx2)
 
 	_extra_sprite = TextureRect.new()
+	_extra_sprite.z_index = 6
 	_extra_sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_extra_sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_extra_sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_work_area.add_child(_extra_sprite)
 
 	_board = TextureRect.new()
+	_board.z_index = 0
 	_board.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_board.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_board.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -462,14 +505,58 @@ func _build_ui() -> void:
 	_work_area.add_child(_board)
 
 	_container = TextureRect.new()
+	_container.z_index = 1
 	_container.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_container.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_container.visible = false
 	_work_area.add_child(_container)
 
+	_plate_contents_layer = Control.new()
+	_plate_contents_layer.name = "PlateContents"
+	_plate_contents_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_plate_contents_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_plate_contents_layer.z_index = 2
+	_plate_contents_layer.visible = false
+	_work_area.add_child(_plate_contents_layer)
+
+	_blender_contents_layer = Control.new()
+	_blender_contents_layer.name = "BlenderContents"
+	_blender_contents_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_blender_contents_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_blender_contents_layer.pivot_offset = Vector2(640.0, 360.0)
+	_blender_contents_layer.z_index = 3
+	_blender_contents_layer.visible = false
+	_work_area.add_child(_blender_contents_layer)
+	_blender_mix_fill = Panel.new()
+	_blender_mix_fill.name = "SmoothieFill"
+	_blender_mix_fill.position = Vector2(557.0, 430.0)
+	_blender_mix_fill.size = Vector2(166.0, 0.0)
+	_blender_mix_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_blender_mix_fill.visible = false
+	_blender_contents_layer.add_child(_blender_mix_fill)
+
+	_water_stream = _make_stage_sprite("WashWaterStream", 6)
+	_water_stream.stretch_mode = TextureRect.STRETCH_SCALE
+	_water_ripples = _make_stage_sprite("WashWaterRipples", 6)
+	_soap_foam = _make_stage_sprite("WashSoapFoam", 6)
+	_rinse_splash = _make_stage_sprite("WashRinseSplash", 6)
+	_rinse_drops = _make_stage_sprite("WashRinseDrops", 6)
+	_clean_sparkles = _make_stage_sprite("WashCleanSparkles", 6)
+
 	_build_selection_layer()
 	_build_interact_prompt()
+
+func _make_stage_sprite(sprite_name: String, layer: int) -> TextureRect:
+	var sprite := TextureRect.new()
+	sprite.name = sprite_name
+	sprite.z_index = layer
+	sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sprite.visible = false
+	_work_area.add_child(sprite)
+	return sprite
 
 func _add_station_btn(label: String, step: String, palette: String) -> void:
 	var b := _make_button(label, palette, 15)
@@ -477,6 +564,41 @@ func _add_station_btn(label: String, step: String, palette: String) -> void:
 	b.pressed.connect(func(): _open_station_for_step(step))
 	b.set_meta("step", step)
 	_station_panel.add_child(b)
+
+func _layout_responsive_ui() -> void:
+	if ui_root == null or _ingredient_panel == null:
+		return
+	var viewport_size := ui_root.size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
+	_ingredient_panel.position = Vector2(16.0, 190.0)
+	_ingredient_panel.size = Vector2(
+		minf(250.0, viewport_size.x * 0.30),
+		minf(420.0, maxf(260.0, viewport_size.y - 250.0))
+	)
+	var hint_margin := maxf(280.0, viewport_size.x * 0.22)
+	_hint_panel.offset_left = hint_margin
+	_hint_panel.offset_right = -hint_margin
+	_hint_panel.offset_top = -132.0
+	_hint_panel.offset_bottom = -72.0
+	_station_panel.offset_left = 16.0
+	_station_panel.offset_right = -16.0
+	_step_row.add_theme_constant_override("separation", 6 if viewport_size.x < 1120.0 else 10)
+	for button in _station_panel.get_children():
+		if button is Button:
+			(button as Button).custom_minimum_size.x = minf(130.0, maxf(92.0, (viewport_size.x - 82.0) / 6.0))
+	for pill in _step_row.get_children():
+		if pill is PanelContainer and (pill as PanelContainer).get_child_count() > 0:
+			var margin := (pill as PanelContainer).get_child(0) as MarginContainer
+			if margin != null and margin.get_child_count() > 0:
+				var step_label := margin.get_child(0) as Label
+				if step_label != null:
+					step_label.add_theme_font_size_override("font_size", 12 if viewport_size.x < 1120.0 else 14)
+	var action_count := _action_row.get_child_count()
+	var action_width := minf(160.0, maxf(92.0, (viewport_size.x - 32.0 - 12.0 * maxf(action_count - 1, 0)) / maxf(action_count, 1)))
+	for action in _action_row.get_children():
+		if action is Button:
+			(action as Button).custom_minimum_size.x = action_width
 
 func _build_interact_prompt() -> void:
 	_interact_prompt = Label.new()
@@ -506,7 +628,7 @@ func _build_selection_layer() -> void:
 	panel.offset_top = 86.0
 	panel.offset_right = -16.0
 	panel.offset_bottom = 500.0
-	panel.add_theme_stylebox_override("panel", UiStyle.box(Color("#fffaf0"), BORDER, 20, 3, 8, 0.16))
+	panel.add_theme_stylebox_override("panel", UiStyle.box(CREAM, BLUE, 20, 3, 8, 0.16))
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_selection_layer.add_child(panel)
 
@@ -517,7 +639,7 @@ func _build_selection_layer() -> void:
 	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 6); m.add_child(v)
 
 	var head := HBoxContainer.new(); head.add_theme_constant_override("separation", 8); v.add_child(head)
-	var title := _label("Recetas", 24, GREEN)
+	var title := _label("Recetas", 24, BLUE)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(title)
 	var close_x := Button.new()
@@ -527,7 +649,7 @@ func _build_selection_layer() -> void:
 	UiStyle.style_button(close_x, "cream", 14, 10)
 	close_x.pressed.connect(func(): _toggle_recipe_panel(false))
 	head.add_child(close_x)
-	var sub := _label("Elige una receta. Usa lo que ya tienes en canasta.", 12, INK)
+	var sub := _label("Elige una receta. Usa los ingredientes de tu inventario.", 12, INK)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(sub)
 
@@ -540,9 +662,8 @@ func _build_selection_layer() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 8)
 	scroll.add_child(list)
-
-	for r in RECIPES:
-		list.add_child(_recipe_card(r))
+	_recipe_card_list = list
+	_refresh_recipe_cards()
 
 	var close_btn := _make_button("Cerrar", "cream", 14)
 	close_btn.custom_minimum_size = Vector2(0, 34)
@@ -558,7 +679,7 @@ func _recipe_card(r: Dictionary) -> Control:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(0, 0)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", UiStyle.box(Color("#fffdf8"), Color("#ead8b8"), 16, 2, 4, 0.1))
+	card.add_theme_stylebox_override("panel", UiStyle.box(Color("#fffdf8"), BLUE, 16, 2, 4, 0.1))
 	var m := MarginContainer.new()
 	m.add_theme_constant_override("margin_left",10); m.add_theme_constant_override("margin_right",10)
 	m.add_theme_constant_override("margin_top",8); m.add_theme_constant_override("margin_bottom",8)
@@ -570,28 +691,46 @@ func _recipe_card(r: Dictionary) -> Control:
 	img.custom_minimum_size = Vector2(72, 56)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	img.texture = _tex(String(r.get("image","")))
+	img.texture = _recipe_image_texture(r)
 	top.add_child(img)
 	var name_box := VBoxContainer.new(); name_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL; top.add_child(name_box)
-	var nm := _label(String(r["name"]), 18, GREEN)
+	var nm := _label(String(r["name"]), 18, BLUE)
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_box.add_child(nm)
 	var missing := _missing_recipe_ingredients(r)
-	var status_text := "Lista para cocinar" if missing.is_empty() else "Faltan: %d" % missing.size()
+	var status_text := "Lista para cocinar" if missing.is_empty() else "Faltan %d ingredientes" % missing.size()
 	var st := _label(status_text, 12, GREEN if missing.is_empty() else Color("#B05A2A"))
 	name_box.add_child(st)
 
 	var ingr_names: Array[String] = []
-	for id in r.get("ingredients", []): ingr_names.append(_ing_name(String(id)))
+	for id in r.get("ingredients", []):
+		var ingredient_id := GameState.normalize_ingredient_id(String(id))
+		var quantity := GameState.ingredient_count(ingredient_id)
+		ingr_names.append(
+			"%s %s" % [
+				_ing_name(ingredient_id),
+				("✓ x%d" % quantity) if quantity > 0 else "· falta"
+			]
+		)
 	var il := _label("Ingredientes: " + ", ".join(ingr_names), 11, MUTED)
 	il.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(il)
 
-	var btn := _make_button("Preparar" if missing.is_empty() else "Ver faltantes", "green" if missing.is_empty() else "orange", 14)
+	var btn := _make_button("Preparar" if missing.is_empty() else "Ver faltantes", "blue" if missing.is_empty() else "orange", 14)
 	btn.custom_minimum_size = Vector2(0, 34)
 	btn.pressed.connect(func(): _start_recipe(r))
 	v.add_child(btn)
 	return card
+
+func _refresh_recipe_cards() -> void:
+	if _recipe_card_list == null:
+		return
+	for child in _recipe_card_list.get_children():
+		_recipe_card_list.remove_child(child)
+		child.queue_free()
+	for recipe in RECIPES:
+		_recipe_card_list.add_child(_recipe_card(recipe))
+
 func _on_recipes_pressed() -> void:
 	_toggle_recipe_panel(not _selection_layer.visible)
 
@@ -608,7 +747,7 @@ func _show_recipe_select() -> void:
 	background.visible = true
 	background.texture = _tex(BG_MAIN)
 	_top_bar.visible = true
-	_station_title.text = "Cocina saludable"
+	_station_title.text = "03 · Cocina saludable"
 	_step_row.get_parent().visible = not _recipe.is_empty()
 	_station_panel.visible = false
 	_hint_panel.visible = not _recipe.is_empty()
@@ -645,6 +784,8 @@ func _start_recipe(r: Dictionary) -> void:
 	_step_index = 0
 	_have.clear(); _washed.clear(); _cut.clear(); _cooked.clear(); _plated.clear(); _blender_loaded.clear()
 	_served = false; _fridge_open = false; _sink_on = false; _sink_soaped = false; _stove_on = false; _blender_on = false
+	_blender_mixed = false
+	_wash_busy = false; _cut_busy = false
 	_selection_layer.visible = false
 	_mode = Mode.EXPLORE
 	_station_mode = false
@@ -755,7 +896,7 @@ func _enter_explore() -> void:
 	background.visible = true
 	background.texture = _tex(BG_MAIN)
 	_top_bar.visible = true
-	_station_title.text = "Cocina saludable - " + String(_recipe.get("name",""))
+	_station_title.text = "03 · Cocina saludable - " + String(_recipe.get("name",""))
 	_step_row.get_parent().visible = true
 	_station_panel.visible = false
 	_hint_panel.visible = false
@@ -770,6 +911,9 @@ func _enter_explore() -> void:
 
 func _back_to_explore() -> void:
 	_sink_on = false; _sink_soaped = false; _stove_on = false; _blender_on = false
+	_wash_busy = false; _cut_busy = false
+	if _foam_tween != null and _foam_tween.is_valid():
+		_foam_tween.kill()
 	_clear_fridge_visual_items()
 	_enter_explore()
 
@@ -877,7 +1021,7 @@ func _station_name(step: String) -> String:
 	match String(step):
 		"fridge": return "Refrigerador"
 		"wash": return "Fregadero"
-		"prep_cut": return "Mesa de preparaci?n"
+		"prep_cut": return "Mesa de preparación"
 		"stove": return "Estufa"
 		"blender": return "Licuadora"
 		"serve","plate": return "Servir"
@@ -948,7 +1092,7 @@ func _enter_station_mode(title: String, bg_path: String) -> void:
 	_update_world_props_visibility()
 	station_art.texture = _tex(bg_path)
 	_station_title.text = title
-	_top_bar.visible = true
+	_top_bar.visible = false
 	_step_row.get_parent().visible = true
 	_station_panel.visible = false
 	_hint_panel.visible = true
@@ -965,7 +1109,17 @@ func _enter_station_mode(title: String, bg_path: String) -> void:
 	_refresh_ui()
 
 func _clear_stage() -> void:
-	for n in [_tool,_vfx,_vfx2,_food_sprite,_extra_sprite,_board,_container]:
+	if _foam_tween != null and _foam_tween.is_valid():
+		_foam_tween.kill()
+	if _blender_mix_tween != null and _blender_mix_tween.is_valid():
+		_blender_mix_tween.kill()
+	_blender_on = false
+	_blend_generation += 1
+	for n in [
+		_tool, _vfx, _vfx2, _food_sprite, _extra_sprite, _board, _container,
+		_water_stream, _water_ripples, _soap_foam,
+		_rinse_splash, _rinse_drops, _clean_sparkles
+	]:
 		if n == null: continue
 		n.visible = false
 		n.texture = null
@@ -974,6 +1128,23 @@ func _clear_stage() -> void:
 		n.modulate = Color.WHITE
 		n.position = Vector2.ZERO
 		n.size = Vector2.ZERO
+	if _plate_contents_layer != null:
+		_plate_contents_layer.visible = false
+		for child in _plate_contents_layer.get_children():
+			if child is CanvasItem:
+				(child as CanvasItem).visible = false
+			child.queue_free()
+	if _blender_contents_layer != null:
+		_blender_contents_layer.visible = false
+		_blender_contents_layer.rotation_degrees = 0.0
+		for child in _blender_contents_layer.get_children():
+			if child != _blender_mix_fill:
+				child.queue_free()
+	if _blender_mix_fill != null:
+		_blender_mix_fill.visible = false
+		_blender_mix_fill.position = Vector2(557.0, 430.0)
+		_blender_mix_fill.size = Vector2(166.0, 0.0)
+		_blender_mix_fill.modulate = Color.WHITE
 	# keep work area clean when switching stations
 	for c in _work_area.get_children():
 		if c != null and String(c.name).begins_with("FridgeItem_"):
@@ -981,8 +1152,12 @@ func _clear_stage() -> void:
 func _set_actions(defs: Array) -> void:
 	for c in _action_row.get_children(): c.queue_free()
 	for d in defs:
-		var b := _make_button(String(d.get("text","")), String(d.get("color","cream")), 18)
-		b.custom_minimum_size = Vector2(160, 46)
+		var row_width := maxf(_action_row.size.x, ui_root.size.x - 32.0)
+		var available_width := row_width - 12.0 * maxf(defs.size() - 1, 0)
+		var button_width := minf(160.0, available_width / maxf(defs.size(), 1))
+		var button_font_size := 14 if button_width < 132.0 else 18
+		var b := _make_button(String(d.get("text","")), String(d.get("color","cream")), button_font_size)
+		b.custom_minimum_size = Vector2(button_width, 46)
 		b.disabled = bool(d.get("disabled", false))
 		var cb: Callable = d.get("cb", Callable())
 		b.pressed.connect(func():
@@ -991,9 +1166,10 @@ func _set_actions(defs: Array) -> void:
 		_action_row.add_child(b)
 
 func _refresh_ui() -> void:
-	_basket_label.text = "Canasta: %d" % GameState.total_ingredients_collected()
+	_basket_label.text = "Ingredientes: %d" % GameState.total_ingredients_collected()
 	_update_step_pills()
 	_rebuild_ingredient_list()
+	_refresh_recipe_cards()
 
 func _update_step_pills() -> void:
 	if _recipe.is_empty(): return
@@ -1005,14 +1181,14 @@ func _update_step_pills() -> void:
 		if pill == null: continue
 		var done := i < _step_index
 		var active := i == _step_index
-		var style := UiStyle.box(Color("#eef6e6") if done else (Color("#ffeec7") if active else Color("#f7f1e6")),
-			Color("#8fc46a") if done else (Color("#efb45c") if active else Color("#ddcfb8")), 14, 2, 4, 0.0)
+		var style := UiStyle.box(Color("#e8f4fb") if done else (Color("#eaf5fb") if active else Color("#f7f1e6")),
+			BLUE if done or active else Color("#ddcfb8"), 14, 2, 4, 0.0)
 		(pill as PanelContainer).add_theme_stylebox_override("panel", style)
 		var m := (pill as PanelContainer).get_child(0)
 		if m and m.get_child_count() > 0:
 			var l := m.get_child(0) as Label
 			if l:
-				l.add_theme_color_override("font_color", GREEN if done else (INK if active else MUTED))
+				l.add_theme_color_override("font_color", BLUE if done or active else MUTED)
 
 func _compute_step_index() -> int:
 	var steps: Array = _recipe.get("steps", [])
@@ -1039,7 +1215,7 @@ func _step_done(s: String) -> bool:
 		"stove":
 			return _cooked.has("__stove__")
 		"blender":
-			return _blender_on and _cooked.has("__blend__")
+			return _blender_mixed and _cooked.has("__blend__")
 		"plate":
 			return _plated.has("__served__") or _served
 		"serve":
@@ -1088,7 +1264,7 @@ func _rebuild_ingredient_list() -> void:
 		var sid := GameState.normalize_ingredient_id(String(id))
 		shown[sid] = true
 		_ingredient_list.add_child(_ingredient_row(sid, false))
-	if _station_context == "fridge":
+	if _station_context == "fridge" and _mode == Mode.STATION and _fridge_open:
 		var extra_title := _label("Inventario disponible", 14, GREEN)
 		extra_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_ingredient_list.add_child(extra_title)
@@ -1105,7 +1281,7 @@ func _rebuild_ingredient_list() -> void:
 			shown[sid] = true
 			_ingredient_list.add_child(_inventory_row(sid, qty))
 		if not any:
-			_ingredient_list.add_child(_label("No hay m?s ingredientes en inventario.", 12, MUTED))
+			_ingredient_list.add_child(_label("No hay más ingredientes en inventario.", 12, MUTED))
 
 func _ingredient_row(id: String, required: bool) -> Control:
 	var row := PanelContainer.new()
@@ -1122,22 +1298,24 @@ func _ingredient_row(id: String, required: bool) -> Control:
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	hb.add_child(icon)
 	var owned_qty := maxi(GameState.ingredient_count(id) - int(_reserved.get(id, 0)), 0)
+	var optional_out_of_stock := not required and owned_qty == 0 and not _have.has(id)
 	var nm := _label(_ing_name(id) + ("" if required else " (opcional)") + " x%d" % owned_qty, 14, INK)
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.add_child(nm)
-	var status := "falta"
-	if _served: status = "listo"
-	elif _plated.has(id): status = "servido"
-	elif _blender_loaded.has(id): status = "en vaso"
-	elif _cooked.has(id): status = "cocido"
-	elif _cut.has(id): status = "cortado"
-	elif _washed.has(id): status = "lavado"
-	elif _have.has(id): status = "tomado"
-	elif owned_qty > 0: status = "en canasta"
-	var st := _label(status, 12, GREEN if status!="falta" else MUTED)
+	var status := "sin stock" if optional_out_of_stock else "falta"
+	if not optional_out_of_stock:
+		if _served: status = "listo"
+		elif _plated.has(id): status = "servido"
+		elif _blender_loaded.has(id): status = "en vaso"
+		elif _cooked.has(id): status = "cocido"
+		elif _cut.has(id): status = "cortado"
+		elif _washed.has(id): status = "lavado"
+		elif _have.has(id): status = "tomado"
+		elif owned_qty > 0: status = "en canasta"
+	var st := _label(status, 12, GREEN if status != "falta" and status != "sin stock" else MUTED)
 	hb.add_child(st)
 	# contextual action button
-	if _mode == Mode.STATION:
+	if _mode == Mode.STATION and not optional_out_of_stock:
 		var step := _current_step_for_station()
 		if step == "fridge" and not _have.has(id):
 			var b := Button.new(); b.text="Tomar"; b.focus_mode=Control.FOCUS_NONE
@@ -1159,7 +1337,7 @@ func _ingredient_row(id: String, required: bool) -> Control:
 			UiStyle.style_button(b,"green",10,12)
 			b.pressed.connect(func(): _add_simple(id))
 			hb.add_child(b)
-		elif step == "blender" and _have.has(id) and not _blender_loaded.has(id) and (_washed.has(id) or not NEEDS_WASH.has(id)):
+		elif step == "blender" and _have.has(id) and not _blender_on and not _blender_mixed and not _blender_loaded.has(id) and (_washed.has(id) or not NEEDS_WASH.has(id)):
 			var b := Button.new(); b.text="Al vaso"; b.focus_mode=Control.FOCUS_NONE
 			UiStyle.style_button(b,"pink",10,12)
 			b.pressed.connect(func(): _load_blender(id))
@@ -1192,6 +1370,7 @@ func _current_step_for_station() -> String:
 	return _station_context
 
 var _station_context := ""
+var _fridge_inventory_layer: Control
 
 # --- Fridge -----------------------------------------------------------------
 func _enter_fridge() -> void:
@@ -1204,7 +1383,11 @@ func _enter_fridge() -> void:
 		{"text":"Ir a lavar", "color":"blue", "cb": func(): _enter_wash()},
 		{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
 	])
-	_render_fridge_contents()
+	_clear_fridge_visual_items()
+	_set_fridge_items_visible(false)
+	if _fridge_open and _station_context == "fridge":
+		_render_fridge_contents()
+	_set_fridge_items_visible(_fridge_open and _station_context == "fridge")
 	_refresh_ui()
 
 func _toggle_fridge() -> void:
@@ -1219,19 +1402,31 @@ func _toggle_fridge() -> void:
 	_refresh_ui()
 
 func _clear_fridge_visual_items() -> void:
-	for c in _work_area.get_children():
+	var parent_node: Node = _fridge_inventory_layer if _fridge_inventory_layer != null else _work_area
+	for c in parent_node.get_children():
 		if c != null and String(c.name).begins_with("FridgeItem_"):
+			if c is CanvasItem:
+				(c as CanvasItem).visible = false
+			if c is Control:
+				(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 			c.queue_free()
+	if _fridge_inventory_layer != null:
+		_fridge_inventory_layer.visible = false
 
 func _set_fridge_items_visible(show_items: bool) -> void:
-	for c in _work_area.get_children():
+	var show := show_items and _station_context == "fridge" and _fridge_open and _mode == Mode.STATION
+	if _fridge_inventory_layer != null:
+		_fridge_inventory_layer.visible = show
+	var parent_node: Node = _fridge_inventory_layer if _fridge_inventory_layer != null else _work_area
+	for c in parent_node.get_children():
 		if c == null or not String(c.name).begins_with("FridgeItem_"):
 			continue
 		if c is CanvasItem:
-			(c as CanvasItem).visible = show_items
+			(c as CanvasItem).visible = show
 		if c is Control:
-			(c as Control).mouse_filter = Control.MOUSE_FILTER_STOP if show_items else Control.MOUSE_FILTER_IGNORE
-			(c as Control).disabled = not show_items if c is BaseButton else false
+			(c as Control).mouse_filter = Control.MOUSE_FILTER_STOP if show else Control.MOUSE_FILTER_IGNORE
+		if c is BaseButton:
+			(c as BaseButton).disabled = not show
 
 func _fridge_slots() -> Array[Vector2]:
 	# 1280x720 layout: inside blue fridge interior (x ~655..845), max 3 per shelf.
@@ -1287,7 +1482,8 @@ func _render_fridge_contents() -> void:
 		node.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var sid_copy := sid
 		node.pressed.connect(func(): _take_ingredient_from_fridge_click(sid_copy, node))
-		_work_area.add_child(node)
+		var parent_node: Node = _fridge_inventory_layer if _fridge_inventory_layer != null else _work_area
+		parent_node.add_child(node)
 		count += 1
 	_set_fridge_items_visible(true)
 
@@ -1327,7 +1523,7 @@ func _take_ingredient(id: String) -> void:
 		return
 	var available := GameState.ingredient_count(sid) - int(_reserved.get(sid, 0))
 	if available <= 0:
-		hud.show_message("No tienes %s disponible. C?mpralo en el mercado." % _ing_name(sid), 2.6)
+		hud.show_message("No tienes %s disponible. Cómpralo en el mercado." % _ing_name(sid), 2.6)
 		AudioManager.play_wrong()
 		return
 	_have.append(sid)
@@ -1352,43 +1548,91 @@ func _enter_wash() -> void:
 		_enter_fridge()
 		return
 	_station_context = "wash"
-	_enter_station_mode("Fregadero", BG_SINK_WATER if _sink_on else BG_SINK_EMPTY)
+	_enter_station_mode("Fregadero", BG_SINK_EMPTY)
+	station_art.texture = _tex(BG_SINK_EMPTY)
 	_extra_sprite.visible = true
 	_extra_sprite.texture = _tex(TEX_JABON)
 	_extra_sprite.position = Vector2(980, 250)
 	_extra_sprite.size = Vector2(100, 170)
 	_hint_label.text = "Abre el agua, usa jabón y enjuaga cada ingrediente."
 	_update_wash_visuals()
+	_set_wash_actions()
+	_refresh_ui()
+
+func _set_wash_actions() -> void:
 	_set_actions([
 		{"text":"Abrir/Cerrar agua", "color":"blue", "cb": func(): _toggle_water()},
 		{"text":"Jabón", "color":"cream", "cb": func(): _use_soap()},
 		{"text":"Enjuagar", "color":"mint", "cb": func(): _rinse_current()},
+		{"text":"Siguiente paso", "color":"orange", "disabled": _current_unwashed() != "", "cb": func(): _go_next_from_wash()},
 		{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
 	])
-	_refresh_ui()
+
+func _go_next_from_wash() -> void:
+	if _wash_busy:
+		return
+	var unwashed := _current_unwashed()
+	if unwashed != "":
+		hud.show_message("Lava %s antes de continuar." % _ing_name(unwashed), 1.8)
+		AudioManager.play_wrong()
+		return
+	var next := _next_required_station()
+	if next == "wash":
+		next = "prep_cut"
+	_open_station_for_step(next)
 
 func _toggle_water() -> void:
+	if _wash_busy:
+		return
 	_sink_on = not _sink_on
-	station_art.texture = _tex(BG_SINK_WATER if _sink_on else BG_SINK_EMPTY)
+	if not _sink_on:
+		_sink_soaped = false
+		if _foam_tween != null and _foam_tween.is_valid():
+			_foam_tween.kill()
+	station_art.texture = _tex(BG_SINK_EMPTY)
 	_update_wash_visuals()
 	AudioManager.play_pop()
-	_hint_label.text = "Agua corriendo. Usa jabón y enjuaga." if _sink_on else "Agua cerrada." if _sink_on else "Agua cerrada."
+	_hint_label.text = "Agua corriendo. Usa jabón y enjuaga." if _sink_on else "Agua cerrada."
 
-func _update_wash_visuals(_keep_state: bool = false) -> void:
-	_vfx.visible = _sink_on
-	_vfx.texture = _tex(VFX_AGUA) if _sink_on else null
-	_vfx.position = Vector2(360, 220)
-	_vfx.size = Vector2(560, 340)
-	_vfx2.visible = _sink_soaped and _sink_on
-	_vfx2.texture = _tex(VFX_ESPUMA) if (_sink_soaped and _sink_on) else null
-	_vfx2.position = Vector2(420, 360)
-	_vfx2.size = Vector2(420, 220)
+func _update_wash_visuals() -> void:
+	var wash_active := _mode == Mode.STATION and _station_context == "wash"
+	var show_water := wash_active and _sink_on and not _wash_busy
+	_water_stream.texture = _tex(VFX_WATER_STREAM) if show_water else null
+	_water_stream.position = Vector2(605, 135)
+	_water_stream.size = Vector2(70, 315)
+	_water_stream.visible = show_water
+	_water_ripples.texture = _tex(VFX_WATER_RIPPLES) if show_water else null
+	_water_ripples.position = Vector2(465, 350)
+	_water_ripples.size = Vector2(350, 190)
+	_water_ripples.modulate = Color(1.0, 1.0, 1.0, 0.82)
+	_water_ripples.visible = show_water
+	_soap_foam.visible = wash_active and _sink_on and _sink_soaped and not _wash_busy
+	if not _soap_foam.visible:
+		_soap_foam.texture = null
+	_vfx.visible = false
+	_vfx2.visible = false
 
 func _use_soap() -> void:
+	if _wash_busy:
+		return
 	if not _sink_on:
 		hud.show_message("Primero abre el agua.", 1.6); AudioManager.play_wrong(); return
 	_sink_soaped = true
+	if _foam_tween != null and _foam_tween.is_valid():
+		_foam_tween.kill()
 	_update_wash_visuals()
+	var foam_index := mini(_washed.size(), VFX_FOAM_OPTIONS.size() - 1)
+	_soap_foam.texture = _tex(String(VFX_FOAM_OPTIONS[foam_index]))
+	_soap_foam.position = Vector2(500, 372)
+	_soap_foam.size = Vector2(280, 160)
+	_soap_foam.pivot_offset = _soap_foam.size * 0.5
+	_soap_foam.scale = Vector2(0.72, 0.72)
+	_soap_foam.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	_soap_foam.visible = true
+	_foam_tween = create_tween()
+	_foam_tween.set_parallel(true)
+	_foam_tween.tween_property(_soap_foam, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_foam_tween.tween_property(_soap_foam, "modulate:a", 0.92, 0.28)
 	AudioManager.play_pop()
 	hud.show_message("¡Espuma lista! Frota y enjuaga.", 1.6)
 
@@ -1399,6 +1643,8 @@ func _current_unwashed() -> String:
 
 func _wash_one(id: String) -> void:
 	_station_context = "wash"
+	if _wash_busy:
+		return
 	if not _sink_on:
 		hud.show_message("Abre el agua para lavar.", 1.6); AudioManager.play_wrong(); return
 	if not _have.has(id):
@@ -1406,19 +1652,56 @@ func _wash_one(id: String) -> void:
 		AudioManager.play_wrong()
 		_enter_fridge()
 		return
-	_sink_soaped = true
-	_update_wash_visuals(true)
+	if not _sink_soaped:
+		hud.show_message("Usa jabón antes de enjuagar %s." % _ing_name(id), 1.6)
+		AudioManager.play_wrong()
+		return
+	if _washed.has(id):
+		hud.show_message("%s ya está limpio." % _ing_name(id), 1.2)
+		return
+	_wash_busy = true
+	if _foam_tween != null and _foam_tween.is_valid():
+		_foam_tween.kill()
+	_update_wash_visuals()
 	_show_food(id, Vector2(560, 390), Vector2(120, 120))
-	await get_tree().create_timer(0.7).timeout
+	_rinse_splash.texture = _tex(VFX_WATER_SPLASH)
+	_rinse_splash.position = Vector2(525, 350)
+	_rinse_splash.size = Vector2(200, 190)
+	_rinse_splash.visible = true
+	_rinse_drops.texture = _tex(VFX_WATER_DROPS)
+	_rinse_drops.position = Vector2(605, 320)
+	_rinse_drops.size = Vector2(110, 150)
+	_rinse_drops.visible = true
+	await get_tree().create_timer(0.38).timeout
 	if not is_instance_valid(self): return
+	if _mode != Mode.STATION or _station_context != "wash":
+		_wash_busy = false
+		return
 	if not _washed.has(id): _washed.append(id)
 	_sink_soaped = false
-	_update_wash_visuals()
+	_rinse_splash.visible = false
+	_rinse_drops.visible = false
+	_rinse_splash.texture = null
+	_rinse_drops.texture = null
+	_clean_sparkles.texture = _tex(VFX_CLEAN_SPARKLES)
+	_clean_sparkles.position = Vector2(510, 345)
+	_clean_sparkles.size = Vector2(220, 180)
+	_clean_sparkles.visible = true
 	AudioManager.play_correct()
 	hud.show_message("%s quedó limpio." % _ing_name(id), 1.4)
 	_refresh_ui()
+	await get_tree().create_timer(0.8).timeout
+	if not is_instance_valid(self): return
+	if _mode != Mode.STATION or _station_context != "wash":
+		_wash_busy = false
+		return
+	_clean_sparkles.visible = false
+	_clean_sparkles.texture = null
+	_wash_busy = false
+	_update_wash_visuals()
+	_set_wash_actions()
 	if _current_unwashed() == "":
-		_hint_label.text = "Todo limpio. Ve a la mesa de preparación."
+		_hint_label.text = "Todo limpio. Presiona Siguiente paso."
 
 func _rinse_current() -> void:
 	var id := _current_unwashed()
@@ -1448,15 +1731,16 @@ func _show_table_layout() -> void:
 	_board.position = Vector2(430, 330)
 	_board.size = Vector2(420, 210)
 	_container.visible = true
-	_container.texture = _tex(TEX_BOWL)
+	_container.texture = _tex(TEX_PLATE)
 	_container.position = Vector2(860, 360)
 	_container.size = Vector2(190, 150)
+	_render_plated_ingredients()
 	var id := _current_uncut()
 	if id == "":
 		id = _current_unplated()
 	if id != "":
 		_show_food(id, Vector2(575, 350), Vector2(140,140))
-		_food_sprite.z_index = 2
+		_food_sprite.z_index = 4
 	else:
 		_food_sprite.visible = false
 
@@ -1474,7 +1758,39 @@ func _current_unplated() -> String:
 			return sid
 	return ""
 
-var _cut_busy := false
+func _render_plated_ingredients() -> void:
+	for child in _plate_contents_layer.get_children():
+		if child is CanvasItem:
+			(child as CanvasItem).visible = false
+		child.queue_free()
+	var plate_offsets := [
+		Vector2(0, -12), Vector2(12, -4), Vector2(7, 11),
+		Vector2(-7, 11), Vector2(-12, -4)
+	]
+	var plate_center := _container.position + _container.size * 0.5
+	var container_size := Vector2(96, 96)
+	_plate_contents_layer.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_plate_contents_layer.position = plate_center - container_size * 0.5
+	_plate_contents_layer.size = container_size
+	var icon_size := Vector2(34, 34)
+	var index := 0
+	for ingredient_v in _plated:
+		var id := String(ingredient_v)
+		if id.begins_with("__") or not _have.has(id):
+			continue
+		if index >= plate_offsets.size():
+			break
+		var plate_item := TextureRect.new()
+		plate_item.texture = _food_cut_tex(id) if _cut.has(id) else _food_tex(id)
+		plate_item.custom_minimum_size = icon_size
+		plate_item.position = container_size * 0.5 + plate_offsets[index] - icon_size * 0.5
+		plate_item.size = icon_size
+		plate_item.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		plate_item.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		plate_item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_plate_contents_layer.add_child(plate_item)
+		index += 1
+	_plate_contents_layer.visible = index > 0
 
 func _cut_one(id: String) -> void:
 	if _cut_busy:
@@ -1494,12 +1810,17 @@ func _cut_one(id: String) -> void:
 	_show_food(id, Vector2(585, 380), Vector2(130,130))
 	_tool.visible = true
 	_tool.texture = _tex(TEX_KNIFE)
-	_tool.position = Vector2(700, 360)
+	_tool.position = Vector2(690, 300)
 	_tool.size = Vector2(150, 150)
-	_tool.rotation_degrees = -10
+	_tool.rotation_degrees = 0
+	_tool.pivot_offset = _tool.size * 0.5
 	AudioManager.play_chop()
-	await get_tree().create_timer(0.85).timeout
+	var cut_tween := _animate_cut()
+	await cut_tween.finished
 	if not is_instance_valid(self): return
+	if _mode != Mode.STATION or _station_context != "prep_cut":
+		_cut_busy = false
+		return
 	if not _cut.has(id): _cut.append(id)
 	# cut result stays on board, then moves to container
 	_food_sprite.texture = _food_cut_tex(id)
@@ -1511,6 +1832,9 @@ func _cut_one(id: String) -> void:
 	t.tween_property(_food_sprite, "scale", Vector2(0.8,0.8), 0.1)
 	await t.finished
 	if not is_instance_valid(self): return
+	if _mode != Mode.STATION or _station_context != "prep_cut":
+		_cut_busy = false
+		return
 	_food_sprite.scale = Vector2.ONE
 	hud.show_message("%s cortado y colocado en el recipiente." % _ing_name(id), 1.4)
 	if not _plated.has(id):
@@ -1540,7 +1864,7 @@ func _add_simple(id: String) -> void:
 		_plated.append(id)
 	if not _cut.has(id) and NEEDS_CUT.has(id):
 		_cut.append(id)
-	_show_food(id, Vector2(560,360), Vector2(150,150))
+	_show_table_layout()
 	AudioManager.play_pop()
 	hud.show_message("%s añadido a la preparación." % _ing_name(id), 1.3)
 	_refresh_ui()
@@ -1549,6 +1873,9 @@ func _add_optional() -> void:
 	for id in _recipe.get("optional", []):
 		var sid := String(id)
 		if not _have.has(sid):
+			var available := GameState.ingredient_count(sid) - int(_reserved.get(sid, 0))
+			if available <= 0:
+				continue
 			_take_ingredient(sid)
 			return
 		if NEEDS_WASH.has(sid) and not _washed.has(sid):
@@ -1574,6 +1901,7 @@ func _squeeze_lemon() -> void:
 	if not _cut.has("limon"): _cut.append("limon")
 	hud.show_message("¡Limón agregado!", 1.3)
 	_tool.visible = false
+	_show_table_layout()
 	_refresh_ui()
 
 func _go_next_from_prep() -> void:
@@ -1587,12 +1915,12 @@ func _go_next_from_prep() -> void:
 # --- Stove ------------------------------------------------------------------
 func _enter_stove(inspect_only: bool = false) -> void:
 	if not inspect_only and not _step_done("prep_cut"):
-		hud.show_message("Primero debes completar la preparaci?n en la mesa.", 2.2)
+		hud.show_message("Primero debes completar la preparación en la mesa.", 2.2)
 		AudioManager.play_wrong()
 		_enter_prep()
 		return
 	_station_context = "stove"
-	_enter_station_mode("Estufa", BG_STOVE)
+	_enter_station_mode("Estufa", BG_STOVE_ON if _stove_on else BG_STOVE)
 	var recipe_id: String = str(_recipe.get("id", ""))
 	var is_soup: bool = recipe_id == "arroz_frijoles_aguacate" or recipe_id == "avena_frutas"
 	_tool.visible = true
@@ -1603,9 +1931,8 @@ func _enter_stove(inspect_only: bool = false) -> void:
 	_extra_sprite.texture = _tex(TEX_SPOON) if is_soup else _tex(TEX_SPATULA)
 	_extra_sprite.position = Vector2(760, 280)
 	_extra_sprite.size = Vector2(220, 220)
-	_vfx.visible = _stove_on
-	_vfx.texture = _tex(VFX_FUEGO) if _stove_on else null
-	_vfx.position = Vector2(360, 430); _vfx.size = Vector2(560, 220)
+	_vfx.visible = false
+	_vfx.texture = null
 	_hint_label.text = "Enciende la estufa, coloca ingredientes y revuelve hasta cocinar."
 	_set_actions([
 		{"text":"Encender/Apagar", "color":"orange", "cb": func(): _toggle_stove()},
@@ -1617,13 +1944,21 @@ func _enter_stove(inspect_only: bool = false) -> void:
 
 func _toggle_stove() -> void:
 	_stove_on = not _stove_on
-	_vfx.visible = _stove_on
-	_vfx.texture = _tex(VFX_FUEGO) if _stove_on else null
-	_vfx.position = Vector2(360, 430); _vfx.size = Vector2(560, 220)
+	station_art.texture = _tex(BG_STOVE_ON if _stove_on else BG_STOVE)
+	_vfx.visible = false
+	_vfx.texture = null
 	AudioManager.play_whoosh() if _stove_on else AudioManager.play_click()
-	_hint_label.text = "Estufa encendida. A?ade ingredientes para cocinar."
+	_hint_label.text = "Estufa encendida. Añade ingredientes para cocinar." if _stove_on else "Estufa apagada."
 
 func _load_blender(id: String) -> void:
+	if _blender_on:
+		hud.show_message("La licuadora está mezclando.", 1.4)
+		return
+	if _blender_mixed:
+		hud.show_message("La mezcla ya está lista.", 1.4)
+		return
+	if _blender_loaded.has(id):
+		return
 	_station_context = "blender"
 	if not _have.has(id): hud.show_message("Primero toma %s." % _ing_name(id), 1.5); return
 	if NEEDS_WASH.has(id) and not _washed.has(id): hud.show_message("Lava %s primero." % _ing_name(id), 1.5); _enter_wash(); return
@@ -1632,40 +1967,117 @@ func _load_blender(id: String) -> void:
 		_cut.append(id)
 		if not _plated.has(id): _plated.append(id)
 	_blender_loaded.append(id)
-	_show_food(id, Vector2(590, 240), Vector2(110,110))
-	_animate_drop()
+	_render_blender_contents()
 	AudioManager.play_pop()
 	hud.show_message("%s al vaso." % _ing_name(id), 1.2)
 	_refresh_ui()
+	_set_blender_actions()
 
-func _blend() -> void:
+func _blend() -> bool:
+	if _blender_on or _blender_mixed:
+		return _blender_mixed
 	var all_in := true
 	for id in _recipe.get("ingredients", []):
 		if not _blender_loaded.has(String(id)): all_in = false; break
 	if not all_in:
-		hud.show_message("Faltan ingredientes en la licuadora.", 1.8); AudioManager.play_wrong(); return
+		hud.show_message("Faltan ingredientes en la licuadora.", 1.8); AudioManager.play_wrong(); return false
+	_blend_generation += 1
+	var blend_id := _blend_generation
 	_blender_on = true
-	# Do not overlay the small blender prop on top of the first-person blender background.
 	_tool.visible = false
 	_tool.texture = null
-	_vfx.visible = true
-	_vfx.texture = _tex(VFX_VAPOR)
-	_vfx.position = Vector2(560, 220)
-	_vfx.size = Vector2(180, 180)
-	AudioManager.play_whoosh()
-	_animate_blend()
-	await get_tree().create_timer(1.2).timeout
-	if not is_instance_valid(self): return
 	_vfx.visible = false
-	_cooked.append("__blend__") if not _cooked.has("__blend__") else null
-	_plated.append("__served__") if not _plated.has("__served__") else null
-	for id in _recipe.get("ingredients", []):
-		var sid := String(id)
-		if not _plated.has(sid): _plated.append(sid)
+	_vfx.texture = null
+	_animate_blend()
+	_set_blender_actions()
+	AudioManager.play_whoosh()
+	await get_tree().create_timer(1.4).timeout
+	if not is_instance_valid(self): return false
+	if blend_id != _blend_generation:
+		return false
+	if _mode != Mode.STATION or _station_context != "blender":
+		_blender_on = false
+		return false
+	if not _cooked.has("__blend__"):
+		_cooked.append("__blend__")
+	_blender_mixed = true
+	_render_blender_contents()
 	AudioManager.play_correct()
-	hud.show_message("Licuado listo!", 1.8)
+	hud.show_message("¡Licuado listo!", 1.8)
 	_refresh_ui()
 	_hint_label.text = "Licuado listo. Presiona Servir."
+	_set_blender_actions()
+	return true
+
+func _render_blender_contents() -> void:
+	if _blender_contents_layer == null:
+		return
+	_blender_contents_layer.visible = true
+	for child in _blender_contents_layer.get_children():
+		if child != _blender_mix_fill:
+			child.queue_free()
+	_blender_mix_fill.visible = _blender_mixed
+	var smoothie_style := StyleBoxFlat.new()
+	smoothie_style.bg_color = _smoothie_color()
+	smoothie_style.border_color = Color("#b85d6d")
+	smoothie_style.set_border_width_all(2)
+	smoothie_style.set_corner_radius_all(16)
+	_blender_mix_fill.add_theme_stylebox_override("panel", smoothie_style)
+	if _blender_mixed:
+		_blender_mix_fill.position = Vector2(557.0, 350.0)
+		_blender_mix_fill.size = Vector2(166.0, 80.0)
+		return
+	_blender_mix_fill.position = Vector2(557.0, 430.0)
+	_blender_mix_fill.size = Vector2(166.0, 0.0)
+	var icon_positions := [
+		Vector2(576.0, 258.0),
+		Vector2(620.0, 278.0),
+		Vector2(664.0, 258.0),
+		Vector2(600.0, 320.0)
+	]
+	for index in range(_blender_loaded.size()):
+		var id := _blender_loaded[index]
+		var icon := TextureRect.new()
+		icon.name = "BlenderIngredient_" + id
+		icon.texture = _food_tex(id)
+		icon.position = icon_positions[index % icon_positions.size()]
+		icon.size = Vector2(36.0, 36.0)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_blender_contents_layer.add_child(icon)
+
+func _smoothie_color() -> Color:
+	var colors := {
+		"fresa": Color("#e97589"),
+		"platano": Color("#f0c35b"),
+		"naranja": Color("#ed9856"),
+		"avena": Color("#d4a675")
+	}
+	var total := Color(0.0, 0.0, 0.0, 0.0)
+	var count := 0
+	for id in _blender_loaded:
+		if colors.has(id):
+			var ingredient_color: Color = colors[id]
+			total += ingredient_color
+			count += 1
+	if count == 0:
+		return Color("#e98678")
+	var tint := total / float(count)
+	tint.a = 0.92
+	return tint
+
+func _set_blender_actions() -> void:
+	var all_loaded := true
+	for ingredient_v in _recipe.get("ingredients", []):
+		if not _blender_loaded.has(String(ingredient_v)):
+			all_loaded = false
+			break
+	_set_actions([
+		{"text":"Licuar", "color":"pink", "disabled":not all_loaded or _blender_on or _blender_mixed, "cb": func(): _blend()},
+		{"text":"Servir", "color":"green", "disabled":not _blender_mixed, "cb": func(): _enter_serve()},
+		{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
+	])
 
 # --- Serve / Eat ------------------------------------------------------------
 func _enter_serve() -> void:
@@ -1678,17 +2090,17 @@ func _enter_serve() -> void:
 	_container.position = Vector2(430, 330)
 	_container.size = Vector2(420, 220)
 	_food_sprite.visible = true
-	_food_sprite.texture = _tex(String(_recipe.get("image","")))
+	_food_sprite.texture = _recipe_image_texture(_recipe)
 	_food_sprite.position = Vector2(490, 330)
 	_food_sprite.size = Vector2(300, 180)
 	var ready := _is_recipe_ready_to_serve()
 	if ready:
 		_hint_label.text = "Todo listo. Sirve el platillo y prueba tu receta."
 	else:
-		_hint_label.text = "A?n falta completar la receta antes de servir."
+		_hint_label.text = "Aún falta completar la receta antes de servir."
 	_refresh_ui()
 	_set_actions([
-		{"text":"Servir plato", "color":"green", "cb": func(): _eat_meal()},
+		{"text":"Servir plato", "color":"green", "disabled": not ready, "cb": func(): _eat_meal()},
 		{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
 	])
 
@@ -1721,25 +2133,23 @@ func _show_eat_stage() -> void:
 	_extra_sprite.size = Vector2(180, 280)
 	_extra_sprite.modulate = Color(1,1,1,1)
 
-	_container.visible = true
-	_container.texture = _tex(TEX_PLATE)
-	_container.position = Vector2(500, 430)
-	_container.size = Vector2(280, 130)
+	_container.visible = false
+	_plate_contents_layer.visible = false
 
 	_food_sprite.visible = true
-	_food_sprite.texture = _tex(String(_recipe.get("image","")))
+	_food_sprite.texture = _recipe_image_texture(_recipe)
 	_food_sprite.position = Vector2(535, 430)
 	_food_sprite.size = Vector2(210, 110)
 	_food_sprite.modulate = Color.WHITE
 	_apply_eat_progress_visual()
 	if _eat_stage >= 4:
-		_hint_label.text = "?Te lo comiste todo! Plato vac?o."
+		_hint_label.text = "¡Te lo comiste todo! Plato vacío."
 		_set_actions([
 			{"text":"Terminar", "color":"green", "cb": func(): _finish_eating()},
 			{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
 		])
 	else:
-		var bite_prompts := ["?Hora de comer!", "?Sigue! Otro bocado.", "?Muy bien! Uno m?s.", "??ltimo bocado!"]
+		var bite_prompts := ["¡Hora de comer!", "¡Sigue! Otro bocado.", "¡Muy bien! Uno más.", "¡Último bocado!"]
 		_hint_label.text = String(bite_prompts[min(_eat_stage, bite_prompts.size() - 1)])
 		_set_actions([
 			{"text":"Dar bocado", "color":"orange", "cb": func(): _eat_bite()},
@@ -1781,7 +2191,7 @@ func _eat_bite() -> void:
 	if not is_instance_valid(self): return
 	_eat_stage = min(_eat_stage + 1, 4)
 	_apply_eat_progress_visual()
-	var bite_msgs := ["??am!", "?Mmm...", "?Delicioso!", "?Buen trabajo!"]
+	var bite_msgs := ["¡Ñam!", "¡Mmm...", "¡Delicioso!", "¡Buen trabajo!"]
 	hud.show_message(String(bite_msgs[min(_eat_stage - 1, bite_msgs.size() - 1)]), 1.0)
 	if _eat_stage >= 4:
 		await get_tree().create_timer(0.4).timeout
@@ -1813,11 +2223,11 @@ func _finish_eating() -> void:
 	if not _served:
 		_served = true
 		GameState.mark_recipe_cooked(String(_recipe.get("id", "")))
-	_hint_label.text = "?Buen trabajo! Preparaste %s." % String(_recipe.get("name",""))
+	_hint_label.text = "¡Buen trabajo! Preparaste %s." % String(_recipe.get("name",""))
 	_set_actions([
 		{"text":"Otra receta", "color":"green", "cb": func(): _show_recipe_select()},
 		{"text":"Repetir", "color":"orange", "cb": func(): _start_recipe(_recipe)},
-		{"text":"Men?", "color":"cream", "cb": func(): SceneManager.go("res://scenes/main_menu.tscn")}
+		{"text":"Menú", "color":"cream", "cb": func(): SceneManager.go("res://scenes/main_menu.tscn")}
 	])
 	_refresh_ui()
 
@@ -1843,9 +2253,24 @@ func _consume_recipe_ingredients() -> void:
 func _is_recipe_ready_to_serve() -> bool:
 	if _recipe.is_empty():
 		return false
-	if _step_done("stove") or _step_done("blender"):
-		return true
-	return _plated.has("__served__")
+	var steps: Array = _recipe.get("steps", [])
+	for ingredient_v in _recipe.get("ingredients", []):
+		var id := String(ingredient_v)
+		if not _have.has(id):
+			return false
+		if steps.has("wash") and NEEDS_WASH.has(id) and not _washed.has(id):
+			return false
+		if steps.has("prep_cut") and NEEDS_CUT.has(id) and not _cut.has(id):
+			return false
+	if steps.has("stove") and not _step_done("stove"):
+		return false
+	if steps.has("blender") and not _step_done("blender"):
+		return false
+	if steps.has("plate") and not _plated.has("__served__"):
+		for ingredient_v in _recipe.get("ingredients", []):
+			if not _plated.has(String(ingredient_v)):
+				return false
+	return true
 
 # --- Visual helpers / animations --------------------------------------------
 func _show_food(id: String, pos: Vector2, size: Vector2) -> void:
@@ -1860,8 +2285,13 @@ func _animate_take() -> void:
 func _animate_scrub() -> void:
 	pass
 
-func _animate_cut() -> void:
-	pass
+func _animate_cut() -> Tween:
+	var knife_rest_y := _tool.position.y
+	var tween := create_tween()
+	for _i in range(3):
+		tween.tween_property(_tool, "position:y", knife_rest_y + 48.0, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		tween.tween_property(_tool, "position:y", knife_rest_y, 0.10).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return tween
 func _animate_drop() -> void:
 	var t := create_tween()
 	var p := _food_sprite.position
@@ -1887,14 +2317,21 @@ func _animate_squeeze() -> void:
 	t.tween_property(_tool, "scale", Vector2(1,1), 0.08)
 
 func _animate_blend() -> void:
-	if not _tool.visible:
+	if _blender_contents_layer == null or _blender_mix_fill == null:
 		return
-	var t := create_tween()
-	var p := _tool.position
-	for i in range(6):
-		t.tween_property(_tool, "position:x", p.x + 6, 0.04)
-		t.tween_property(_tool, "position:x", p.x - 6, 0.04)
-	t.tween_property(_tool, "position", p, 0.04)
+	_blender_contents_layer.visible = true
+	_blender_contents_layer.rotation_degrees = 0.0
+	_blender_mix_fill.visible = true
+	_blender_mix_fill.position = Vector2(557.0, 430.0)
+	_blender_mix_fill.size = Vector2(166.0, 0.0)
+	_blender_mix_tween = create_tween()
+	_blender_mix_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_blender_mix_tween.tween_property(_blender_mix_fill, "position:y", 350.0, 0.75)
+	_blender_mix_tween.parallel().tween_property(_blender_mix_fill, "size:y", 80.0, 0.75)
+	for _i in range(3):
+		_blender_mix_tween.tween_property(_blender_contents_layer, "rotation_degrees", -1.2, 0.06)
+		_blender_mix_tween.tween_property(_blender_contents_layer, "rotation_degrees", 1.2, 0.10)
+	_blender_mix_tween.tween_property(_blender_contents_layer, "rotation_degrees", 0.0, 0.08)
 
 func _stove_add() -> void:
 	if not _stove_on:
@@ -1920,7 +2357,7 @@ func _stove_add() -> void:
 		_show_food(sid, Vector2(560, 360), Vector2(110, 110))
 		_animate_drop()
 		AudioManager.play_pop()
-		hud.show_message("%s a?adido." % _ing_name(sid), 1.2)
+		hud.show_message("%s añadido." % _ing_name(sid), 1.2)
 		_refresh_ui()
 		return
 	hud.show_message("Ya agregaste todos los ingredientes de esta receta.", 1.6)
@@ -1941,15 +2378,17 @@ func _finish_stove() -> void:
 			all_in = false
 			break
 	if not all_in:
-		hud.show_message("A?ade y revuelve los ingredientes primero.", 1.8)
+		hud.show_message("Añade y revuelve los ingredientes primero.", 1.8)
 		AudioManager.play_wrong()
 		return
 	if not _cooked.has("__stove__"):
 		_cooked.append("__stove__")
 	if not _plated.has("__served__"):
 		_plated.append("__served__")
+	_stove_on = false
+	station_art.texture = _tex(BG_STOVE)
 	AudioManager.play_correct()
-	hud.show_message("?Cocci?n lista!", 1.6)
+	hud.show_message("¡Cocción lista!", 1.6)
 	_refresh_ui()
 	_enter_serve()
 
@@ -1968,22 +2407,19 @@ func _enter_blender(inspect_only: bool = false) -> void:
 				return
 	_station_context = "blender"
 	_enter_station_mode("Licuadora", BG_BLENDER)
+	_render_blender_contents()
 	# The blender is already drawn in BG_BLENDER; keep tool hidden to avoid a duplicated small blender.
 	_tool.visible = false
 	_tool.texture = null
 	if inspect_only:
-		_hint_label.text = "Esta receta no usa licuadora aqu?. Sigue con: %s." % _station_name(_next_required_station())
+		_hint_label.text = "Esta receta no usa licuadora aquí. Sigue con: %s." % _station_name(_next_required_station())
 		_set_actions([
 			{"text":"Ir al paso actual", "color":"green", "cb": func(): _open_station_for_step(_next_required_station())},
 			{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
 		])
 	else:
-		_hint_label.text = "A?ade ingredientes a la licuadora y mezcla hasta que quede suave."
-		_set_actions([
-			{"text":"Licuar", "color":"pink", "cb": func(): _blend()},
-			{"text":"Servir", "color":"green", "cb": func(): _enter_serve()},
-			{"text":"Volver cocina", "color":"cream", "cb": func(): _back_to_explore()}
-		])
+		_hint_label.text = "Añade ingredientes a la licuadora y mezcla hasta que quede suave."
+		_set_blender_actions()
 	_refresh_ui()
 
 func _serve_plate() -> void:

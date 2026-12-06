@@ -37,12 +37,14 @@ mode = "garden"
 z_index = 1
 
 [node name="Farmhouse" type="Sprite2D" parent="Decor"]
+visible = false
 z_index = -4
 position = Vector2(198, 220)
 scale = Vector2(0.9, 0.9)
 texture = ExtResource("13_farmhouse")
 
 [node name="Well" type="Sprite2D" parent="Decor"]
+visible = false
 position = Vector2(1164, 470)
 scale = Vector2(0.82, 0.82)
 texture = ExtResource("14_well")
@@ -53,6 +55,7 @@ scale = Vector2(0.42, 0.42)
 texture = ExtResource("7_tree")
 
 [node name="TreeRight" type="Sprite2D" parent="Decor"]
+visible = false
 position = Vector2(1214, 192)
 scale = Vector2(0.30, 0.30)
 texture = ExtResource("7_tree")
@@ -88,6 +91,7 @@ scale = Vector2(0.44, 0.44)
 texture = ExtResource("9_flowers")
 
 [node name="Scarecrow" type="Sprite2D" parent="Decor"]
+visible = false
 position = Vector2(1142, 286)
 scale = Vector2(0.36, 0.36)
 texture = ExtResource("10_scarecrow")
@@ -103,6 +107,8 @@ scale = Vector2(0.13, 0.13)
 texture = ExtResource("12_basket")
 
 [node name="Plots" type="Node2D" parent="."]
+position = Vector2(65, 173)
+scale = Vector2(0.95, 0.75)
 z_index = 2
 
 [node name="Plot1" parent="Plots" instance=ExtResource("5_plot")]

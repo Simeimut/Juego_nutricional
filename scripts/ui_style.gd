@@ -6,14 +6,19 @@ extends RefCounted
 
 const FONT_PATH := "res://assets/ui/font_round.tres"
 
-const INK := Color("#3e2a14")
-const GREEN_INK := Color("#2c5a1c")
-const CREAM := Color("#fff8e6")
+const INK := Color("#4c3525")
+const GREEN_INK := Color("#4f8a43")
+const CREAM := Color("#fff9eb")
 const LEAF := Color("#7cc24a")
-const LEAF_DARK := Color("#4f9a2e")
+const LEAF_DARK := Color("#4f8a43")
 const WOOD := Color("#e6b977")
 const WOOD_DARK := Color("#94592a")
-const TAN := Color("#d9b47a")
+const TAN := Color("#bd986b")
+const LEVEL_ACCENTS := {
+	"garden": Color("#4f8a43"),
+	"market": Color("#e99a42"),
+	"kitchen": Color("#559bd0")
+}
 
 ## Paletas de botón: relleno, borde, texto.
 const BUTTON_PALETTES := {
@@ -21,7 +26,7 @@ const BUTTON_PALETTES := {
 	"blue": [Color("#a6dcf8"), Color("#4fa6dc"), Color("#164f7a")],
 	"orange": [Color("#ffc27a"), Color("#e8892e"), Color("#7a3a08")],
 	"pink": [Color("#ffb7c6"), Color("#e46e8a"), Color("#7a1f38")],
-	"cream": [Color("#fff8e6"), Color("#cfa56a"), Color("#3e2a14")],
+	"cream": [Color("#fff9eb"), Color("#bd986b"), Color("#4c3525")],
 	"mint": [Color("#cdf0c2"), Color("#79c25a"), Color("#245a18")]
 }
 const DISABLED_FILL := Color("#ece8df")
