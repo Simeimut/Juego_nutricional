@@ -1,139 +1,263 @@
 [gd_scene format=3 uid="uid://bbpon1vpshmwm"]
 
 [ext_resource type="Script" uid="uid://c228x2br3v710" path="res://scripts/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" uid="uid://b85j1us4drxyu" path="res://assets/backgrounds/Selecion.png" id="2_background"]
-[ext_resource type="Texture2D" uid="uid://cbtmntry4ahmu" path="res://assets/ui/icon_garden.svg" id="3_garden"]
-[ext_resource type="Texture2D" uid="uid://ce1enpklwjjos" path="res://assets/ui/icon_food.svg" id="4_food"]
-[ext_resource type="Texture2D" uid="uid://blfbi78pggt31" path="res://assets/ui/icon_kitchen.svg" id="5_kitchen"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_character_selection.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_plant_pot.svg" id="3_garden"]
+[ext_resource type="Texture2D" path="res://assets/food/food_01.png" id="4_apple"]
+[ext_resource type="Texture2D" path="res://assets/food/food_03.png" id="5_orange"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_cooking_pot.svg" id="6_kitchen"]
+[ext_resource type="Texture2D" path="res://assets/food/food_02.png" id="7_strawberry"]
+[ext_resource type="SystemFont" path="res://assets/ui/font_round.tres" id="8_font"]
+[ext_resource type="Script" path="res://scripts/leaf_sprig.gd" id="9_leaf"]
+[ext_resource type="Script" path="res://scripts/burst_rays.gd" id="10_rays"]
+[ext_resource type="Script" path="res://scripts/wood_grain.gd" id="11_grain"]
+[ext_resource type="Script" path="res://scripts/gradient_panel.gd" id="12_gradient"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tray"]
-bg_color = Color(0.109804, 0.141176, 0.109804, 0.38)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0.964706, 0.898039, 0.16)
-corner_radius_top_left = 48
-corner_radius_top_right = 48
-corner_radius_bottom_right = 48
-corner_radius_bottom_left = 48
-shadow_color = Color(0.0784314, 0.0588235, 0.0431373, 0.32)
-shadow_size = 18
-shadow_offset = Vector2(0, 10)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sign_board"]
+bg_color = Color(0.9019607843137255, 0.7254901960784313, 0.4666666666666667, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 11
+border_color = Color(0.5803921568627451, 0.34901960784313724, 0.16470588235294117, 1)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_right = 44
+corner_radius_bottom_left = 44
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.32)
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(1, 0.964706, 0.898039, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sign_face"]
+bg_color = Color(0.9921568627450981, 0.9411764705882353, 0.8235294117647058, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.909804, 0.513726, 0.435294, 0.45)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.156863, 0.109804, 0.0705882, 0.22)
-shadow_size = 10
+border_color = Color(0.8470588235294118, 0.6705882352941176, 0.4196078431372549, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ribbon"]
+bg_color = Color(0.9686274509803922, 0.8431372549019608, 0.6039215686274509, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.6588235294117647, 0.4117647058823529, 0.1843137254901961, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.22)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hint"]
+content_margin_left = 30.0
+content_margin_top = 6.0
+content_margin_right = 30.0
+content_margin_bottom = 9.0
+bg_color = Color(1, 0.9725490196078431, 0.9019607843137255, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.8509803921568627, 0.7058823529411765, 0.47843137254901963, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.22)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_garden"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.42745098039215684, 0.7333333333333333, 0.23529411764705882, 1)
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.28)
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_garden_hover"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.34509803921568627, 0.6784313725490196, 0.16470588235294117, 1)
+shadow_color = Color(0.42745098039215684, 0.7333333333333333, 0.23529411764705882, 0.6)
+shadow_size = 20
 shadow_offset = Vector2(0, 6)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_hover"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-bg_color = Color(1, 0.988235, 0.956863, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.909804, 0.513726, 0.435294, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.156863, 0.109804, 0.0705882, 0.28)
-shadow_size = 14
-shadow_offset = Vector2(0, 7)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_well_garden"]
-bg_color = Color(0.309804, 0.541176, 0.356863, 0.16)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.309804, 0.541176, 0.356863, 0.34)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
+bg_color = Color(0.8901960784313725, 0.9529411764705882, 0.8117647058823529, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 0.980392, 0.937255, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.909804, 0.513726, 0.435294, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.156863, 0.109804, 0.0705882, 0.16)
-shadow_size = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_garden"]
+content_margin_left = 10.0
+content_margin_top = 1.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.42745098039215684, 0.7333333333333333, 0.23529411764705882, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.16)
+shadow_size = 3
 shadow_offset = Vector2(0, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cta"]
-content_margin_left = 12.0
-content_margin_top = 4.0
-content_margin_right = 12.0
-content_margin_bottom = 4.0
-bg_color = Color(0.768627, 0.341176, 0.247059, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.619608, 0.243137, 0.164706, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_color = Color(0.156863, 0.109804, 0.0705882, 0.18)
-shadow_size = 4
-shadow_offset = Vector2(0, 2)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_food"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.9607843137254902, 0.6352941176470588, 0.22745098039215686, 1)
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.28)
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_food_hover"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.9333333333333333, 0.5647058823529412, 0.12549019607843137, 1)
+shadow_color = Color(0.9607843137254902, 0.6352941176470588, 0.22745098039215686, 0.6)
+shadow_size = 20
+shadow_offset = Vector2(0, 6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_well_food"]
-bg_color = Color(0.886275, 0.54902, 0.172549, 0.16)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.886275, 0.54902, 0.172549, 0.34)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
+bg_color = Color(0.9921568627450981, 0.9058823529411765, 0.7843137254901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_food"]
+content_margin_left = 10.0
+content_margin_top = 1.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9607843137254902, 0.6352941176470588, 0.22745098039215686, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.16)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_kitchen"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.35294117647058826, 0.6588235294117647, 0.9019607843137255, 1)
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.28)
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card_kitchen_hover"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.24705882352941178, 0.5843137254901961, 0.8588235294117647, 1)
+shadow_color = Color(0.35294117647058826, 0.6588235294117647, 0.9019607843137255, 0.6)
+shadow_size = 20
+shadow_offset = Vector2(0, 6)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_well_kitchen"]
-bg_color = Color(0.768627, 0.341176, 0.247059, 0.14)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.768627, 0.341176, 0.247059, 0.3)
-corner_radius_top_left = 34
-corner_radius_top_right = 34
-corner_radius_bottom_right = 34
-corner_radius_bottom_left = 34
+bg_color = Color(0.8509803921568627, 0.9254901960784314, 0.984313725490196, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
 
-[node name="MainMenu" type="Control" unique_id=595608807]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_kitchen"]
+content_margin_left = 10.0
+content_margin_top = 1.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35294117647058826, 0.6588235294117647, 0.9019607843137255, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.16)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -142,11 +266,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Background" type="TextureRect" parent="." unique_id=235001429]
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -154,346 +282,808 @@ texture = ExtResource("2_background")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="MenuTray" type="Panel" parent="." unique_id=149592216]
+[node name="Content" type="Control" parent="."]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.522
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.522
-offset_left = -562.0
-offset_top = -72.84
-offset_right = 554.0
-offset_bottom = 151.16
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_tray")
 
-[node name="Menu" type="HBoxContainer" parent="." unique_id=1078214021]
+[node name="Sign" type="Control" parent="Content"]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 18.0
+offset_right = 920.0
+offset_bottom = 262.0
+pivot_offset = Vector2(280, 122)
+mouse_filter = 2
+
+[node name="RaysLeft" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 0.0
+offset_right = 40.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("10_rays")
+spread_degrees = 80.0
+thickness = 8.0
+
+[node name="RaysRight" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 0.0
+offset_right = 576.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("10_rays")
+facing_left = false
+spread_degrees = 80.0
+thickness = 8.0
+
+[node name="LeavesTopLeft" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = -60.0
+offset_top = 40.0
+offset_right = 60.0
+offset_bottom = 160.0
+mouse_filter = 2
+script = ExtResource("9_leaf")
+origin_ratio = Vector2(0.85, 0.5)
+direction_degrees = 185.0
+spread_degrees = 120.0
+leaf_count = 4
+leaf_length = 50.0
+leaf_width = 26.0
+
+[node name="LeavesTopRight" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 40.0
+offset_right = 620.0
+offset_bottom = 160.0
+mouse_filter = 2
+script = ExtResource("9_leaf")
+origin_ratio = Vector2(0.15, 0.5)
+direction_degrees = -5.0
+spread_degrees = 120.0
+leaf_count = 4
+leaf_length = 50.0
+leaf_width = 26.0
+
+[node name="LeavesBottomLeft" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 170.0
+offset_right = 100.0
+offset_bottom = 250.0
+mouse_filter = 2
+script = ExtResource("9_leaf")
+origin_ratio = Vector2(0.6, 0.45)
+direction_degrees = 145.0
+spread_degrees = 90.0
+leaf_length = 42.0
+leaf_width = 22.0
+
+[node name="LeavesBottomRight" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 170.0
+offset_right = 560.0
+offset_bottom = 250.0
+mouse_filter = 2
+script = ExtResource("9_leaf")
+origin_ratio = Vector2(0.4, 0.45)
+direction_degrees = 35.0
+spread_degrees = 90.0
+leaf_length = 42.0
+leaf_width = 22.0
+
+[node name="Board" type="Panel" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 26.0
+offset_right = 530.0
+offset_bottom = 214.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sign_board")
+
+[node name="Grain" type="Control" parent="Content/Sign/Board"]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.522
-anchor_right = 0.5
-anchor_bottom = 0.522
-offset_left = -534.0
-offset_top = -59.84
-offset_right = 534.0
-offset_bottom = 124.16
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
-alignment = 1
+mouse_filter = 2
+script = ExtResource("11_grain")
+line_count = 5
+nail_inset = 12.0
+seed_value = 21
 
-[node name="GardenButton" type="Button" parent="Menu" unique_id=1786980560]
-custom_minimum_size = Vector2(340, 170)
-layout_mode = 2
+[node name="Face" type="Panel" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 42.0
+offset_right = 508.0
+offset_bottom = 192.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sign_face")
+
+[node name="TitleTop" type="Label" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 34.0
+offset_right = 520.0
+offset_bottom = 98.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.1843137254901961, 0.5411764705882353, 0.16470588235294117, 1)
+theme_override_colors/font_outline_color = Color(1, 0.9803921568627451, 0.9411764705882353, 1)
+theme_override_colors/font_shadow_color = Color(0.4196078431372549, 0.23921568627450981, 0.0784313725490196, 0.35)
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/shadow_outline_size = 12
+theme_override_font_sizes/font_size = 54
+text = "AVENTURA"
+
+[node name="TitleShade" type="Label" parent="Content/Sign"]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 88.0
+offset_right = 580.0
+offset_bottom = 170.0
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.5568627450980392, 0.16470588235294117, 0.07058823529411765, 1)
+theme_override_colors/font_outline_color = Color(0.47843137254901963, 0.1411764705882353, 0.06274509803921569, 1)
+theme_override_constants/outline_size = 26
+theme_override_font_sizes/font_size = 66
+text = "NUTRICIONAL"
+
+[node name="TitleLabel" type="Label" parent="Content/Sign"]
+layout_mode = 0
+offset_left = -20.0
+offset_top = 84.0
+offset_right = 580.0
+offset_bottom = 166.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.9490196078431372, 0.3333333333333333, 0.16862745098039217, 1)
+theme_override_colors/font_outline_color = Color(1, 0.9647058823529412, 0.8862745098039215, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 66
+text = "NUTRICIONAL"
+
+[node name="Ribbon" type="Panel" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 178.0
+offset_right = 464.0
+offset_bottom = 226.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ribbon")
+
+[node name="SubtitleLabel" type="Label" parent="Content/Sign/Ribbon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.35294117647058826, 0.20392156862745098, 0.07058823529411765, 1)
+theme_override_font_sizes/font_size = 21
+text = "Aprende, descubre y disfruta"
+
+[node name="RibbonLeavesLeft" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 186.0
+offset_right = 112.0
+offset_bottom = 236.0
+mouse_filter = 2
+script = ExtResource("9_leaf")
+origin_ratio = Vector2(0.8, 0.5)
+direction_degrees = 180.0
+spread_degrees = 80.0
+leaf_length = 30.0
+leaf_width = 16.0
+
+[node name="RibbonLeavesRight" type="Control" parent="Content/Sign"]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 186.0
+offset_right = 498.0
+offset_bottom = 236.0
+mouse_filter = 2
+script = ExtResource("9_leaf")
+origin_ratio = Vector2(0.2, 0.5)
+direction_degrees = 0.0
+spread_degrees = 80.0
+leaf_length = 30.0
+leaf_width = 16.0
+
+[node name="Decorations" type="Control" parent="Content/Sign"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StrawberryLeft" type="TextureRect" parent="Content/Sign/Decorations"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 40.0
+offset_right = 62.0
+offset_bottom = 100.0
+rotation = -0.3
+pivot_offset = Vector2(30, 30)
+mouse_filter = 2
+texture = ExtResource("7_strawberry")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Apple" type="TextureRect" parent="Content/Sign/Decorations"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 12.0
+offset_right = 102.0
+offset_bottom = 84.0
+rotation = -0.12
+pivot_offset = Vector2(36, 36)
+mouse_filter = 2
+texture = ExtResource("4_apple")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StrawberryRight" type="TextureRect" parent="Content/Sign/Decorations"]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 8.0
+offset_right = 540.0
+offset_bottom = 88.0
+rotation = 0.2
+pivot_offset = Vector2(40, 40)
+mouse_filter = 2
+texture = ExtResource("7_strawberry")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Menu" type="Control" parent="Content"]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 284.0
+offset_right = 1026.0
+offset_bottom = 550.0
+mouse_filter = 2
+
+[node name="GardenButton" type="Button" parent="Content/Menu"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 244.0
+offset_bottom = 266.0
+pivot_offset = Vector2(122, 133)
 tooltip_text = "Mi huerto"
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_card")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_garden")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_garden_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_garden_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card_garden_hover")
 
-[node name="IconWell" type="Panel" parent="Menu/GardenButton" unique_id=1760807230]
+[node name="Face" type="Control" parent="Content/Menu/GardenButton"]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 24.0
-offset_right = 122.0
-offset_bottom = 132.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 235.0
+offset_bottom = 257.0
+mouse_filter = 2
+script = ExtResource("12_gradient")
+top_color = Color(1, 0.9921568627450981, 0.9647058823529412, 1)
+bottom_color = Color(0.9450980392156862, 0.9725490196078431, 0.8941176470588236, 1)
+border_color = Color(0.8901960784313725, 0.9529411764705882, 0.8117647058823529, 1)
+border_width = 2.0
+depth = 0.0
+corner_radius = 22.0
+gloss = 0.0
+shadow_color = Color(0, 0, 0, 0)
+
+[node name="IconWell" type="Panel" parent="Content/Menu/GardenButton"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 20.0
+offset_right = 172.0
+offset_bottom = 120.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_well_garden")
 
-[node name="Icon" type="TextureRect" parent="Menu/GardenButton" unique_id=1447850681]
+[node name="Sparkle" type="Control" parent="Content/Menu/GardenButton"]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 32.0
-offset_right = 114.0
-offset_bottom = 124.0
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 62.0
+offset_bottom = 74.0
+mouse_filter = 2
+script = ExtResource("10_rays")
+thickness = 5.0
+spread_degrees = 80.0
+
+[node name="Icon" type="TextureRect" parent="Content/Menu/GardenButton"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 26.0
+offset_right = 166.0
+offset_bottom = 114.0
 mouse_filter = 2
 texture = ExtResource("3_garden")
 expand_mode = 1
 stretch_mode = 5
+pivot_offset = Vector2(46, 46)
 
-[node name="Title" type="Label" parent="Menu/GardenButton" unique_id=1461015290]
+[node name="StepBadge" type="PanelContainer" parent="Content/Menu/GardenButton"]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 32.0
-offset_right = 320.0
-offset_bottom = 97.0
-theme_override_colors/font_color = Color(0.176471, 0.227451, 0.180392, 1)
-theme_override_font_sizes/font_size = 22
-text = "Mi huerto"
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Hint" type="Label" parent="Menu/GardenButton" unique_id=1065987451]
-layout_mode = 0
-offset_left = 132.0
-offset_top = 100.0
-offset_right = 320.0
-offset_bottom = 134.0
-theme_override_colors/font_color = Color(0.352941, 0.419608, 0.34902, 1)
-theme_override_font_sizes/font_size = 13
-text = "Siembra, riega y cosecha"
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Accent" type="ColorRect" parent="Menu/GardenButton" unique_id=56831715]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 174.0
-offset_right = 324.0
-offset_bottom = 180.0
+offset_left = 178.0
+offset_top = 14.0
+offset_right = 228.0
+offset_bottom = 46.0
 mouse_filter = 2
-color = Color(0.309804, 0.541176, 0.356863, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_garden")
 
-[node name="StepBadge" type="PanelContainer" parent="Menu/GardenButton" unique_id=1307840927]
-layout_mode = 0
-offset_left = 284.0
-offset_top = 10.0
-offset_right = 324.0
-offset_bottom = 42.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
-
-[node name="StepNumber" type="Label" parent="Menu/GardenButton/StepBadge" unique_id=982151224]
+[node name="StepNumber" type="Label" parent="Content/Menu/GardenButton/StepBadge"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.768627, 0.341176, 0.247059, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.22745098039215686, 0.49019607843137253, 0.1411764705882353, 1)
+theme_override_font_sizes/font_size = 18
 text = "01"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CallToAction" type="PanelContainer" parent="Menu/GardenButton" unique_id=37673180]
+[node name="Title" type="Label" parent="Content/Menu/GardenButton"]
 layout_mode = 0
-offset_left = 208.0
-offset_top = 136.0
-offset_right = 324.0
-offset_bottom = 168.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cta")
+offset_left = 14.0
+offset_top = 122.0
+offset_right = 230.0
+offset_bottom = 178.0
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.17254901960784313, 0.35294117647058826, 0.10980392156862745, 1)
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 23
+text = "Mi huerto"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="CtaLabel" type="Label" parent="Menu/GardenButton/CallToAction" unique_id=1730098810]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.964706, 0.898039, 1)
-theme_override_font_sizes/font_size = 13
-text = "Explorar  →"
+[node name="Hint" type="Label" parent="Content/Menu/GardenButton"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 178.0
+offset_right = 230.0
+offset_bottom = 200.0
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.3568627450980392, 0.2901960784313726, 0.21176470588235294, 1)
+theme_override_font_sizes/font_size = 15
+text = "Siembra, riega y cosecha"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FoodButton" type="Button" parent="Menu" unique_id=366240084]
-custom_minimum_size = Vector2(340, 170)
-layout_mode = 2
+[node name="CallToAction" type="Control" parent="Content/Menu/GardenButton"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 210.0
+offset_right = 196.0
+offset_bottom = 252.0
+mouse_filter = 2
+script = ExtResource("12_gradient")
+top_color = Color(0.4980392156862745, 0.8117647058823529, 0.2980392156862745, 1)
+bottom_color = Color(0.27450980392156865, 0.6352941176470588, 0.19607843137254902, 1)
+border_color = Color(0.1843137254901961, 0.47843137254901963, 0.13333333333333333, 1)
+border_width = 2.0
+depth = 5.0
+depth_color = Color(0.16470588235294117, 0.4196078431372549, 0.11764705882352941, 1)
+corner_radius = 21.0
+gloss = 0.3
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.22)
+shadow_offset = Vector2(0, 3)
+
+[node name="CtaLabel" type="Label" parent="Content/Menu/GardenButton/CallToAction"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1450980392156863, 0.3764705882352941, 0.10196078431372549, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Explorar →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FoodButton" type="Button" parent="Content/Menu"]
+layout_mode = 0
+offset_left = 264.0
+offset_top = 0.0
+offset_right = 508.0
+offset_bottom = 266.0
+pivot_offset = Vector2(122, 133)
 tooltip_text = "Mundo de alimentos"
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_card")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_food")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_food_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_food_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card_food_hover")
 
-[node name="IconWell" type="Panel" parent="Menu/FoodButton" unique_id=713252474]
+[node name="Face" type="Control" parent="Content/Menu/FoodButton"]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 24.0
-offset_right = 122.0
-offset_bottom = 132.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 235.0
+offset_bottom = 257.0
+mouse_filter = 2
+script = ExtResource("12_gradient")
+top_color = Color(1, 0.9921568627450981, 0.9647058823529412, 1)
+bottom_color = Color(1, 0.9450980392156862, 0.8627450980392157, 1)
+border_color = Color(0.9921568627450981, 0.9058823529411765, 0.7843137254901961, 1)
+border_width = 2.0
+depth = 0.0
+corner_radius = 22.0
+gloss = 0.0
+shadow_color = Color(0, 0, 0, 0)
+
+[node name="IconWell" type="Panel" parent="Content/Menu/FoodButton"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 20.0
+offset_right = 172.0
+offset_bottom = 120.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_well_food")
 
-[node name="Icon" type="TextureRect" parent="Menu/FoodButton" unique_id=393064934]
+[node name="Sparkle" type="Control" parent="Content/Menu/FoodButton"]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 32.0
-offset_right = 114.0
-offset_bottom = 124.0
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 62.0
+offset_bottom = 74.0
 mouse_filter = 2
-texture = ExtResource("4_food")
+script = ExtResource("10_rays")
+thickness = 5.0
+spread_degrees = 80.0
+
+[node name="Icon" type="TextureRect" parent="Content/Menu/FoodButton"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 26.0
+offset_right = 142.0
+offset_bottom = 94.0
+mouse_filter = 2
+texture = ExtResource("4_apple")
 expand_mode = 1
 stretch_mode = 5
+rotation = -0.1
+pivot_offset = Vector2(36, 36)
 
-[node name="Title" type="Label" parent="Menu/FoodButton" unique_id=30764003]
+[node name="IconExtra" type="TextureRect" parent="Content/Menu/FoodButton"]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 32.0
-offset_right = 320.0
-offset_bottom = 97.0
-theme_override_colors/font_color = Color(0.176471, 0.227451, 0.180392, 1)
-theme_override_font_sizes/font_size = 22
-text = "Mundo de alimentos"
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Hint" type="Label" parent="Menu/FoodButton" unique_id=931456113]
-layout_mode = 0
-offset_left = 132.0
-offset_top = 100.0
-offset_right = 320.0
-offset_bottom = 134.0
-theme_override_colors/font_color = Color(0.352941, 0.419608, 0.34902, 1)
-theme_override_font_sizes/font_size = 13
-text = "Frutas, verduras y mercado"
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Accent" type="ColorRect" parent="Menu/FoodButton" unique_id=709283618]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 174.0
-offset_right = 324.0
-offset_bottom = 180.0
+offset_left = 116.0
+offset_top = 48.0
+offset_right = 172.0
+offset_bottom = 104.0
 mouse_filter = 2
-color = Color(0.886275, 0.54902, 0.172549, 1)
+texture = ExtResource("5_orange")
+expand_mode = 1
+stretch_mode = 5
+rotation = 0.18
+pivot_offset = Vector2(29, 29)
 
-[node name="StepBadge" type="PanelContainer" parent="Menu/FoodButton" unique_id=320357985]
+[node name="StepBadge" type="PanelContainer" parent="Content/Menu/FoodButton"]
 layout_mode = 0
-offset_left = 284.0
-offset_top = 10.0
-offset_right = 324.0
-offset_bottom = 42.0
+offset_left = 178.0
+offset_top = 14.0
+offset_right = 228.0
+offset_bottom = 46.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_food")
 
-[node name="StepNumber" type="Label" parent="Menu/FoodButton/StepBadge" unique_id=314039599]
+[node name="StepNumber" type="Label" parent="Content/Menu/FoodButton/StepBadge"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.768627, 0.341176, 0.247059, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.8509803921568627, 0.4627450980392157, 0.10980392156862745, 1)
+theme_override_font_sizes/font_size = 18
 text = "02"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CallToAction" type="PanelContainer" parent="Menu/FoodButton" unique_id=1304953663]
+[node name="Title" type="Label" parent="Content/Menu/FoodButton"]
 layout_mode = 0
-offset_left = 208.0
-offset_top = 136.0
-offset_right = 324.0
-offset_bottom = 168.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cta")
+offset_left = 14.0
+offset_top = 122.0
+offset_right = 230.0
+offset_bottom = 178.0
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.17254901960784313, 0.35294117647058826, 0.10980392156862745, 1)
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 23
+text = "Mundo de alimentos"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="CtaLabel" type="Label" parent="Menu/FoodButton/CallToAction" unique_id=376994233]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.964706, 0.898039, 1)
-theme_override_font_sizes/font_size = 13
-text = "Explorar  →"
+[node name="Hint" type="Label" parent="Content/Menu/FoodButton"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 178.0
+offset_right = 230.0
+offset_bottom = 200.0
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.3568627450980392, 0.2901960784313726, 0.21176470588235294, 1)
+theme_override_font_sizes/font_size = 15
+text = "Frutas, verduras y mercado"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="KitchenButton" type="Button" parent="Menu" unique_id=1537671678]
-custom_minimum_size = Vector2(340, 170)
-layout_mode = 2
+[node name="CallToAction" type="Control" parent="Content/Menu/FoodButton"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 210.0
+offset_right = 196.0
+offset_bottom = 252.0
+mouse_filter = 2
+script = ExtResource("12_gradient")
+top_color = Color(1, 0.6784313725490196, 0.2901960784313726, 1)
+bottom_color = Color(0.9411764705882353, 0.4980392156862745, 0.10980392156862745, 1)
+border_color = Color(0.7607843137254902, 0.37254901960784315, 0.06274509803921569, 1)
+border_width = 2.0
+depth = 5.0
+depth_color = Color(0.6627450980392157, 0.3215686274509804, 0.047058823529411764, 1)
+corner_radius = 21.0
+gloss = 0.3
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.22)
+shadow_offset = Vector2(0, 3)
+
+[node name="CtaLabel" type="Label" parent="Content/Menu/FoodButton/CallToAction"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.6039215686274509, 0.2901960784313726, 0.047058823529411764, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Explorar →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KitchenButton" type="Button" parent="Content/Menu"]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 0.0
+offset_right = 772.0
+offset_bottom = 266.0
+pivot_offset = Vector2(122, 133)
 tooltip_text = "Cocina saludable"
 mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_card")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_card_hover")
-theme_override_styles/hover = SubResource("StyleBoxFlat_card_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_card_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_card_kitchen")
+theme_override_styles/hover = SubResource("StyleBoxFlat_card_kitchen_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_card_kitchen_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_card_kitchen_hover")
 
-[node name="IconWell" type="Panel" parent="Menu/KitchenButton" unique_id=1470860187]
+[node name="Face" type="Control" parent="Content/Menu/KitchenButton"]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 24.0
-offset_right = 122.0
-offset_bottom = 132.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 235.0
+offset_bottom = 257.0
+mouse_filter = 2
+script = ExtResource("12_gradient")
+top_color = Color(1, 0.9921568627450981, 0.9647058823529412, 1)
+bottom_color = Color(0.9215686274509803, 0.9568627450980393, 0.9882352941176471, 1)
+border_color = Color(0.8509803921568627, 0.9254901960784314, 0.984313725490196, 1)
+border_width = 2.0
+depth = 0.0
+corner_radius = 22.0
+gloss = 0.0
+shadow_color = Color(0, 0, 0, 0)
+
+[node name="IconWell" type="Panel" parent="Content/Menu/KitchenButton"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 20.0
+offset_right = 172.0
+offset_bottom = 120.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_well_kitchen")
 
-[node name="Icon" type="TextureRect" parent="Menu/KitchenButton" unique_id=781933287]
+[node name="Sparkle" type="Control" parent="Content/Menu/KitchenButton"]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 32.0
-offset_right = 114.0
-offset_bottom = 124.0
+offset_left = 26.0
+offset_top = 34.0
+offset_right = 62.0
+offset_bottom = 74.0
 mouse_filter = 2
-texture = ExtResource("5_kitchen")
+script = ExtResource("10_rays")
+thickness = 5.0
+spread_degrees = 80.0
+
+[node name="Icon" type="TextureRect" parent="Content/Menu/KitchenButton"]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 26.0
+offset_right = 166.0
+offset_bottom = 114.0
+mouse_filter = 2
+texture = ExtResource("6_kitchen")
 expand_mode = 1
 stretch_mode = 5
+pivot_offset = Vector2(46, 46)
 
-[node name="Title" type="Label" parent="Menu/KitchenButton" unique_id=1161462691]
+[node name="StepBadge" type="PanelContainer" parent="Content/Menu/KitchenButton"]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 32.0
-offset_right = 320.0
-offset_bottom = 97.0
-theme_override_colors/font_color = Color(0.176471, 0.227451, 0.180392, 1)
-theme_override_font_sizes/font_size = 22
-text = "Cocina saludable"
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Hint" type="Label" parent="Menu/KitchenButton" unique_id=7986749]
-layout_mode = 0
-offset_left = 132.0
-offset_top = 100.0
-offset_right = 320.0
-offset_bottom = 134.0
-theme_override_colors/font_color = Color(0.352941, 0.419608, 0.34902, 1)
-theme_override_font_sizes/font_size = 13
-text = "Prepara una receta"
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="Accent" type="ColorRect" parent="Menu/KitchenButton" unique_id=185591182]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 174.0
-offset_right = 324.0
-offset_bottom = 180.0
+offset_left = 178.0
+offset_top = 14.0
+offset_right = 228.0
+offset_bottom = 46.0
 mouse_filter = 2
-color = Color(0.768627, 0.341176, 0.247059, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_kitchen")
 
-[node name="StepBadge" type="PanelContainer" parent="Menu/KitchenButton" unique_id=83105968]
-layout_mode = 0
-offset_left = 284.0
-offset_top = 10.0
-offset_right = 324.0
-offset_bottom = 42.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
-
-[node name="StepNumber" type="Label" parent="Menu/KitchenButton/StepBadge" unique_id=285165292]
+[node name="StepNumber" type="Label" parent="Content/Menu/KitchenButton/StepBadge"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.768627, 0.341176, 0.247059, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.1843137254901961, 0.4980392156862745, 0.7764705882352941, 1)
+theme_override_font_sizes/font_size = 18
 text = "03"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CallToAction" type="PanelContainer" parent="Menu/KitchenButton" unique_id=248729450]
+[node name="Title" type="Label" parent="Content/Menu/KitchenButton"]
 layout_mode = 0
-offset_left = 208.0
-offset_top = 136.0
-offset_right = 324.0
-offset_bottom = 168.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cta")
+offset_left = 14.0
+offset_top = 122.0
+offset_right = 230.0
+offset_bottom = 178.0
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.17254901960784313, 0.35294117647058826, 0.10980392156862745, 1)
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 23
+text = "Cocina saludable"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="CtaLabel" type="Label" parent="Menu/KitchenButton/CallToAction" unique_id=1763291731]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.964706, 0.898039, 1)
-theme_override_font_sizes/font_size = 13
-text = "Explorar  →"
+[node name="Hint" type="Label" parent="Content/Menu/KitchenButton"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 178.0
+offset_right = 230.0
+offset_bottom = 200.0
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.3568627450980392, 0.2901960784313726, 0.21176470588235294, 1)
+theme_override_font_sizes/font_size = 15
+text = "Prepara una receta"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CharacterPreview" type="AnimatedSprite2D" parent="." unique_id=1329989601]
-position = Vector2(92, 612)
-scale = Vector2(1.05, 1.05)
+[node name="CallToAction" type="Control" parent="Content/Menu/KitchenButton"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 210.0
+offset_right = 196.0
+offset_bottom = 252.0
+mouse_filter = 2
+script = ExtResource("12_gradient")
+top_color = Color(0.36470588235294116, 0.7058823529411765, 0.9607843137254902, 1)
+bottom_color = Color(0.1843137254901961, 0.5098039215686274, 0.8313725490196079, 1)
+border_color = Color(0.12156862745098039, 0.3843137254901961, 0.6588235294117647, 1)
+border_width = 2.0
+depth = 5.0
+depth_color = Color(0.10588235294117647, 0.3333333333333333, 0.5725490196078431, 1)
+corner_radius = 21.0
+gloss = 0.3
+shadow_color = Color(0.24313725490196078, 0.1411764705882353, 0.050980392156862744, 0.22)
+shadow_offset = Vector2(0, 3)
 
-[node name="HintLabel" type="Label" parent="." unique_id=1686013633]
+[node name="CtaLabel" type="Label" parent="Content/Menu/KitchenButton/CallToAction"]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -48.0
-offset_bottom = -20.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = -5.0
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_color = Color(1, 0.964706, 0.898039, 1)
-theme_override_colors/font_outline_color = Color(0.164706, 0.121569, 0.0941176, 0.92)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 16
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.09019607843137255, 0.2980392156862745, 0.5215686274509804, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Explorar →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintRaysLeft" type="Control" parent="Content"]
+layout_mode = 0
+offset_left = 396.0
+offset_top = 588.0
+offset_right = 444.0
+offset_bottom = 640.0
+mouse_filter = 2
+script = ExtResource("10_rays")
+thickness = 6.0
+
+[node name="HintRaysRight" type="Control" parent="Content"]
+layout_mode = 0
+offset_left = 836.0
+offset_top = 588.0
+offset_right = 884.0
+offset_bottom = 640.0
+mouse_filter = 2
+script = ExtResource("10_rays")
+facing_left = false
+thickness = 6.0
+
+[node name="HintPill" type="PanelContainer" parent="Content"]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 590.0
+offset_right = 830.0
+offset_bottom = 638.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hint")
+
+[node name="HintLabel" type="Label" parent="Content/HintPill"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_colors/font_color = Color(0.24313725490196078, 0.16470588235294117, 0.0784313725490196, 1)
+theme_override_font_sizes/font_size = 20
 text = "Toca una tarjeta para comenzar"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CharacterPreview" type="AnimatedSprite2D" parent="Content"]
+position = Vector2(178, 556)
+scale = Vector2(1.35, 1.35)

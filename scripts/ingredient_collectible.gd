@@ -45,7 +45,7 @@ func _ready() -> void:
 	_base_rotation = rotation
 	_node_scale = scale
 	_time = randf() * TAU
-	if pickup_id != "" and GameState.has_collected_pickup(pickup_id):
+	if price <= 0 and pickup_id != "" and GameState.has_collected_pickup(pickup_id):
 		visible = false
 		_remove_from_world()
 
@@ -167,27 +167,34 @@ func interact(_actor: Node2D) -> void:
 		_settling = false
 		_velocity = Vector2.ZERO
 		scale = _node_scale
-		rotation = 0.0
+		rotation = _base_rotation
+	var id := GameState.normalize_ingredient_id(ingredient_id)
 	if price > 0:
-		if GameState.has_collected_pickup(pickup_id):
-			_remove_from_world()
+		if GameState.coin_count() < maxi(price, 0):
+			AudioManager.play_error()
+			purchase_failed.emit(display_name, price)
 			return
-		if not GameState.purchase_ingredient(ingredient_id, pickup_id, price):
+		if not GameState.purchase_ingredient(id, "", price):
 			AudioManager.play_error()
 			purchase_failed.emit(display_name, price)
 			return
 		AudioManager.play_correct()
 		purchased.emit(display_name, price)
-		_remove_from_world()
-		_animate_remove()
+		_bounce_keep()
 		return
-	if not GameState.collect_ingredient(ingredient_id, pickup_id):
+	if not GameState.collect_ingredient(id, pickup_id):
 		_remove_from_world()
 		return
 	AudioManager.play_correct()
 	collected.emit(display_name)
 	_remove_from_world()
 	_animate_remove()
+
+
+func _bounce_keep() -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "scale", _node_scale * 1.15, 0.08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", _node_scale, 0.12)
 
 
 func _animate_remove() -> void:

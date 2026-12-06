@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Nunito", "Baloo 2", "Segoe UI", "Trebuchet MS", "sans-serif")
+font_weight = 800

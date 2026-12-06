@@ -14,7 +14,18 @@ const CAPTIONS := {
 const INK := Color("#2D3A2E")
 const CREAM := Color("#FFFDF8")
 const CORAL := Color("#E8836F")
-const GREEN := Color("#8DB36A")
+const GREEN := Color("#7CC24A")
+const ICONS := {
+	"knife": "res://assets/ui/utensils/knife.svg",
+	"pot": "res://assets/ui/utensils/pot.svg",
+	"pan": "res://assets/ui/utensils/pan.svg",
+	"oven": "res://assets/ui/utensils/oven.svg",
+	"blender": "res://assets/ui/utensils/blender.svg",
+	"spoon": "res://assets/ui/utensils/hanging.svg"
+}
+const CARD_SIZE := Vector2(96.0, 68.0)
+const CARD_STEP := 105.0
+const BAR_WIDTH := 400.0
 
 
 class UtensilCard extends Control:
@@ -23,6 +34,7 @@ class UtensilCard extends Control:
 	const CARD_GREEN := Color("#8DB36A")
 
 	var controller: Node
+	var icon_texture: Texture2D
 	var kind := ""
 	var caption := ""
 	var hover := false
@@ -36,22 +48,22 @@ class UtensilCard extends Control:
 	var _bg_active: StyleBoxFlat
 
 	func _ready() -> void:
-		custom_minimum_size = Vector2(90.0, 58.0)
-		size = Vector2(90.0, 58.0)
+		custom_minimum_size = Vector2(96.0, 68.0)
+		size = Vector2(96.0, 68.0)
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		focus_mode = Control.FOCUS_ALL
-		_bg_normal = _style(Color(1.0, 0.98, 0.94, 0.96), Color("#E3D8C8"))
-		_bg_hover = _style(Color(1.0, 1.0, 0.97, 0.98), CARD_CORAL)
-		_bg_active = _style(Color(0.92, 0.96, 0.86, 0.98), CARD_GREEN)
+		_bg_normal = _style(Color("#FFFDF6"), Color("#EBD3A8"))
+		_bg_hover = _style(Color("#FFFFFF"), Color("#F0A04B"))
+		_bg_active = _style(Color("#EEF8E2"), CARD_GREEN)
 		_caption = Label.new()
 		_caption.text = caption
-		_caption.position = Vector2(0.0, 40.0)
-		_caption.size = Vector2(90.0, 16.0)
+		_caption.position = Vector2(0.0, 46.0)
+		_caption.size = Vector2(96.0, 18.0)
 		_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_caption.add_theme_font_size_override("font_size", 11)
-		_caption.add_theme_color_override("font_color", CARD_INK)
+		_caption.add_theme_font_size_override("font_size", 14)
+		_caption.add_theme_color_override("font_color", Color("#3e2a14"))
 		_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_caption)
 		mouse_entered.connect(func() -> void:
@@ -68,16 +80,19 @@ class UtensilCard extends Control:
 		var style := StyleBoxFlat.new()
 		style.bg_color = fill
 		style.border_color = border
-		style.set_border_width_all(2)
-		style.set_corner_radius_all(14)
-		style.shadow_color = Color(0.15, 0.11, 0.08, 0.14)
+		style.set_border_width_all(3)
+		style.border_width_bottom = 5
+		style.set_corner_radius_all(16)
+		style.shadow_color = Color(0.36, 0.22, 0.08, 0.18)
 		style.shadow_size = 4
-		style.shadow_offset = Vector2(0.0, 2.0)
+		style.shadow_offset = Vector2(0.0, 3.0)
 		return style
 
 	func _process(delta: float) -> void:
 		if impulse > 0.0:
 			impulse = maxf(impulse - delta * 1.7, 0.0)
+			queue_redraw()
+		elif active:
 			queue_redraw()
 
 	func _gui_input(event: InputEvent) -> void:
@@ -130,54 +145,25 @@ class UtensilCard extends Control:
 			draw_circle(Vector2(54.0, 7.0 - (1.0 - impulse) * 4.0), 2.2 + impulse * 1.8, Color(1.0, 1.0, 1.0, alpha))
 
 	func _draw_icon() -> void:
+		var area := Rect2(18.0, 4.0, 60.0, 44.0)
+		var wobble := 0.0
+		if active and kind in ["pot", "pan", "blender"]:
+			wobble = sin(float(Time.get_ticks_msec()) * 0.02) * 1.2
+		if icon_texture != null:
+			draw_texture_rect(icon_texture, Rect2(area.position + Vector2(wobble, 0.0), area.size), false)
+		if not (active or impulse > 0.0):
+			return
 		match kind:
-			"knife":
-				var blade := PackedVector2Array([
-					Vector2(20.0, 24.0), Vector2(56.0, 12.0),
-					Vector2(60.0, 20.0), Vector2(26.0, 34.0)
-				])
-				draw_colored_polygon(blade, Color("#CBD5D1"))
-				draw_line(Vector2(22.0, 33.0), Vector2(12.0, 42.0), Color("#8A5A3B"), 7.0, true)
-			"pot":
-				draw_rect(Rect2(24.0, 16.0, 42.0, 24.0), Color("#5C7A6B"), true)
-				draw_rect(Rect2(20.0, 14.0, 50.0, 5.0), Color("#43604F"), true)
-				draw_line(Vector2(20.0, 22.0), Vector2(12.0, 22.0), Color("#43604F"), 4.0, true)
-				draw_line(Vector2(70.0, 22.0), Vector2(78.0, 22.0), Color("#43604F"), 4.0, true)
-				draw_circle(Vector2(45.0, 12.0), 4.0, Color("#43604F"))
-				if active or impulse > 0.0:
-					draw_circle(Vector2(38.0, 8.0), 3.0, Color(1.0, 1.0, 1.0, 0.5))
-					draw_circle(Vector2(50.0, 6.0), 2.5, Color(1.0, 1.0, 1.0, 0.4))
+			"pot", "blender":
+				draw_circle(Vector2(40.0, 8.0), 3.4, Color(1.0, 1.0, 1.0, 0.75))
+				draw_circle(Vector2(52.0, 5.0), 2.8, Color(1.0, 1.0, 1.0, 0.65))
 			"pan":
-				draw_circle(Vector2(38.0, 24.0), 17.0, Color("#3E4A44"))
-				draw_circle(Vector2(38.0, 24.0), 13.0, Color("#59665F"))
-				draw_line(Vector2(52.0, 22.0), Vector2(74.0, 16.0), Color("#6B4A32"), 5.0, true)
-				draw_circle(Vector2(34.0, 22.0), 3.2, Color("#E8A65C"))
-				draw_circle(Vector2(43.0, 27.0), 2.8, Color("#E8836F"))
-				if active or impulse > 0.0:
-					draw_circle(Vector2(36.0, 12.0), 2.8, Color("#F6C86B"))
-					draw_circle(Vector2(44.0, 8.0), 2.2, Color("#F6C86B"))
+				draw_circle(Vector2(38.0, 8.0), 2.8, Color("#F6C86B"))
+				draw_circle(Vector2(48.0, 4.0), 2.2, Color("#F6C86B"))
 			"oven":
-				draw_rect(Rect2(26.0, 10.0, 38.0, 36.0), Color("#B7A48C"), true)
-				draw_rect(Rect2(30.0, 18.0, 30.0, 20.0), Color("#4A3B30"), true)
-				draw_circle(Vector2(34.0, 14.0), 3.0, Color("#6B5545"))
-				draw_circle(Vector2(44.0, 14.0), 3.0, Color("#6B5545"))
-				if active or impulse > 0.0:
-					draw_rect(Rect2(32.0, 20.0, 26.0, 16.0), Color(0.95, 0.60, 0.30, 0.75), true)
-			"blender":
-				draw_rect(Rect2(33.0, 10.0, 24.0, 24.0), Color(0.80, 0.90, 0.92, 0.9), true)
-				draw_rect(Rect2(30.0, 34.0, 30.0, 12.0), Color("#7A8C86"), true)
-				draw_line(Vector2(36.0, 32.0), Vector2(54.0, 32.0), Color("#B9C7C2"), 3.0, true)
-				draw_circle(Vector2(45.0, 20.0), 6.0, Color(0.55, 0.72, 0.45, 0.5))
-				if active or impulse > 0.0:
-					draw_arc(Vector2(45.0, 30.0), 7.0, 0.0, TAU, 12, Color(1.0, 1.0, 1.0, 0.6), 2.0)
-			"spoon":
-				draw_line(Vector2(34.0, 12.0), Vector2(34.0, 38.0), Color("#B9C7C2"), 4.0, true)
-				draw_circle(Vector2(34.0, 11.0), 6.0, Color("#CBD5D1"))
-				draw_line(Vector2(56.0, 12.0), Vector2(56.0, 34.0), Color("#B9C7C2"), 3.0, true)
-				draw_line(Vector2(51.0, 12.0), Vector2(51.0, 22.0), Color("#B9C7C2"), 2.0, true)
-				draw_line(Vector2(56.0, 12.0), Vector2(56.0, 22.0), Color("#B9C7C2"), 2.0, true)
-				draw_line(Vector2(61.0, 12.0), Vector2(61.0, 22.0), Color("#B9C7C2"), 2.0, true)
-
+				draw_rect(Rect2(36.0, 22.0, 24.0, 16.0), Color(0.98, 0.62, 0.28, 0.55), true)
+			"knife", "spoon":
+				draw_circle(Vector2(70.0, 10.0), 3.0, Color(1.0, 0.95, 0.7, 0.9))
 
 var _cards: Dictionary = {}
 var _used: Dictionary = {}
@@ -190,7 +176,7 @@ var _reduce := false
 var _time := 0.0
 var _oven_time := 0.0
 var _status: Label
-var _bar_fill: ColorRect
+var _bar_fill: Panel
 
 
 func _ready() -> void:
@@ -203,10 +189,11 @@ func _ready() -> void:
 func _build_rail() -> void:
 	var rail := Panel.new()
 	rail.name = "UtensilRail"
-	rail.position = Vector2(320.0, 104.0)
-	rail.size = Vector2(640.0, 96.0)
+	rail.position = Vector2(314.0, 102.0)
+	rail.size = Vector2(652.0, 102.0)
 	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rail.add_theme_stylebox_override("panel", _rail_style())
+	theme = UiStyle.theme()
 	add_child(rail)
 
 	for index in ORDER.size():
@@ -215,46 +202,58 @@ func _build_rail() -> void:
 		card.controller = self
 		card.kind = kind
 		card.caption = String(CAPTIONS[kind])
+		card.icon_texture = ArtAssets.cached_texture(String(ICONS[kind]))
 		rail.add_child(card)
-		card.position = Vector2(13.0 + float(index) * 105.0, 8.0)
-		card.size = Vector2(90.0, 58.0)
+		card.position = Vector2(14.0 + float(index) * CARD_STEP, 8.0)
+		card.size = CARD_SIZE
 		_attach_particles(card)
 		_cards[kind] = card
 
 	_status = Label.new()
 	_status.text = "Utensilios: 0/6"
-	_status.position = Vector2(12.0, 68.0)
-	_status.size = Vector2(240.0, 20.0)
+	_status.position = Vector2(18.0, 77.0)
+	_status.size = Vector2(200.0, 18.0)
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_status.add_theme_font_size_override("font_size", 12)
-	_status.add_theme_color_override("font_color", INK)
+	_status.add_theme_font_size_override("font_size", 13)
+	_status.add_theme_color_override("font_color", Color("#5a3412"))
 	_status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rail.add_child(_status)
 
-	var bar_bg := ColorRect.new()
-	bar_bg.position = Vector2(260.0, 74.0)
-	bar_bg.size = Vector2(368.0, 8.0)
-	bar_bg.color = Color(0.84, 0.86, 0.80)
+	var bar_bg := Panel.new()
+	bar_bg.position = Vector2(232.0, 80.0)
+	bar_bg.size = Vector2(BAR_WIDTH, 12.0)
+	bar_bg.add_theme_stylebox_override("panel", _bar_style(Color("#f1e2c4"), Color("#d9b47a")))
 	bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rail.add_child(bar_bg)
 
-	_bar_fill = ColorRect.new()
-	_bar_fill.position = Vector2(262.0, 76.0)
-	_bar_fill.size = Vector2(0.0, 4.0)
-	_bar_fill.color = GREEN
+	_bar_fill = Panel.new()
+	_bar_fill.position = Vector2(234.0, 82.0)
+	_bar_fill.size = Vector2(0.0, 8.0)
+	_bar_fill.add_theme_stylebox_override("panel", _bar_style(GREEN, GREEN, 0))
 	_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rail.add_child(_bar_fill)
 
 
-func _rail_style() -> StyleBoxFlat:
+func _bar_style(fill: Color, border: Color, border_width: int = 2) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(1.0, 0.98, 0.93, 0.94)
-	style.border_color = Color("#E6DAC7")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(20)
-	style.shadow_color = Color(0.15, 0.11, 0.08, 0.16)
-	style.shadow_size = 8
-	style.shadow_offset = Vector2(0.0, 4.0)
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(border_width)
+	style.set_corner_radius_all(6)
+	return style
+
+
+func _rail_style() -> StyleBoxFlat:
+	# Repisa de madera clara con borde tostado y grosor inferior.
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#FBEBCB")
+	style.border_color = Color("#C68A4E")
+	style.set_border_width_all(4)
+	style.border_width_bottom = 9
+	style.set_corner_radius_all(24)
+	style.shadow_color = Color(0.36, 0.22, 0.08, 0.28)
+	style.shadow_size = 10
+	style.shadow_offset = Vector2(0.0, 6.0)
 	return style
 
 
@@ -280,7 +279,7 @@ func _attach_particles(card: UtensilCard) -> void:
 		_:
 			particles.color = Color(1.0, 1.0, 1.0, 0.75)
 	particles.texture = _soft_texture()
-	particles.position = Vector2(45.0, 20.0)
+	particles.position = Vector2(48.0, 22.0)
 	particles.z_index = 5
 	card.add_child(particles)
 	card.particles = particles
@@ -412,7 +411,7 @@ func _update_progress() -> void:
 	var count := _used.size()
 	var total := ORDER.size()
 	if _bar_fill != null:
-		_bar_fill.size.x = 364.0 * (float(count) / float(total))
+		_bar_fill.size.x = (BAR_WIDTH - 4.0) * (float(count) / float(total))
 	processed_changed.emit(count, total)
 	if count >= total:
 		AudioManager.play_success()

@@ -124,7 +124,6 @@ func _harvest(plot: Dictionary) -> void:
 	plot["water"] = 0
 	plot["harvests"] = int(plot.get("harvests", 0)) + 1
 	GameState.set_plot(plot_index, plot)
-	GameState.add_ingredient(crop_id, 1)
 	GameState.add_coins(HARVEST_COINS)
 	AudioManager.play_success()
 	harvested.emit(crop_name, crop_id)

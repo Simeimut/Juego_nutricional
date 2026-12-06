@@ -189,10 +189,90 @@ func _on_tutorial_button_pressed() -> void:
 func _refresh_inventory() -> void:
 	if inventory_label == null:
 		return
-	var value := "Canasta: %d" % GameState.total_ingredients_collected()
+	var value := "Monedas: %d  |  Canasta: %d" % [GameState.coin_count(), GameState.total_ingredients_collected()]
 	if inventory_label.text == value:
 		return
 	inventory_label.text = value
+
+
+func apply_cream_style() -> void:
+	if not is_node_ready():
+		return
+	var cream := Color("#FFF8E8")
+	var border := Color("#D8B37A")
+	var ink := Color("#3E2A14")
+	var green := Color("#2C5A1C")
+	var make_panel_style := func() -> StyleBoxFlat:
+		var s := StyleBoxFlat.new()
+		s.bg_color = cream
+		s.border_color = border
+		s.set_border_width_all(3)
+		s.border_width_bottom = 6
+		s.set_corner_radius_all(18)
+		s.content_margin_left = 14
+		s.content_margin_right = 14
+		s.content_margin_top = 10
+		s.content_margin_bottom = 10
+		s.shadow_color = Color(0.27, 0.16, 0.06, 0.18)
+		s.shadow_size = 7
+		s.shadow_offset = Vector2(0, 4)
+		return s
+	var make_button_style := func(fill: Color, b: Color, bottom: int) -> StyleBoxFlat:
+		var s := StyleBoxFlat.new()
+		s.bg_color = fill
+		s.border_color = b
+		s.set_border_width_all(3)
+		s.border_width_bottom = bottom
+		s.set_corner_radius_all(15)
+		s.content_margin_left = 10
+		s.content_margin_right = 10
+		s.content_margin_top = 8
+		s.content_margin_bottom = 8
+		return s
+	for panel in [$Root/TopBar, $Root/InventoryPanel, $Root/InfoPanel, $Root/TutorialPanel]:
+		var pc := panel as PanelContainer
+		if pc:
+			pc.add_theme_stylebox_override("panel", make_panel_style.call() as StyleBoxFlat)
+	for panel in [$Root/PromptPanel]:
+		var pc := panel as PanelContainer
+		if pc:
+			pc.add_theme_stylebox_override("panel", make_button_style.call(Color(0.98, 0.93, 0.84, 0.96), border, 4) as StyleBoxFlat)
+	for panel in [$Root/MessagePanel]:
+		var pc := panel as PanelContainer
+		if pc:
+			var ms: StyleBoxFlat = make_panel_style.call() as StyleBoxFlat
+			ms.bg_color = Color("#FFFDF8")
+			pc.add_theme_stylebox_override("panel", ms)
+	title_label.add_theme_color_override("font_color", green)
+	inventory_label.add_theme_color_override("font_color", ink)
+	info_label.add_theme_color_override("font_color", ink)
+	prompt_label.add_theme_color_override("font_color", ink)
+	message_label.add_theme_color_override("font_color", ink)
+	tutorial_title.add_theme_color_override("font_color", green)
+	tutorial_text.add_theme_color_override("font_color", ink)
+	var btns := [
+		$Root/TopBar/TopRow/BackButton,
+		$Root/TutorialPanel/TutorialRows/TutorialButton,
+		$Root/TouchControls/LeftButton,
+		$Root/TouchControls/RightButton,
+		$Root/TouchControls/UpButton,
+		$Root/TouchControls/DownButton,
+		$Root/TouchControls/InteractButton,
+		$Root/TouchControls/RunButton,
+		$Root/TouchControls/JumpButton,
+		$Root/TouchControls/GrabButton,
+	]
+	for b in btns:
+		var btn := b as Button
+		if btn == null:
+			continue
+		btn.add_theme_color_override("font_color", ink)
+		btn.add_theme_color_override("font_hover_color", ink)
+		btn.add_theme_color_override("font_pressed_color", ink)
+		btn.add_theme_stylebox_override("normal", make_button_style.call(Color("#F3E3C6"), border, 6) as StyleBoxFlat as StyleBoxFlat)
+		btn.add_theme_stylebox_override("hover", make_button_style.call(Color("#FFF1D8"), Color("#E6C890"), 6) as StyleBoxFlat as StyleBoxFlat)
+		btn.add_theme_stylebox_override("pressed", make_button_style.call(Color("#E8D6B8"), border, 3) as StyleBoxFlat as StyleBoxFlat)
+		btn.add_theme_stylebox_override("focus", make_button_style.call(Color("#FFF1D8"), Color("#8DB36A"), 6) as StyleBoxFlat as StyleBoxFlat)
 
 
 func _on_back_pressed() -> void:

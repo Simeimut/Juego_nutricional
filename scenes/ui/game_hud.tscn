@@ -323,7 +323,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
-text = "← Izq"
+text = "? Izq"
 tooltip_text = "Mover a la izquierda (A)"
 
 [node name="RightButton" type="Button" parent="Root/TouchControls"]
@@ -338,7 +338,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
-text = "Der →"
+text = "Der ?"
 tooltip_text = "Mover a la derecha (D)"
 
 [node name="UpButton" type="Button" parent="Root/TouchControls"]
@@ -353,7 +353,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
-text = "↑"
+text = "?"
 tooltip_text = "Mover arriba (W)"
 
 [node name="DownButton" type="Button" parent="Root/TouchControls"]
@@ -368,7 +368,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
-text = "↓"
+text = "?"
 tooltip_text = "Mover abajo (S)"
 
 [node name="InteractButton" type="Button" parent="Root/TouchControls"]
@@ -399,7 +399,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button")
 text = "Correr"
-tooltip_text = "Mantén Shift para correr"
+tooltip_text = "Mant?n Shift para correr"
 
 [node name="JumpButton" type="Button" parent="Root/TouchControls"]
 custom_minimum_size = Vector2(82, 54)

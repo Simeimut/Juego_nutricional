@@ -6,17 +6,21 @@ const SCENES := {
 	"KitchenButton": "res://scenes/healthy_kitchen.tscn"
 }
 
-@onready var character_preview: AnimatedSprite2D = $CharacterPreview
-@onready var title_label: Label = get_node_or_null("Content/TitleLabel") as Label
-@onready var subtitle_label: Label = get_node_or_null("Content/SubtitleLabel") as Label
-@onready var hint_label: Label = $HintLabel
+@onready var character_preview: AnimatedSprite2D = $Content/CharacterPreview
+## El letrero completo "respira" suavemente (antes solo el título).
+@onready var title_label: Control = get_node_or_null("Content/Sign") as Control
+@onready var subtitle_label: Label = get_node_or_null("Content/Sign/Ribbon/SubtitleLabel") as Label
+@onready var hint_label: Control = $Content/HintPill
 
 var _menu_buttons: Array[Button] = []
 
 
 func _ready() -> void:
 	ArtAssets.apply_character_art(character_preview, GameState.selected_character())
+	# La sombra la pone el óvalo de suelo; el shader deja un halo gris.
+	character_preview.material = null
 	character_preview.play("idle")
+	_animate_character()
 
 	for button_name in SCENES.keys():
 		var button := find_child(button_name, true, false)
@@ -36,6 +40,16 @@ func _connect_button(button: Button, path: String) -> void:
 	button.mouse_exited.connect(_animate_button.bind(button, Vector2.ONE))
 	button.button_down.connect(_animate_button.bind(button, Vector2(0.98, 0.98)))
 	button.button_up.connect(_animate_button.bind(button, Vector2.ONE))
+	# El botón "Explorar" dibujado dentro de la tarjeta reacciona con ella.
+	var cta := button.get_node_or_null("CallToAction")
+	if cta != null and "hovered" in cta:
+		button.mouse_entered.connect(func() -> void: cta.set("hovered", true))
+		button.mouse_exited.connect(func() -> void:
+			cta.set("hovered", false)
+			cta.set("pressed", false)
+		)
+		button.button_down.connect(func() -> void: cta.set("pressed", true))
+		button.button_up.connect(func() -> void: cta.set("pressed", false))
 
 
 func _animate_button(button: Button, target: Vector2) -> void:
@@ -59,6 +73,16 @@ func _animate_title() -> void:
 	tween.set_loops()
 	tween.tween_property(title_label, "scale", Vector2(1.018, 1.018), 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(title_label, "scale", Vector2.ONE, 1.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _animate_character() -> void:
+	if GameState.reduce_motion_enabled():
+		return
+	var base_y := character_preview.position.y
+	var tween := create_tween()
+	tween.set_loops()
+	tween.tween_property(character_preview, "position:y", base_y - 5.0, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(character_preview, "position:y", base_y, 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func entrance() -> void:

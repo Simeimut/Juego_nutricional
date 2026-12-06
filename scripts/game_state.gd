@@ -72,16 +72,17 @@ func _ensure_integrity() -> void:
 		data["inventory"] = {}
 	var clean_inventory: Dictionary = {}
 	for key in data["inventory"].keys():
+		var nid := normalize_ingredient_id(String(key))
 		var amount := int(data["inventory"][key])
-		if amount > 0:
-			clean_inventory[String(key)] = amount
+		if nid != "" and amount > 0:
+			clean_inventory[nid] = int(clean_inventory.get(nid, 0)) + amount
 	data["inventory"] = clean_inventory
 
 	if typeof(data.get("collected_ingredients")) != TYPE_DICTIONARY:
 		data["collected_ingredients"] = {}
 	var clean_pickups: Dictionary = {}
 	for key in data["collected_ingredients"].keys():
-		clean_pickups[String(key)] = String(data["collected_ingredients"][key])
+		clean_pickups[String(key)] = normalize_ingredient_id(String(data["collected_ingredients"][key]))
 	data["collected_ingredients"] = clean_pickups
 
 	if typeof(data.get("cooked_recipes")) != TYPE_DICTIONARY:
@@ -123,9 +124,8 @@ func _ensure_integrity() -> void:
 		}
 	data["garden"]["plots"] = plots
 
-	data["market_shop_ready"] = bool(data.get("market_shop_ready", false))
-	if not bool(data["market_shop_ready"]):
-		_reset_market_basket()
+	# Keep purchased market inventory; do not wipe it on load.
+	data["market_shop_ready"] = true
 
 
 func _reset_market_basket() -> void:
@@ -201,8 +201,35 @@ func add_coins(amount: int) -> void:
 	progress_changed.emit()
 
 
+func normalize_ingredient_id(ingredient_id: String) -> String:
+	var id := String(ingredient_id).strip_edges().to_lower()
+	id = id.replace("?","a").replace("?","e").replace("?","i").replace("?","o").replace("?","u").replace("?","n").replace("?","u")
+	match id:
+		"brocoli":
+			id = "brocoli"
+		"platano":
+			id = "platano"
+		"limon":
+			id = "limon"
+		"maiz":
+			id = "maiz"
+		"pan integral", "pan_integral":
+			id = "pan_integral"
+		"tortilla", "tortillas", "tortillas de maiz", "tortillas_de_maiz":
+			id = "tortilla"
+		"almendras y nueces", "almendras_nueces":
+			id = "almendras_nueces"
+		"pechuga de pollo", "pechuga_pollo":
+			id = "pechuga_pollo"
+		"filete de pescado", "filete_pescado":
+			id = "filete_pescado"
+		"queso panela", "queso_panela":
+			id = "queso_panela"
+	return id
+
 func ingredient_count(ingredient_id: String) -> int:
-	return int(data["inventory"].get(ingredient_id, 0))
+	var id := normalize_ingredient_id(ingredient_id)
+	return int(data["inventory"].get(id, 0))
 
 
 func total_ingredients_collected() -> int:
@@ -217,35 +244,39 @@ func has_collected_pickup(pickup_id: String) -> bool:
 
 
 func collect_ingredient(ingredient_id: String, pickup_id: String) -> bool:
-	if ingredient_id == "" or pickup_id == "":
+	var id := normalize_ingredient_id(ingredient_id)
+	if id == "" or pickup_id == "":
 		return false
 	if data["collected_ingredients"].has(pickup_id):
 		return false
-	data["collected_ingredients"][pickup_id] = ingredient_id
-	data["inventory"][ingredient_id] = int(data["inventory"].get(ingredient_id, 0)) + 1
+	data["collected_ingredients"][pickup_id] = id
+	data["inventory"][id] = int(data["inventory"].get(id, 0)) + 1
 	save_game()
 	progress_changed.emit()
 	return true
 
 
 func add_ingredient(ingredient_id: String, amount: int = 1) -> void:
-	if ingredient_id == "" or amount <= 0:
+	var id := normalize_ingredient_id(ingredient_id)
+	if id == "" or amount <= 0:
 		return
-	data["inventory"][ingredient_id] = int(data["inventory"].get(ingredient_id, 0)) + amount
+	data["inventory"][id] = int(data["inventory"].get(id, 0)) + amount
 	save_game()
 	progress_changed.emit()
 
 
 func use_ingredients(requirements: Dictionary) -> bool:
-	for ingredient_id in requirements.keys():
-		if ingredient_count(String(ingredient_id)) < int(requirements[ingredient_id]):
+	for ingredient_id: Variant in requirements.keys():
+		var id := normalize_ingredient_id(String(ingredient_id))
+		if ingredient_count(id) < int(requirements[ingredient_id]):
 			return false
-	for ingredient_id in requirements.keys():
-		var remaining := ingredient_count(String(ingredient_id)) - int(requirements[ingredient_id])
+	for ingredient_id: Variant in requirements.keys():
+		var id := normalize_ingredient_id(String(ingredient_id))
+		var remaining: int = ingredient_count(id) - int(requirements[ingredient_id])
 		if remaining <= 0:
-			data["inventory"].erase(String(ingredient_id))
+			data["inventory"].erase(id)
 		else:
-			data["inventory"][String(ingredient_id)] = remaining
+			data["inventory"][id] = remaining
 	save_game()
 	progress_changed.emit()
 	return true
@@ -263,16 +294,18 @@ func spend_coins(amount: int) -> bool:
 
 
 func purchase_ingredient(ingredient_id: String, pickup_id: String, price: int) -> bool:
-	if ingredient_id == "" or pickup_id == "":
+	var id := normalize_ingredient_id(ingredient_id)
+	if id == "":
 		return false
-	if data["collected_ingredients"].has(pickup_id):
+	if pickup_id != "" and data["collected_ingredients"].has(pickup_id):
 		return false
-	var cost := maxi(price, 0)
+	var cost: int = maxi(price, 0)
 	if coin_count() < cost:
 		return false
 	data["coins"] = coin_count() - cost
-	data["collected_ingredients"][pickup_id] = ingredient_id
-	data["inventory"][ingredient_id] = int(data["inventory"].get(ingredient_id, 0)) + 1
+	if pickup_id != "":
+		data["collected_ingredients"][pickup_id] = id
+	data["inventory"][id] = int(data["inventory"].get(id, 0)) + 1
 	save_game()
 	progress_changed.emit()
 	return true

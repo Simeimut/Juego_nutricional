@@ -119,9 +119,22 @@ func _check_player_art(instance: Node, level_path: String) -> void:
 	if player == null or player.sprite == null:
 		_fail(level_path, "falta el personaje jugable")
 		return
-	var texture := player.sprite.sprite_frames.get_frame_texture("idle", 0)
-	if texture == null or texture.resource_path != "res://assets/characters/characters_01.png":
-		_fail(level_path, "el personaje elegido no usa characters_01.png")
+	_check_motion_frames(player.sprite, level_path, "el personaje elegido")
+
+
+func _check_motion_frames(sprite: AnimatedSprite2D, level_path: String, label: String) -> void:
+	var expected := ArtAssets.character_motion_frames("nina")
+	if expected == null:
+		_fail(level_path, "no se pudo cortar chef_frames.png")
+		return
+	if sprite == null or sprite.sprite_frames != expected:
+		_fail(level_path, "%s no usa la tira animada chef_frames.png" % label)
+		return
+	for animation_name in ["idle", "walk", "run", "jump", "wave", "surprised", "cheer"]:
+		if not sprite.sprite_frames.has_animation(animation_name):
+			_fail(level_path, "%s no tiene la animación %s" % [label, animation_name])
+	if sprite.sprite_frames.get_frame_count("walk") < 2 or sprite.sprite_frames.get_frame_count("run") < 2:
+		_fail(level_path, "%s no tiene ciclo de caminar/correr" % label)
 
 
 func _check_garden(instance: Node, level_path: String) -> void:
@@ -375,11 +388,19 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 	var table_frame := _find_node(instance, "TableFrame") as Panel
 	if table_frame == null or table_frame.size.x < cloth.size.x or table_frame.size.y < cloth.size.y:
 		_fail(level_path, "falta el marco de madera bajo el mantel")
-	var character := _find_node(instance, "CharacterReaction") as TextureRect
-	if character == null or character.texture == null:
+	var chef := _find_node(instance, "KitchenChef") as KitchenChef
+	if chef == null:
 		_fail(level_path, "falta el personaje animado en la cocina")
-	elif character.texture.resource_path != "res://assets/characters/characters_01.png":
-		_fail(level_path, "el personaje de la cocina no usa characters_01.png")
+	else:
+		_check_motion_frames(chef.sprite, level_path, "el chef de la cocina")
+		var start_x := chef.position.x
+		chef.walk_to(170.0, "wave", -1)
+		for frame_index in range(10):
+			await instance.get_tree().process_frame
+		if not chef.position.x < start_x:
+			_fail(level_path, "el chef no camina hacia el fregadero")
+		elif chef.sprite.animation != "walk" and chef.sprite.animation != "run":
+			_fail(level_path, "el chef no anima al caminar (%s)" % chef.sprite.animation)
 
 	var cards: Dictionary = instance._ingredient_cards
 	if cards.size() != 4:
@@ -459,25 +480,23 @@ func _check_kitchen(instance: Node, level_path: String) -> void:
 func _check_kitchen_layout(instance: Node, level_path: String) -> void:
 	var layout_nodes: Array = instance.get("_layout_nodes")
 	var expected := {
-		"Layout_BackPill": Rect2(40.0, 24.0, 250.0, 44.0),
-		"Layout_RecipeBoard": Rect2(520.0, 16.0, 240.0, 85.0),
-		"Layout_BasketPill": Rect2(1030.0, 24.0, 210.0, 42.0),
-		"Layout_FridgeButton": Rect2(1030.0, 74.0, 210.0, 38.0),
-		"Layout_SinkIcon": Rect2(95.0, 150.0, 130.0, 76.0),
-		"Layout_SinkLabel": Rect2(40.0, 230.0, 200.0, 26.0),
-		"Layout_Card_lechuga": Rect2(40.0, 280.0, 200.0, 90.0),
-		"Layout_Card_tomate": Rect2(40.0, 420.0, 200.0, 90.0),
+		"Layout_BackPill": Rect2(20.0, 16.0, 292.0, 52.0),
+		"Layout_RecipeBoard": Rect2(470.0, 4.0, 340.0, 92.0),
+		"Layout_BasketPill": Rect2(1006.0, 12.0, 250.0, 52.0),
+		"Layout_FridgeButton": Rect2(1028.0, 72.0, 212.0, 48.0),
+		"Layout_SinkIcon": Rect2(120.0, 180.0, 110.0, 64.0),
+		"Layout_SinkLabel": Rect2(118.0, 246.0, 114.0, 22.0),
+		"Layout_Card_lechuga": Rect2(24.0, 272.0, 220.0, 108.0),
+		"Layout_Card_tomate": Rect2(24.0, 394.0, 220.0, 108.0),
 		"Layout_Plate": Rect2(490.0, 200.0, 300.0, 300.0),
-		"Layout_Card_zanahoria": Rect2(1040.0, 280.0, 200.0, 90.0),
-		"Layout_Card_maiz": Rect2(1040.0, 420.0, 200.0, 90.0),
-		"Layout_CharacterFrame": Rect2(1150.0, 120.0, 70.0, 70.0),
-		"Layout_ReactionLabel": Rect2(950.0, 126.0, 180.0, 42.0),
-		"Layout_ExtraTray": Rect2(300.0, 510.0, 680.0, 48.0),
-		"Layout_Instruction": Rect2(390.0, 566.0, 500.0, 34.0),
-		"Layout_Button_Lemon": Rect2(362.0, 630.0, 130.0, 46.0),
-		"Layout_Button_Wash": Rect2(504.0, 630.0, 130.0, 46.0),
-		"Layout_Button_Cut": Rect2(646.0, 630.0, 130.0, 46.0),
-		"Layout_Button_Eat": Rect2(788.0, 630.0, 130.0, 46.0)
+		"Layout_Card_zanahoria": Rect2(1036.0, 272.0, 220.0, 108.0),
+		"Layout_Card_maiz": Rect2(1036.0, 394.0, 220.0, 108.0),
+		"Layout_ExtraTray": Rect2(252.0, 506.0, 776.0, 56.0),
+		"Layout_Instruction": Rect2(384.0, 568.0, 512.0, 40.0),
+		"Layout_Button_Lemon": Rect2(300.0, 620.0, 166.0, 54.0),
+		"Layout_Button_Wash": Rect2(476.0, 620.0, 166.0, 54.0),
+		"Layout_Button_Cut": Rect2(652.0, 620.0, 166.0, 54.0),
+		"Layout_Button_Eat": Rect2(828.0, 620.0, 166.0, 54.0)
 	}
 	if layout_nodes.size() != expected.size():
 		_fail(level_path, "esperados %d nodos de layout, hay %d" % [expected.size(), layout_nodes.size()])
@@ -505,7 +524,8 @@ func _check_kitchen_layout(instance: Node, level_path: String) -> void:
 		if not by_name.has(node_name):
 			continue
 		var action_button := by_name[node_name] as Button
-		if action_button == null or action_button.get_theme_color("font_color") != Color("#2D3A2E"):
+		# Texto oscuro y legible sobre el botón claro (cada color tiene su tinta oscura).
+		if action_button == null or action_button.get_theme_color("font_color").get_luminance() > 0.3:
 			_fail(level_path, "%s no usa texto oscuro legible" % node_name)
 
 	for index in range(layout_nodes.size()):

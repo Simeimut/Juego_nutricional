@@ -14,7 +14,7 @@ radius = 46.0
 
 [node name="FoodWorld" type="Node2D"]
 script = ExtResource("1_scene")
-intro_message = "Recorre el mercado y compra 13 alimentos para tu canasta."
+intro_message = "Explora el mercado y compra alimentos con tus monedas."
 
 [node name="BoardCamera" type="Camera2D" parent="."]
 position = Vector2(640, 360)
@@ -30,15 +30,15 @@ z_index = -50
 script = ExtResource("8_ambient")
 
 [node name="ZoneLabels" type="Node2D" parent="."]
-z_index = 1
+z_index = 10
 
 [node name="FruitsLabel" type="Label" parent="ZoneLabels"]
-offset_left = 78.0
-offset_top = 116.0
-offset_right = 198.0
-offset_bottom = 160.0
+offset_left = 105.0
+offset_top = 160.0
+offset_right = 245.0
+offset_bottom = 194.0
 theme_override_colors/font_color = Color(0.55, 0.24, 0.28, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.96)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Frutas"
@@ -46,27 +46,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
 
-[node name="BakeryLabel" type="Label" parent="ZoneLabels"]
-offset_left = 258.0
-offset_top = 116.0
-offset_right = 366.0
-offset_bottom = 160.0
-theme_override_colors/font_color = Color(0.56, 0.36, 0.20, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-text = "Postres"
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-
 [node name="VegetablesLabel" type="Label" parent="ZoneLabels"]
-offset_left = 434.0
-offset_top = 116.0
-offset_right = 542.0
-offset_bottom = 160.0
+offset_left = 372.0
+offset_top = 136.0
+offset_right = 502.0
+offset_bottom = 170.0
 theme_override_colors/font_color = Color(0.23, 0.40, 0.24, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.96)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Verduras"
@@ -75,12 +61,12 @@ vertical_alignment = 1
 mouse_filter = 2
 
 [node name="GrainsLabel" type="Label" parent="ZoneLabels"]
-offset_left = 604.0
-offset_top = 116.0
-offset_right = 712.0
-offset_bottom = 160.0
+offset_left = 530.0
+offset_top = 136.0
+offset_right = 660.0
+offset_bottom = 170.0
 theme_override_colors/font_color = Color(0.45, 0.33, 0.18, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.96)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Granos"
@@ -89,12 +75,12 @@ vertical_alignment = 1
 mouse_filter = 2
 
 [node name="DairyLabel" type="Label" parent="ZoneLabels"]
-offset_left = 774.0
-offset_top = 116.0
-offset_right = 882.0
+offset_left = 700.0
+offset_top = 126.0
+offset_right = 810.0
 offset_bottom = 160.0
 theme_override_colors/font_color = Color(0.24, 0.38, 0.46, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.96)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Lácteos"
@@ -102,6 +88,19 @@ horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
 
+[node name="ProteinLabel" type="Label" parent="ZoneLabels"]
+offset_left = 830.0
+offset_top = 136.0
+offset_right = 936.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0.56, 0.30, 0.24, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.96)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Proteínas"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
 [node name="DisplayFood" type="Node2D" parent="."]
 z_index = 3
 
@@ -204,100 +203,9 @@ shape = SubResource("CircleShape2D_basket")
 [node name="Pickups" type="Node2D" parent="."]
 z_index = 4
 
-[node name="Apple" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(74, 362)
-ingredient_id = "manzana"
-pickup_id = "market_manzana"
-display_name = "manzana"
-icon_scale = 0.58
-
-[node name="Banana" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(134, 360)
-ingredient_id = "platano"
-pickup_id = "market_platano"
-display_name = "plátano"
-icon_scale = 0.58
-
-[node name="Orange" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(194, 362)
-ingredient_id = "naranja"
-pickup_id = "market_naranja"
-display_name = "naranja"
-icon_scale = 0.58
-
-[node name="Strawberry" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(254, 360)
-ingredient_id = "fresa"
-pickup_id = "market_fresa"
-display_name = "fresa"
-icon_scale = 0.58
-
-[node name="Tomato" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(420, 304)
-ingredient_id = "tomate"
-pickup_id = "market_tomate"
-display_name = "tomate"
-icon_scale = 0.58
-
-[node name="Lettuce" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(486, 304)
-ingredient_id = "lechuga"
-pickup_id = "market_lechuga"
-display_name = "lechuga"
-icon_scale = 0.58
-
-[node name="Carrot" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(420, 376)
-ingredient_id = "zanahoria"
-pickup_id = "market_zanahoria"
-display_name = "zanahoria"
-icon_scale = 0.58
-
-[node name="Broccoli" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(486, 376)
-ingredient_id = "brocoli"
-pickup_id = "market_brocoli"
-display_name = "brócoli"
-icon_scale = 0.58
-
-[node name="Corn" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(592, 304)
-ingredient_id = "maiz"
-pickup_id = "market_maiz"
-display_name = "maíz"
-icon_scale = 0.58
-
-[node name="Rice" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(658, 304)
-ingredient_id = "arroz"
-pickup_id = "market_arroz"
-display_name = "arroz"
-icon_scale = 0.58
-
-[node name="Oats" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(592, 376)
-ingredient_id = "avena"
-pickup_id = "market_avena"
-display_name = "avena"
-icon_scale = 0.58
-
-[node name="Beans" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(658, 376)
-ingredient_id = "frijoles"
-pickup_id = "market_frijoles"
-display_name = "frijoles"
-icon_scale = 0.58
-
-[node name="Cake" parent="Pickups" instance=ExtResource("5_pickup")]
-position = Vector2(326, 356)
-ingredient_id = "pastel"
-pickup_id = "market_pastel"
-display_name = "pastel"
-icon_scale = 0.60
-
 [node name="Player" parent="." instance=ExtResource("3_player")]
 position = Vector2(640, 540)
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
 title_text = "Mundo de alimentos"
-info_text = "Coge la canasta con G, recoge alimentos con E y llévalos a la cocina."
+info_text = ""

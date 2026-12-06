@@ -2,6 +2,7 @@ extends Node2D
 
 const WIDTH := 1280.0
 const HEIGHT := 720.0
+const BG_TEXTURE_PATH := "res://assets/backgrounds/fondo_mercado_nivel2.jpg"
 
 const WALL := Color("#F8EBD5")
 const WALL_DEEP := Color("#F1DCC0")
@@ -25,29 +26,24 @@ const GLASS := Color(0.80, 0.93, 0.95, 0.42)
 const GLASS_HI := Color(1.0, 1.0, 1.0, 0.62)
 const INK := Color("#5A4332")
 
-var _font: Font
+var _bg_texture: Texture2D
+var _font: Font = ThemeDB.fallback_font
 
 
 func _ready() -> void:
-	_font = ThemeDB.fallback_font
+	_bg_texture = load(BG_TEXTURE_PATH) as Texture2D
+	var fallback_font: Font = ThemeDB.fallback_font
+	if fallback_font != null:
+		_font = fallback_font
 	queue_redraw()
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0.0, 0.0, WIDTH, HEIGHT), WALL)
-	_draw_ceiling()
-	_draw_wall()
-	_draw_wall_decor()
-	_draw_floor()
-	_draw_entrance()
-	_draw_left_shelf()
-	_draw_left_counter()
-	_draw_vegetable_shelf()
-	_draw_grain_shelf()
-	_draw_fridge()
-	_draw_right_cafe()
-	_draw_sign_boards()
-	_draw_lamp_pendants()
+	if _bg_texture != null:
+		draw_texture_rect(_bg_texture, Rect2(0.0, 0.0, WIDTH, HEIGHT), false)
+		return
+	draw_rect(Rect2(0.0, 0.0, WIDTH, HEIGHT), Color("#F8EBD5"))
+
 
 
 func _draw_ceiling() -> void:

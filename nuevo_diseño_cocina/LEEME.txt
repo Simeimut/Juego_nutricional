@@ -1,0 +1,45 @@
+RECURSOS DE COCINA: UNA FIGURA POR ARCHIVO
+
+Se incluyen los recursos originales y carpetas *_individuales con los elementos separados.
+Los alimentos, utensilios, manos, personajes, efectos y elementos UI se recortaron por figura.
+Se filtraron destellos y fragmentos decorativos pequeños para evitar archivos que no son figuras.
+Los fondos completos se conservaron sin dividir.
+
+characters/acciones_manos_nina.png: 10 figuras
+characters/acciones_manos_nino.png: 10 figuras
+characters/manos_cortar.png: 4 figuras
+characters/manos_nina.png: 2 figuras
+characters/manos_nino.png: 2 figuras
+characters/personajes_comiendo.png: 8 figuras
+food/alimentos_cortados.png: 14 figuras
+food/alimentos_faltantes.png: 10 figuras
+food/alimentos_sanos_enteros.png: 14 figuras
+food/cereales_y_tuberculos.png: 3 figuras
+food/grasas_y_agua.png: 2 figuras
+food/lacteos.png: 6 figuras
+food/proteinas.png: 5 figuras
+food/recetas_terminadas.png: 6 figuras
+props/acciones_batidor_y_colador.png: 4 figuras
+props/acciones_batidora.png: 6 figuras
+props/acciones_cuchara_y_espatula.png: 4 figuras
+props/acciones_cuchillo.png: 6 figuras
+props/acciones_horno_solo.png: 4 figuras
+props/acciones_olla.png: 6 figuras
+props/acciones_pelador_y_rallador.png: 4 figuras
+props/acciones_pinzas_tijeras_rodillo.png: 4 figuras
+props/acciones_sarten.png: 6 figuras
+props/aceite_oliva_acciones.png: 5 figuras
+props/aderezos_y_condimentos.png: 6 figuras
+props/limon_exprimiendo.png: 5 figuras
+props/materiales_cocina.png: 16 figuras
+props/materiales_cocina_cenital.png: 9 figuras
+props/miel_acciones.png: 6 figuras
+props/salero_acciones.png: 5 figuras
+props/utensilios_cenitales_extra.png: 6 figuras
+props/utensilios_resto_cenital.png: 6 figuras
+ui/elementos_interfaz.png: 9 figuras
+ui/elementos_interfaz_extra.png: 13 figuras
+ui/interfaz_espanol.png: 11 figuras
+vfx/acciones_fuego_estufa.png: 6 figuras
+vfx/efectos_agua.png: 8 figuras
+vfx/espuma_lavado_limpia.png: 7 figuras

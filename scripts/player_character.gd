@@ -52,7 +52,7 @@ const DEFAULT_DROP_OFFSET := Vector2(0.0, 54.0)
 
 func _ready() -> void:
 	_spawn_position = global_position
-	ArtAssets.apply_character_art(sprite, GameState.selected_character())
+	ArtAssets.apply_character_art(sprite, GameState.selected_character(), true)
 	_base_sprite_y = sprite.position.y
 	_base_sprite_scale = sprite.scale
 	sprite.play("idle")
@@ -72,14 +72,11 @@ func _physics_process(delta: float) -> void:
 	var running := _is_running()
 	var multiplier := run_multiplier if running else 1.0
 	velocity = direction * speed * multiplier if direction != Vector2.ZERO else Vector2.ZERO
-	global_position += velocity * delta
+	move_and_slide()
 	var bounded_x := clampf(global_position.x, min_x, max_x)
 	var bounded_y := clampf(global_position.y, min_y, max_y)
-	if bounded_x != global_position.x:
-		velocity.x = 0.0
-	if bounded_y != global_position.y:
-		velocity.y = 0.0
-	global_position = Vector2(bounded_x, bounded_y)
+	if bounded_x != global_position.x or bounded_y != global_position.y:
+		global_position = Vector2(bounded_x, bounded_y)
 
 	if direction != Vector2.ZERO and not _move_notified:
 		_move_notified = true
@@ -158,7 +155,15 @@ func _update_visual(delta: float, direction: Vector2, running: bool) -> void:
 	if _jump_remaining > 0.0:
 		_play_animation("jump")
 	else:
-		_play_animation("walk" if moving else "idle")
+		_play_animation(_locomotion_animation(moving, running))
+
+
+func _locomotion_animation(moving: bool, running: bool) -> String:
+	if not moving:
+		return "idle"
+	if running and sprite.sprite_frames != null and sprite.sprite_frames.has_animation("run"):
+		return "run"
+	return "walk"
 
 
 func _play_animation(animation_name: String) -> void:

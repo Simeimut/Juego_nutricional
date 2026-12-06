@@ -27,6 +27,11 @@ func _ready() -> void:
 
 
 func _layout_hud() -> void:
+	hud.apply_cream_style()
+	hud.show_inventory = false
+	var inventory_panel := hud.get_node_or_null("Root/InventoryPanel") as Control
+	if inventory_panel != null:
+		inventory_panel.visible = true
 	var prompt_panel := hud.get_node_or_null("Root/PromptPanel") as Control
 	if prompt_panel != null:
 		prompt_panel.anchor_left = 0.5
@@ -257,4 +262,4 @@ func _show_plot_hint(plot: GardenPlot) -> void:
 
 
 func _on_harvested(crop_name: String, _crop_id: String) -> void:
-	hud.show_message("Cosechaste %s. +%d monedas para tu granja." % [crop_name, GardenPlot.HARVEST_COINS], 3.0)
+	hud.show_message("Cosechaste %s. +%d monedas para comprar en el mercado." % [crop_name, GardenPlot.HARVEST_COINS], 3.0)

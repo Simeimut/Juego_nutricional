@@ -1,160 +1,338 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3 uid="uid://cid56lwt0d8yj"]
 
-[ext_resource type="Script" path="res://scripts/character_selection.gd" id="1_selection"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_character_selection.svg" id="2_background"]
-[ext_resource type="Shader" path="res://assets/ui/gingham.gdshader" id="5_gingham"]
+[ext_resource type="Script" uid="uid://du77gk0b884mk" path="res://scripts/character_selection.gd" id="1_selection"]
+[ext_resource type="Texture2D" uid="uid://1dg22lr5sd1k" path="res://assets/backgrounds/bg_character_selection.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://bxqcvvdd4aehv" path="res://assets/food/food_01.png" id="3_apple"]
+[ext_resource type="Texture2D" uid="uid://4rxp507apxku" path="res://assets/food/food_02.png" id="4_strawberry"]
+[ext_resource type="Script" uid="uid://c8qgnh35tiuuo" path="res://scripts/leaf_sprig.gd" id="5_leaf"]
+[ext_resource type="Script" uid="uid://12wkj2vrgyjb" path="res://scripts/burst_rays.gd" id="6_rays"]
+[ext_resource type="Script" uid="uid://cp1fikovtg8hy" path="res://scripts/wood_grain.gd" id="7_grain"]
+[ext_resource type="SystemFont" path="res://assets/ui/font_round.tres" id="8_font"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
-content_margin_left = 32.0
-content_margin_top = 16.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-bg_color = Color(1, 0.972549, 0.913725, 0.95)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sign_board"]
+bg_color = Color(0.905882, 0.733333, 0.47451, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.309804, 0.541176, 0.356863, 1)
+border_width_bottom = 9
+border_color = Color(0.596078, 0.372549, 0.172549, 1)
 corner_radius_top_left = 26
 corner_radius_top_right = 26
 corner_radius_bottom_right = 26
 corner_radius_bottom_left = 26
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.18)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
+shadow_color = Color(0.243137, 0.141176, 0.0509804, 0.3)
+shadow_size = 10
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sign_face"]
+bg_color = Color(0.996078, 0.952941, 0.843137, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85098, 0.682353, 0.435294, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boy"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 0.96)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.309804, 0.541176, 0.356863, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.18)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
+bg_color = Color(1, 0.968627, 0.886275, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.462745, 0.74902, 0.25098, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.3)
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boy_hover"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.941176, 0.984314, 0.921569, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
+bg_color = Color(1, 0.980392, 0.92549, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.415686, 0.737255, 0.196078, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.34)
+shadow_size = 16
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inner_boy"]
+bg_color = Color(0.988235, 0.960784, 0.886275, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.835294, 0.917647, 0.705882, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ground"]
+bg_color = Color(0.427451, 0.317647, 0.188235, 0.16)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+bg_color = Color(1, 0.976471, 0.905882, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.85098, 0.709804, 0.478431, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.14)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plank"]
+bg_color = Color(0.94902, 0.756863, 0.443137, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
 border_width_bottom = 6
-border_color = Color(0.309804, 0.541176, 0.356863, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.22)
-shadow_size = 10
-shadow_offset = Vector2(0, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_girl"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 0.96)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.952941, 0.65098, 0.721569, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.18)
-shadow_size = 8
-shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_girl_hover"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 0.952941, 0.968627, 1)
-border_width_left = 6
-border_width_top = 6
-border_width_right = 6
-border_width_bottom = 6
-border_color = Color(0.952941, 0.65098, 0.721569, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.22)
-shadow_size = 10
-shadow_offset = Vector2(0, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.309804, 0.541176, 0.356863, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-shadow_color = Color(0.152941, 0.25098, 0.176471, 0.18)
-shadow_size = 6
+border_color = Color(0.639216, 0.396078, 0.172549, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.22)
+shadow_size = 4
 shadow_offset = Vector2(0, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_hover"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_boy"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 6.0
+bg_color = Color(0.25098, 0.611765, 0.215686, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.160784, 0.431373, 0.137255, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.141176, 0.235294, 0.0705882, 0.3)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_girl"]
+bg_color = Color(1, 0.968627, 0.886275, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.92549, 0.52549, 0.611765, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.3)
+shadow_size = 12
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_girl_hover"]
+bg_color = Color(1, 0.980392, 0.92549, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.909804, 0.45098, 0.556863, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.34)
+shadow_size = 16
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inner_girl"]
+bg_color = Color(0.992157, 0.952941, 0.917647, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.976471, 0.831373, 0.85098, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_girl"]
+content_margin_left = 22.0
+content_margin_top = 4.0
+content_margin_right = 22.0
+content_margin_bottom = 6.0
+bg_color = Color(0.894118, 0.384314, 0.509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.701961, 0.239216, 0.352941, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.352941, 0.105882, 0.168627, 0.3)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary"]
+content_margin_left = 34.0
+content_margin_top = 6.0
+content_margin_right = 34.0
 content_margin_bottom = 12.0
-bg_color = Color(0.407843, 0.65098, 0.45098, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+bg_color = Color(0.937255, 0.333333, 0.168627, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 9
+border_color = Color(0.701961, 0.188235, 0.0901961, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0.333333, 0.121569, 0.0431373, 0.34)
+shadow_size = 9
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_pressed"]
+content_margin_left = 34.0
+content_margin_top = 11.0
+content_margin_right = 34.0
+content_margin_bottom = 7.0
+bg_color = Color(0.858824, 0.282353, 0.133333, 1)
+border_width_left = 3
+border_width_top = 6
+border_width_right = 3
+border_width_bottom = 4
+border_color = Color(0.65098, 0.168627, 0.0784314, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0.333333, 0.121569, 0.0431373, 0.26)
+shadow_size = 4
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_hover"]
+content_margin_left = 34.0
+content_margin_top = 6.0
+content_margin_right = 34.0
+content_margin_bottom = 12.0
+bg_color = Color(0.976471, 0.411765, 0.215686, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 9
+border_color = Color(0.741176, 0.215686, 0.105882, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0.333333, 0.121569, 0.0431373, 0.4)
+shadow_size = 13
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_disabled"]
+content_margin_left = 34.0
+content_margin_top = 6.0
+content_margin_right = 34.0
+content_margin_bottom = 12.0
+bg_color = Color(0.894118, 0.666667, 0.580392, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 9
+border_color = Color(0.768627, 0.52549, 0.447059, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0.333333, 0.121569, 0.0431373, 0.16)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gloss"]
+bg_color = Color(1, 1, 1, 0.26)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quiet"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 0.9)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.309804, 0.541176, 0.356863, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+content_margin_left = 26.0
+content_margin_top = 4.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.968627, 0.886275, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.780392, 0.603922, 0.368627, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.22)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quiet_pressed"]
+content_margin_left = 26.0
+content_margin_top = 7.0
+content_margin_right = 26.0
 content_margin_bottom = 5.0
-bg_color = Color(0.309804, 0.541176, 0.356863, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+bg_color = Color(0.952941, 0.909804, 0.807843, 1)
+border_width_left = 3
+border_width_top = 5
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.705882, 0.52549, 0.290196, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gingham"]
-shader = ExtResource("5_gingham")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_quiet_hover"]
+content_margin_left = 26.0
+content_margin_top = 4.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(1, 0.988235, 0.945098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.705882, 0.52549, 0.290196, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.270588, 0.164706, 0.0627451, 0.28)
+shadow_size = 7
+shadow_offset = Vector2(0, 4)
 
-[node name="CharacterSelection" type="Control"]
+[node name="CharacterSelection" type="Control" unique_id=338147820]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -163,8 +341,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_selection")
 
-[node name="Background" type="TextureRect" parent="."]
-material = SubResource("ShaderMaterial_gingham")
+[node name="Background" type="TextureRect" parent="." unique_id=791923308]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -176,7 +353,30 @@ texture = ExtResource("2_background")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Veil" type="ColorRect" parent="."]
+[node name="Content" type="Control" parent="." unique_id=1720392529]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Sign" type="Control" parent="Content" unique_id=979800481]
+anchors_preset = 0
+offset_left = 236.0
+offset_top = 8.0
+offset_right = 1044.0
+offset_bottom = 116.0
+mouse_filter = 2
+
+[node name="Board" type="Panel" parent="Content/Sign" unique_id=136811940]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -184,212 +384,582 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 0.972549, 0.913725, 0.08)
+theme_override_styles/panel = SubResource("StyleBoxFlat_sign_board")
 
-[node name="Content" type="VBoxContainer" parent="."]
+[node name="Grain" type="Control" parent="Content/Sign/Board" unique_id=800893696]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -520.0
-offset_top = -336.0
-offset_right = 520.0
-offset_bottom = 336.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 8
-alignment = 1
+mouse_filter = 2
+script = ExtResource("7_grain")
+line_count = 4
+nail_inset = 8.0
 
-[node name="HeaderPanel" type="PanelContainer" parent="Content"]
-custom_minimum_size = Vector2(0, 104)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+[node name="Face" type="Panel" parent="Content/Sign" unique_id=544214821]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 11.0
+offset_right = -20.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sign_face")
 
-[node name="HeaderBox" type="VBoxContainer" parent="Content/HeaderPanel"]
-layout_mode = 2
-theme_override_constants/separation = 0
+[node name="LeavesLeft" type="Control" parent="Content/Sign" unique_id=1678724639]
+anchors_preset = 0
+offset_left = -30.0
+offset_top = 30.0
+offset_right = 60.0
+offset_bottom = 110.0
+mouse_filter = 2
+script = ExtResource("5_leaf")
+origin_ratio = Vector2(0.62, 0.5)
+direction_degrees = 160.0
+spread_degrees = 115.0
+leaf_length = 46.0
+leaf_width = 22.0
 
-[node name="TitleLabel" type="Label" parent="Content/HeaderPanel/HeaderBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_font_sizes/font_size = 38
+[node name="LeavesRight" type="Control" parent="Content/Sign" unique_id=1824114669]
+anchors_preset = 0
+offset_left = 748.0
+offset_top = 30.0
+offset_right = 838.0
+offset_bottom = 110.0
+mouse_filter = 2
+script = ExtResource("5_leaf")
+origin_ratio = Vector2(0.38, 0.5)
+direction_degrees = 20.0
+spread_degrees = 115.0
+leaf_length = 46.0
+leaf_width = 22.0
+
+[node name="TitleLabel" type="Label" parent="Content/Sign" unique_id=2078096442]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 10.0
+offset_right = 718.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.168627, 0.384314, 0.137255, 1)
+theme_override_colors/font_shadow_color = Color(0.564706, 0.380392, 0.160784, 0.22)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 36
 text = "Elige tu compañero de aventura"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="Content/HeaderPanel/HeaderBox"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.407843, 0.65098, 0.45098, 1)
+[node name="SubtitleLabel" type="Label" parent="Content/Sign" unique_id=1953629723]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 55.0
+offset_right = 718.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0.341176, 0.215686, 0.0980392, 1)
+theme_override_fonts/font = ExtResource("8_font")
 theme_override_font_sizes/font_size = 18
 text = "Los dos tienen las mismas habilidades. Elige el que más te guste."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Cards" type="HBoxContainer" parent="Content"]
-custom_minimum_size = Vector2(0, 402)
-layout_mode = 2
-theme_override_constants/separation = 26
-alignment = 1
+[node name="Decorations" type="Control" parent="Content/Sign" unique_id=604201451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="BoyCard" type="Button" parent="Content/Cards"]
-custom_minimum_size = Vector2(440, 400)
-layout_mode = 2
+[node name="Apple" type="TextureRect" parent="Content/Sign/Decorations" unique_id=642694928]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 88.0
+offset_bottom = 88.0
+rotation = -0.12
+pivot_offset = Vector2(42, 42)
+mouse_filter = 2
+texture = ExtResource("3_apple")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Strawberry" type="TextureRect" parent="Content/Sign/Decorations" unique_id=109855716]
+layout_mode = 0
+offset_left = 722.0
+offset_top = 4.0
+offset_right = 802.0
+offset_bottom = 88.0
+rotation = 0.16
+pivot_offset = Vector2(40, 42)
+mouse_filter = 2
+texture = ExtResource("4_strawberry")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cards" type="Control" parent="Content" unique_id=621027931]
+anchors_preset = 0
+offset_left = 300.0
+offset_top = 166.0
+offset_right = 980.0
+offset_bottom = 550.0
+mouse_filter = 2
+
+[node name="BoyCard" type="Button" parent="Content/Cards" unique_id=896625630]
+layout_mode = 0
+offset_right = 316.0
+offset_bottom = 384.0
+pivot_offset = Vector2(158, 192)
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_boy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_boy_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_boy_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_boy_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_boy_hover")
-text = ""
 
-[node name="Preview" type="AnimatedSprite2D" parent="Content/Cards/BoyCard"]
-position = Vector2(220, 158)
-scale = Vector2(1.48, 1.48)
-
-[node name="NameLabel" type="Label" parent="Content/Cards/BoyCard"]
+[node name="Inner" type="Panel" parent="Content/Cards/BoyCard" unique_id=1481404044]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 304.0
-offset_right = 402.0
-offset_bottom = 340.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 302.0
+offset_bottom = 370.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_font_sizes/font_size = 27
-text = "Niño"
-horizontal_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_inner_boy")
 
-[node name="SubtitleLabel" type="Label" parent="Content/Cards/BoyCard"]
+[node name="Ground" type="Panel" parent="Content/Cards/BoyCard" unique_id=561698686]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 340.0
-offset_right = 402.0
-offset_bottom = 376.0
+offset_left = 92.0
+offset_top = 252.0
+offset_right = 224.0
+offset_bottom = 270.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.407843, 0.65098, 0.45098, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_ground")
+
+[node name="Preview" type="AnimatedSprite2D" parent="Content/Cards/BoyCard" unique_id=1347963798]
+position = Vector2(158, 143)
+scale = Vector2(1.55, 1.55)
+
+[node name="SubtitlePill" type="Panel" parent="Content/Cards/BoyCard" unique_id=64022747]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 314.0
+offset_right = 282.0
+offset_bottom = 358.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="SubtitleLabel" type="Label" parent="Content/Cards/BoyCard/SubtitlePill" unique_id=2025364767]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.290196, 0.192157, 0.0941176, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 18
 text = "Valiente y curioso"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="SelectedBadge" type="PanelContainer" parent="Content/Cards/BoyCard"]
-visible = false
+[node name="LeavesLeft" type="Control" parent="Content/Cards/BoyCard" unique_id=395405096]
+anchors_preset = 0
+offset_left = 22.0
+offset_top = 262.0
+offset_right = 82.0
+offset_bottom = 312.0
+mouse_filter = 2
+script = ExtResource("5_leaf")
+origin_ratio = Vector2(0.85, 0.6)
+direction_degrees = 195.0
+spread_degrees = 80.0
+leaf_length = 28.0
+leaf_width = 14.0
+
+[node name="LeavesRight" type="Control" parent="Content/Cards/BoyCard" unique_id=1824503790]
+anchors_preset = 0
+offset_left = 234.0
+offset_top = 262.0
+offset_right = 294.0
+offset_bottom = 312.0
+mouse_filter = 2
+script = ExtResource("5_leaf")
+origin_ratio = Vector2(0.15, 0.6)
+direction_degrees = -15.0
+spread_degrees = 80.0
+leaf_length = 28.0
+leaf_width = 14.0
+
+[node name="Plank" type="Panel" parent="Content/Cards/BoyCard" unique_id=875965963]
 layout_mode = 0
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -132.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 54.0
-grow_horizontal = 0
+offset_left = 62.0
+offset_top = 268.0
+offset_right = 254.0
+offset_bottom = 318.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+theme_override_styles/panel = SubResource("StyleBoxFlat_plank")
 
-[node name="BadgeLabel" type="Label" parent="Content/Cards/BoyCard/SelectedBadge"]
-layout_mode = 2
+[node name="Grain" type="Control" parent="Content/Cards/BoyCard/Plank" unique_id=4605135]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("7_grain")
+line_count = 2
+nail_inset = 10.0
+seed_value = 3
+
+[node name="NameLabel" type="Label" parent="Content/Cards/BoyCard/Plank" unique_id=699226811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.215686, 0.47451, 0.160784, 1)
+theme_override_colors/font_outline_color = Color(1, 0.945098, 0.811765, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 32
+text = "Niño"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectedBadge" type="Control" parent="Content/Cards/BoyCard" unique_id=2132778125]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = -34.0
+offset_right = 140.0
+offset_bottom = 24.0
+grow_horizontal = 2
+pivot_offset = Vector2(140, 29)
+mouse_filter = 2
+
+[node name="RaysLeft" type="Control" parent="Content/Cards/BoyCard/SelectedBadge" unique_id=654803750]
+anchors_preset = 0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("6_rays")
+
+[node name="RaysRight" type="Control" parent="Content/Cards/BoyCard/SelectedBadge" unique_id=551056274]
+anchors_preset = 0
+offset_left = 222.0
+offset_top = 2.0
+offset_right = 266.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("6_rays")
+facing_left = false
+
+[node name="Pill" type="PanelContainer" parent="Content/Cards/BoyCard/SelectedBadge" unique_id=429852019]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 6.0
+offset_right = 218.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_boy")
+
+[node name="BadgeLabel" type="Label" parent="Content/Cards/BoyCard/SelectedBadge/Pill" unique_id=11598718]
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0.141176, 0.380392, 0.117647, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 21
 text = "ELEGIDO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="GirlCard" type="Button" parent="Content/Cards"]
-custom_minimum_size = Vector2(440, 400)
-layout_mode = 2
+[node name="GirlCard" type="Button" parent="Content/Cards" unique_id=331021096]
+layout_mode = 0
+offset_left = 364.0
+offset_right = 680.0
+offset_bottom = 384.0
+pivot_offset = Vector2(158, 192)
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_girl")
-theme_override_styles/hover = SubResource("StyleBoxFlat_girl_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_girl_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_girl_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_girl_hover")
-text = ""
 
-[node name="Preview" type="AnimatedSprite2D" parent="Content/Cards/GirlCard"]
-position = Vector2(220, 158)
-scale = Vector2(1.48, 1.48)
-
-[node name="NameLabel" type="Label" parent="Content/Cards/GirlCard"]
+[node name="Inner" type="Panel" parent="Content/Cards/GirlCard" unique_id=101944671]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 304.0
-offset_right = 402.0
-offset_bottom = 340.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 302.0
+offset_bottom = 370.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_font_sizes/font_size = 27
-text = "Niña"
-horizontal_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_inner_girl")
 
-[node name="SubtitleLabel" type="Label" parent="Content/Cards/GirlCard"]
+[node name="Ground" type="Panel" parent="Content/Cards/GirlCard" unique_id=528801449]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 340.0
-offset_right = 402.0
-offset_bottom = 376.0
+offset_left = 92.0
+offset_top = 252.0
+offset_right = 224.0
+offset_bottom = 270.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.952941, 0.560784, 0.65098, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_styles/panel = SubResource("StyleBoxFlat_ground")
+
+[node name="Preview" type="AnimatedSprite2D" parent="Content/Cards/GirlCard" unique_id=1343633946]
+position = Vector2(158, 143)
+scale = Vector2(1.55, 1.55)
+
+[node name="SubtitlePill" type="Panel" parent="Content/Cards/GirlCard" unique_id=363429742]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 314.0
+offset_right = 282.0
+offset_bottom = 358.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="SubtitleLabel" type="Label" parent="Content/Cards/GirlCard/SubtitlePill" unique_id=1882079748]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 8.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.290196, 0.192157, 0.0941176, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 18
 text = "Alegre y aventurera"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="SelectedBadge" type="PanelContainer" parent="Content/Cards/GirlCard"]
-visible = false
+[node name="LeavesLeft" type="Control" parent="Content/Cards/GirlCard" unique_id=1973085555]
+anchors_preset = 0
+offset_left = 22.0
+offset_top = 262.0
+offset_right = 82.0
+offset_bottom = 312.0
+mouse_filter = 2
+script = ExtResource("5_leaf")
+origin_ratio = Vector2(0.85, 0.6)
+direction_degrees = 195.0
+spread_degrees = 80.0
+leaf_length = 28.0
+leaf_width = 14.0
+
+[node name="LeavesRight" type="Control" parent="Content/Cards/GirlCard" unique_id=1569729567]
+anchors_preset = 0
+offset_left = 234.0
+offset_top = 262.0
+offset_right = 294.0
+offset_bottom = 312.0
+mouse_filter = 2
+script = ExtResource("5_leaf")
+origin_ratio = Vector2(0.15, 0.6)
+direction_degrees = -15.0
+spread_degrees = 80.0
+leaf_length = 28.0
+leaf_width = 14.0
+
+[node name="Plank" type="Panel" parent="Content/Cards/GirlCard" unique_id=524085574]
 layout_mode = 0
-anchor_left = 1.0
+offset_left = 62.0
+offset_top = 268.0
+offset_right = 254.0
+offset_bottom = 318.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_plank")
+
+[node name="Grain" type="Control" parent="Content/Cards/GirlCard/Plank" unique_id=1376353981]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -132.0
-offset_top = 16.0
-offset_right = -16.0
-offset_bottom = 54.0
-grow_horizontal = 0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge")
+script = ExtResource("7_grain")
+line_count = 2
+nail_inset = 10.0
+seed_value = 11
 
-[node name="BadgeLabel" type="Label" parent="Content/Cards/GirlCard/SelectedBadge"]
-layout_mode = 2
+[node name="NameLabel" type="Label" parent="Content/Cards/GirlCard/Plank" unique_id=486420597]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.784314, 0.196078, 0.301961, 1)
+theme_override_colors/font_outline_color = Color(1, 0.945098, 0.811765, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 32
+text = "Niña"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectedBadge" type="Control" parent="Content/Cards/GirlCard" unique_id=1955242573]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = -34.0
+offset_right = 140.0
+offset_bottom = 24.0
+grow_horizontal = 2
+pivot_offset = Vector2(140, 29)
 mouse_filter = 2
+
+[node name="RaysLeft" type="Control" parent="Content/Cards/GirlCard/SelectedBadge" unique_id=250287158]
+anchors_preset = 0
+offset_left = 14.0
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("6_rays")
+
+[node name="RaysRight" type="Control" parent="Content/Cards/GirlCard/SelectedBadge" unique_id=1855902740]
+anchors_preset = 0
+offset_left = 222.0
+offset_top = 2.0
+offset_right = 266.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("6_rays")
+facing_left = false
+
+[node name="Pill" type="PanelContainer" parent="Content/Cards/GirlCard/SelectedBadge" unique_id=674822130]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 6.0
+offset_right = 218.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_badge_girl")
+
+[node name="BadgeLabel" type="Label" parent="Content/Cards/GirlCard/SelectedBadge/Pill" unique_id=603697808]
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "ELEGIDO"
+theme_override_colors/font_outline_color = Color(0.592157, 0.180392, 0.282353, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 21
+text = "ELEGIDA"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ConfirmationLabel" type="Label" parent="Content"]
-custom_minimum_size = Vector2(0, 34)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_font_sizes/font_size = 18
-text = "Elige un personaje para comenzar."
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Actions" type="Control" parent="Content" unique_id=1352324276]
+anchors_preset = 0
+offset_left = 400.0
+offset_top = 572.0
+offset_right = 880.0
+offset_bottom = 698.0
+mouse_filter = 2
 
-[node name="ContinueButton" type="Button" parent="Content"]
-custom_minimum_size = Vector2(380, 58)
-layout_mode = 2
-size_flags_horizontal = 4
+[node name="RaysLeft" type="Control" parent="Content/Actions" unique_id=4714676]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 56.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("6_rays")
+
+[node name="RaysRight" type="Control" parent="Content/Actions" unique_id=1737380880]
+anchors_preset = 0
+offset_left = 424.0
+offset_top = 4.0
+offset_right = 474.0
+offset_bottom = 64.0
+mouse_filter = 2
+script = ExtResource("6_rays")
+facing_left = false
+
+[node name="ContinueButton" type="Button" parent="Content/Actions" unique_id=1528559798]
+layout_mode = 0
+offset_left = 62.0
+offset_right = 418.0
+offset_bottom = 68.0
+pivot_offset = Vector2(178, 34)
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.945098, 0.901961, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_disabled_color = Color(0.8, 0.85, 0.8, 1)
-theme_override_font_sizes/font_size = 21
+theme_override_colors/font_disabled_color = Color(1, 0.968627, 0.94902, 1)
+theme_override_colors/font_outline_color = Color(0.623529, 0.164706, 0.0705882, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("StyleBoxFlat_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_primary_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_primary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_primary_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_primary_disabled")
 theme_override_styles/focus = SubResource("StyleBoxFlat_primary_hover")
 text = "Comenzar aventura"
 
-[node name="CancelButton" type="Button" parent="Content"]
+[node name="Gloss" type="Panel" parent="Content/Actions/ContinueButton" unique_id=1320090236]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 22.0
+offset_top = 7.0
+offset_right = -22.0
+offset_bottom = 24.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gloss")
+
+[node name="CancelButton" type="Button" parent="Content/Actions" unique_id=618047474]
 visible = false
-custom_minimum_size = Vector2(260, 46)
-layout_mode = 2
-size_flags_horizontal = 4
+layout_mode = 0
+offset_left = 116.0
+offset_top = 80.0
+offset_right = 364.0
+offset_bottom = 126.0
+pivot_offset = Vector2(124, 23)
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_colors/font_hover_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_colors/font_pressed_color = Color(0.184314, 0.376471, 0.25098, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.239216, 0.333333, 0.137255, 1)
+theme_override_colors/font_focus_color = Color(0.239216, 0.333333, 0.137255, 1)
+theme_override_colors/font_pressed_color = Color(0.239216, 0.333333, 0.137255, 1)
+theme_override_colors/font_hover_color = Color(0.239216, 0.333333, 0.137255, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_quiet")
-theme_override_styles/hover = SubResource("StyleBoxFlat_quiet")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_quiet")
-theme_override_styles/focus = SubResource("StyleBoxFlat_quiet")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_quiet_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_quiet_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_quiet_hover")
 text = "Cancelar y volver"

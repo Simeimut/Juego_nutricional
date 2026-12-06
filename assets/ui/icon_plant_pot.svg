@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8823a"/><stop offset="0.45" stop-color="#f7a24f"/><stop offset="1" stop-color="#d96a26"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb866"/><stop offset="1" stop-color="#e57d33"/>
+    </linearGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9ee05a"/><stop offset="1" stop-color="#3f9a2c"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8e866"/><stop offset="1" stop-color="#46a232"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 92 C79 74 78 62 80 48" stroke="#3a7d24" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M79 70 C60 74 38 64 34 40 C58 36 76 48 79 70 Z" fill="url(#leafA)" stroke="#2f6b22" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 43 C56 48 68 58 77 68" stroke="#2f6b22" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M81 60 C98 64 122 54 126 28 C102 24 84 38 81 60 Z" fill="url(#leafB)" stroke="#2f6b22" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 31 C104 36 92 46 83 58" stroke="#2f6b22" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M80 50 C72 40 72 26 80 16 C88 26 88 40 80 50 Z" fill="url(#leafA)" stroke="#2f6b22" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 100 L118 100 L108 146 C106 152 100 154 94 154 L66 154 C60 154 54 152 52 146 Z" fill="url(#pot)" stroke="#9c4a17" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M60 106 L66 148" stroke="#ffd49a" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+  <rect x="34" y="86" width="92" height="20" rx="8" fill="url(#rim)" stroke="#9c4a17" stroke-width="3.5"/>
+  <rect x="42" y="90" width="40" height="5" rx="2.5" fill="#ffe0b0" opacity="0.7"/>
+  <ellipse cx="80" cy="89" rx="38" ry="3.5" fill="#6b3d1c" opacity="0.55"/>
+</svg>
