@@ -89,32 +89,44 @@ func _layout_responsive() -> void:
 func _refresh() -> void:
 	if coin_label == null:
 		return
+
 	coin_label.text = str(GameState.coin_count())
 	harvest_label.text = "Cosechados: %d" % GameState.harvest_count()
+
 	var actionable := _actionable_plot_counts()
+
 	if not _selected_tool.is_empty() and int(actionable.get(_selected_tool, 0)) == 0:
 		_selected_tool = ""
 		tool_requested.emit("")
+
 	for tool_id in TOOL_ORDER:
 		var button := _tool_buttons.get(tool_id) as Button
 		if button == null:
 			continue
+
 		button.disabled = int(actionable.get(tool_id, 0)) == 0
 		button.tooltip_text = (
 			"No hay parcelas disponibles para esta herramienta."
 			if button.disabled
-			else "%s: %d parcela(s) disponible(s)" % [String(TOOL_INFO[tool_id]["label"]), int(actionable[tool_id])]
+			else "%s: %d parcela(s) disponible(s)" % [
+				String(TOOL_INFO[tool_id]["label"]),
+				int(actionable[tool_id])
+			]
 		)
+
+	# Actualizar cantidades de ingredientes.
 	for crop_id in _slot_icons:
 		var count := GameState.ingredient_count(String(crop_id))
 		var icon := _slot_icons[crop_id] as TextureRect
 		var count_label := _slot_counts[crop_id] as Label
+
 		if icon != null:
 			icon.modulate = Color.WHITE if count > 0 else Color(1.0, 1.0, 1.0, 0.30)
+
 		if count_label != null:
 			count_label.text = str(count) if count > 0 else ""
-	_refresh_task()
 
+	_refresh_task()
 
 func _actionable_plot_counts() -> Dictionary:
 	var counts := {"shovel": 0, "seeds": 0, "watering_can": 0}

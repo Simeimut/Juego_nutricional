@@ -118,15 +118,24 @@ func _bump() -> void:
 	_bump_tween.tween_property(plot_sprite, "scale", PLOT_SCALE, 0.16)
 
 
+
 func _harvest(plot: Dictionary) -> void:
 	plot["state"] = "empty"
 	plot["seed"] = ""
 	plot["water"] = 0
 	plot["harvests"] = int(plot.get("harvests", 0)) + 1
+
 	GameState.set_plot(plot_index, plot)
+
+	# Agregar una unidad del cultivo cosechado al inventario.
+	GameState.add_ingredient(crop_id, 1)
+
+	# Recompensa por cosechar.
 	GameState.add_coins(HARVEST_COINS)
+
 	AudioManager.play_success()
 	harvested.emit(crop_name, crop_id)
+
 
 
 func _refresh() -> void:
