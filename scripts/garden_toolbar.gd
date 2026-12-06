@@ -28,11 +28,24 @@ const CROP_NAMES := {
 	"avena": "Avena"
 }
 
+# Paleta del Nivel 1.
+const COLOR_CREAM := Color("#fff9eb")
+const COLOR_CREAM_LIGHT := Color("#FFFDF5")
+const COLOR_BROWN := Color("#bd986b")
+const COLOR_GREEN := Color("#4A7C3A")
+const COLOR_GREEN_SOFT := Color("#83B96C")
+
+# Medidas de la barra inferior.
+const BAR_HEIGHT := 118.0
+const BAR_BOTTOM_GAP := 8.0
+const COMPACT_WIDTH := 1200.0
+
 @onready var coin_label: Label = $Root/BottomBar/Columns/Status/CoinsPanel/CoinsRow/CoinLabel
 @onready var task_label: Label = $Root/BottomBar/Columns/Status/TaskPanel/TaskRows/TaskLabel
 @onready var task_progress: Label = $Root/BottomBar/Columns/Status/TaskPanel/TaskRows/TaskHeader/TaskProgress
+@onready var task_bar: ProgressBar = $Root/BottomBar/Columns/Status/TaskPanel/TaskRows/TaskProgressBar
 @onready var tool_buttons: HBoxContainer = $Root/BottomBar/Columns/ToolsPanel/ToolsRows/ToolButtons
-@onready var harvest_label: Label = $Root/BottomBar/Columns/BasketPanel/BasketRows/BasketHeader/HarvestLabel
+@onready var harvest_label: Label = $Root/BottomBar/Columns/BasketPanel/BasketRows/BasketHeader/HarvestPill/HarvestLabel
 @onready var crop_grid: GridContainer = $Root/BottomBar/Columns/BasketPanel/BasketRows/CropGrid
 @onready var root_control: Control = $Root
 @onready var bottom_bar: PanelContainer = $Root/BottomBar
@@ -42,11 +55,17 @@ const CROP_NAMES := {
 
 var _selected_tool := ""
 var _tool_buttons: Dictionary = {}
+var _slot_panels: Dictionary = {}
 var _slot_icons: Dictionary = {}
+var _slot_badges: Dictionary = {}
 var _slot_counts: Dictionary = {}
+var _slot_style_empty: StyleBoxFlat
+var _slot_style_owned: StyleBoxFlat
+var _bold_font: Font = null
 
 
 func _ready() -> void:
+	_bold_font = _make_bold_font()
 	_build_tool_buttons()
 	_build_crop_slots()
 	GameState.progress_changed.connect(_refresh)
@@ -68,22 +87,42 @@ func set_selected_tool(tool_id: String) -> void:
 			button.set_pressed_no_signal(String(id) == tool_id)
 
 
+func _make_bold_font() -> Font:
+	var base: Font = bottom_bar.get_theme_default_font()
+	if base == null:
+		return null
+	var variation := FontVariation.new()
+	variation.base_font = base
+	variation.variation_embolden = 0.7
+	return variation
+
+
 func _layout_responsive() -> void:
 	var viewport_size := root_control.size
 	if viewport_size.x <= 0.0:
 		return
-	var compact := viewport_size.x < 1120.0
+	var compact := viewport_size.x < COMPACT_WIDTH
 	bottom_bar.offset_left = 14.0 if compact else 18.0
 	bottom_bar.offset_right = -14.0 if compact else -18.0
-	bottom_bar.offset_top = -158.0 if viewport_size.y < 680.0 else -154.0
-	bottom_bar.offset_bottom = -12.0
-	status_panel.custom_minimum_size.x = 246.0 if compact else 326.0
-	tools_panel.custom_minimum_size.x = 302.0 if compact else 374.0
-	basket_panel.custom_minimum_size.x = 274.0
-	tool_buttons.add_theme_constant_override("separation", 4 if compact else 7)
+	bottom_bar.offset_top = -(BAR_HEIGHT + BAR_BOTTOM_GAP)
+	bottom_bar.offset_bottom = -BAR_BOTTOM_GAP
+
+	# Las tres tarjetas comparten la misma altura (la da el HBox "Columns").
+	# El panel de objetos absorbe el ancho sobrante (SIZE_EXPAND_FILL en el .tscn).
+	status_panel.custom_minimum_size.x = 250.0 if compact else 330.0
+	tools_panel.custom_minimum_size.x = 340.0 if compact else 400.0
+	basket_panel.custom_minimum_size.x = 340.0
+
+	tool_buttons.add_theme_constant_override("separation", 8 if compact else 12)
+	crop_grid.add_theme_constant_override("h_separation", 6)
+	crop_grid.add_theme_constant_override("v_separation", 4)
 	for button in tool_buttons.get_children():
 		if button is Button:
-			(button as Button).custom_minimum_size = Vector2(90.0, 50.0) if compact else Vector2(104.0, 54.0)
+			(button as Button).custom_minimum_size = (
+				Vector2(96.0, 50.0)
+				if compact
+				else Vector2(112.0, 50.0)
+			)
 
 
 func _refresh() -> void:
@@ -119,12 +158,27 @@ func _refresh() -> void:
 		var count := GameState.ingredient_count(String(crop_id))
 		var icon := _slot_icons[crop_id] as TextureRect
 		var count_label := _slot_counts[crop_id] as Label
+		var badge := _slot_badges[crop_id] as PanelContainer
+		var slot := _slot_panels[crop_id] as PanelContainer
 
 		if icon != null:
 			icon.modulate = Color.WHITE if count > 0 else Color(1.0, 1.0, 1.0, 0.30)
 
 		if count_label != null:
-			count_label.text = str(count) if count > 0 else ""
+			count_label.text = str(count) if count < 100 else "99+"
+
+		if badge != null:
+			badge.visible = count > 0
+
+		if slot != null:
+			slot.add_theme_stylebox_override(
+				"panel",
+				_slot_style_owned if count > 0 else _slot_style_empty
+			)
+			slot.tooltip_text = "%s: %d" % [
+				String(CROP_NAMES.get(crop_id, crop_id)),
+				count
+			]
 
 	_refresh_task()
 
@@ -157,6 +211,8 @@ func _refresh_task() -> void:
 				else:
 					growing += 1
 	task_progress.text = "%d/%d listos" % [ready, GameState.GARDEN_PLOTS]
+	task_bar.max_value = float(GameState.GARDEN_PLOTS)
+	task_bar.value = float(ready)
 	if ready > 0:
 		task_label.text = "¡Hay %d cultivo%s listo%s! Tócalo%s para cosechar y ganar monedas." % [
 			ready,
@@ -179,35 +235,54 @@ func _refresh_task() -> void:
 func _build_tool_buttons() -> void:
 	for child in tool_buttons.get_children():
 		child.queue_free()
-	var normal := _button_style(Color("#FFFDF7"), Color("#E3CBA2"))
-	var hover := _button_style(Color("#FFF2CA"), Color("#E6B65A"))
-	var pressed := _button_style(Color("#F7DD9D"), Color("#D79A38"))
-	var disabled := _button_style(Color("#EEE9DF"), Color("#D4C9B8"))
+	_tool_buttons.clear()
+
+	var normal := _button_style(COLOR_CREAM_LIGHT, Color("#D9BC8C"))
+	var hover := _button_style(Color("#FFF0C7"), Color("#E8B75D"))
+	# Seleccionada: verde del Nivel 1, bien evidente.
+	var pressed := _button_style(Color("#DDF0C9"), COLOR_GREEN)
+	var disabled := _button_style(Color("#EAE6DC"), Color("#D4CBB9"))
+
 	for tool_id in TOOL_ORDER:
 		var info: Dictionary = TOOL_INFO[tool_id]
 		var button := Button.new()
+
 		button.name = "Tool_" + String(tool_id)
-		button.custom_minimum_size = Vector2(104.0, 54.0)
+		button.custom_minimum_size = Vector2(112.0, 50.0)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		button.toggle_mode = true
 		button.text = String(info["label"])
 		button.icon = ArtAssets.garden_texture(String(info["asset"]))
 		button.expand_icon = true
-		button.add_theme_constant_override("icon_max_width", 34)
+
+		# Ícono arriba, texto abajo: nunca se encima.
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		button.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.add_theme_constant_override("icon_max_width", 28)
+		button.add_theme_constant_override("h_separation", 0)
 		button.add_theme_font_size_override("font_size", 13)
-		button.add_theme_color_override("font_color", Color("#3D4D35"))
-		button.add_theme_color_override("font_hover_color", Color("#2E3C29"))
-		button.add_theme_color_override("font_pressed_color", Color("#2E3C29"))
+
+		button.add_theme_color_override("font_color", Color("#40533A"))
+		button.add_theme_color_override("font_hover_color", Color("#34482F"))
+		button.add_theme_color_override("font_pressed_color", Color("#2F4A2A"))
+		button.add_theme_color_override("font_hover_pressed_color", Color("#2F4A2A"))
+		button.add_theme_color_override("font_disabled_color", Color("#999184"))
+		button.add_theme_color_override("icon_disabled_color", Color(1.0, 1.0, 1.0, 0.45))
+
 		button.add_theme_stylebox_override("normal", normal)
 		button.add_theme_stylebox_override("hover", hover)
 		button.add_theme_stylebox_override("pressed", pressed)
+		button.add_theme_stylebox_override("hover_pressed", pressed)
 		button.add_theme_stylebox_override("disabled", disabled)
 		button.add_theme_stylebox_override("focus", normal)
-		button.add_theme_color_override("font_disabled_color", Color("#8F877C"))
+
 		button.pressed.connect(_on_tool_pressed.bind(String(tool_id)))
+
 		tool_buttons.add_child(button)
 		_tool_buttons[String(tool_id)] = button
 
@@ -215,74 +290,118 @@ func _build_tool_buttons() -> void:
 func _build_crop_slots() -> void:
 	for child in crop_grid.get_children():
 		child.queue_free()
+	_slot_panels.clear()
+	_slot_icons.clear()
+	_slot_badges.clear()
+	_slot_counts.clear()
+
+	_slot_style_empty = _slot_style(COLOR_CREAM, COLOR_BROWN)
+	_slot_style_owned = _slot_style(COLOR_CREAM_LIGHT, COLOR_GREEN_SOFT)
+
+	var badge_style := StyleBoxFlat.new()
+	badge_style.bg_color = COLOR_GREEN
+	badge_style.set_border_width_all(1)
+	badge_style.border_color = COLOR_CREAM
+	badge_style.set_corner_radius_all(8)
+	badge_style.content_margin_left = 5.0
+	badge_style.content_margin_right = 5.0
+	badge_style.content_margin_top = 0.0
+	badge_style.content_margin_bottom = 1.0
+
 	for crop_id in CROP_ORDER:
 		var slot := PanelContainer.new()
 		slot.name = "Crop_" + String(crop_id)
-		slot.custom_minimum_size = Vector2(36.0, 36.0)
-		slot.clip_contents = true
+		slot.custom_minimum_size = Vector2(44.0, 34.0)
+		slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		slot.tooltip_text = String(CROP_NAMES.get(crop_id, crop_id))
 		slot.mouse_filter = Control.MOUSE_FILTER_PASS
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#fff9eb")
-		style.set_border_width_all(2)
-		style.border_color = Color("#bd986b")
-		style.set_corner_radius_all(8)
-		slot.add_theme_stylebox_override("panel", style)
-		var margin := MarginContainer.new()
-		margin.add_theme_constant_override("margin_left", 4)
-		margin.add_theme_constant_override("margin_top", 4)
-		margin.add_theme_constant_override("margin_right", 4)
-		margin.add_theme_constant_override("margin_bottom", 4)
-		margin.clip_contents = true
-		margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		slot.add_child(margin)
+		slot.add_theme_stylebox_override("panel", _slot_style_empty)
+
 		var content := Control.new()
-		content.set_anchors_preset(Control.PRESET_FULL_RECT)
-		content.clip_contents = true
 		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		margin.add_child(content)
+		slot.add_child(content)
+
+		# Ícono de 26x26 centrado.
+		var center := CenterContainer.new()
+		center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		content.add_child(center)
+		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
 		var icon := TextureRect.new()
 		icon.texture = ArtAssets.food_texture(String(crop_id))
-		icon.set_anchors_preset(Control.PRESET_FULL_RECT)
-		icon.custom_minimum_size = Vector2(24.0, 24.0)
+		icon.custom_minimum_size = Vector2(26.0, 26.0)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		content.add_child(icon)
+		center.add_child(icon)
+
+		# Pastilla con la cantidad, esquina inferior derecha.
+		var badge := PanelContainer.new()
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.add_theme_stylebox_override("panel", badge_style)
+		badge.visible = false
+		content.add_child(badge)
+		badge.anchor_left = 1.0
+		badge.anchor_top = 1.0
+		badge.anchor_right = 1.0
+		badge.anchor_bottom = 1.0
+		badge.offset_left = 3.0
+		badge.offset_top = 3.0
+		badge.offset_right = 3.0
+		badge.offset_bottom = 3.0
+		badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		badge.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
 		var count_label := Label.new()
-		count_label.anchor_left = 0.45
-		count_label.anchor_top = 0.45
-		count_label.anchor_right = 1.0
-		count_label.anchor_bottom = 1.0
-		count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		count_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		count_label.add_theme_color_override("font_color", Color("#4c3525"))
-		count_label.add_theme_color_override("font_outline_color", Color("#fff9eb"))
-		count_label.add_theme_constant_override("outline_size", 3)
-		count_label.add_theme_font_size_override("font_size", 9)
+		count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		count_label.add_theme_color_override("font_color", COLOR_CREAM_LIGHT)
+		count_label.add_theme_font_size_override("font_size", 10)
+		if _bold_font != null:
+			count_label.add_theme_font_override("font", _bold_font)
 		count_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		content.add_child(count_label)
+		badge.add_child(count_label)
+
 		crop_grid.add_child(slot)
+		_slot_panels[String(crop_id)] = slot
 		_slot_icons[String(crop_id)] = icon
+		_slot_badges[String(crop_id)] = badge
 		_slot_counts[String(crop_id)] = count_label
+
+
+func _slot_style(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.set_border_width_all(2)
+	style.border_color = border
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 3.0
+	style.content_margin_top = 3.0
+	style.content_margin_right = 3.0
+	style.content_margin_bottom = 3.0
+	return style
 
 
 func _button_style(fill: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
+
 	style.bg_color = fill
-	style.border_width_left = 2
-	style.border_width_top = 2
-	style.border_width_right = 2
-	style.border_width_bottom = 2
+
+	style.set_border_width_all(2)
 	style.border_color = border
-	style.corner_radius_top_left = 14
-	style.corner_radius_top_right = 14
-	style.corner_radius_bottom_right = 14
-	style.corner_radius_bottom_left = 14
-	style.content_margin_left = 8.0
-	style.content_margin_top = 5.0
-	style.content_margin_right = 8.0
-	style.content_margin_bottom = 5.0
+
+	style.set_corner_radius_all(14)
+
+	style.content_margin_left = 4.0
+	style.content_margin_top = 3.0
+	style.content_margin_right = 4.0
+	style.content_margin_bottom = 3.0
+
+	style.shadow_color = Color(0.30, 0.24, 0.15, 0.12)
+	style.shadow_size = 3
+	style.shadow_offset = Vector2(0, 2)
+
 	return style
 
 

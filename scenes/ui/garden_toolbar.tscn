@@ -1,32 +1,32 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/garden_toolbar.gd" id="1_toolbar"]
 [ext_resource type="Texture2D" path="res://assets/garden/coin.svg" id="2_coin"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 0.976471, 0.917647, 0.98)
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.976471, 0.921569, 0.98)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.909804, 0.764706, 0.458824, 1)
+border_color = Color(0.741176, 0.596078, 0.419608, 1)
 corner_radius_top_left = 24
 corner_radius_top_right = 24
 corner_radius_bottom_right = 24
 corner_radius_bottom_left = 24
-shadow_color = Color(0.176471, 0.247059, 0.152941, 0.20)
+shadow_color = Color(0.176471, 0.247059, 0.152941, 0.2)
 shadow_size = 10
 shadow_offset = Vector2(0, 5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_coins"]
 content_margin_left = 12.0
-content_margin_top = 5.0
+content_margin_top = 3.0
 content_margin_right = 12.0
-content_margin_bottom = 5.0
+content_margin_bottom = 3.0
 bg_color = Color(1, 0.945098, 0.701961, 1)
 border_width_left = 2
 border_width_top = 2
@@ -39,52 +39,82 @@ corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_task"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
 bg_color = Color(0.913725, 0.960784, 0.898039, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.639216, 0.811765, 0.596078, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tools"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
 bg_color = Color(0.996078, 0.945098, 0.878431, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.901961, 0.760784, 0.576471, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_basket"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
 bg_color = Color(0.996078, 0.937255, 0.952941, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.921569, 0.705882, 0.780392, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pill"]
+content_margin_left = 9.0
+content_margin_top = 1.0
+content_margin_right = 9.0
+content_margin_bottom = 1.0
+bg_color = Color(0.894118, 0.94902, 0.847059, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.639216, 0.811765, 0.596078, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_bg"]
+bg_color = Color(0.839216, 0.909804, 0.8, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_progress_fill"]
+bg_color = Color(0.290196, 0.486275, 0.227451, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="GardenToolbar" type="CanvasLayer"]
 layer = 22
@@ -106,9 +136,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 18.0
-offset_top = -154.0
+offset_top = -126.0
 offset_right = -18.0
-offset_bottom = -14.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 0
@@ -119,12 +149,12 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Status" type="VBoxContainer" parent="Root/BottomBar/Columns"]
-custom_minimum_size = Vector2(326, 0)
+custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
 theme_override_constants/separation = 5
 
 [node name="CoinsPanel" type="PanelContainer" parent="Root/BottomBar/Columns/Status"]
-custom_minimum_size = Vector2(0, 38)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_coins")
@@ -135,7 +165,7 @@ theme_override_constants/separation = 8
 alignment = 1
 
 [node name="CoinIcon" type="TextureRect" parent="Root/BottomBar/Columns/Status/CoinsPanel/CoinsRow"]
-custom_minimum_size = Vector2(28, 28)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 texture = ExtResource("2_coin")
 expand_mode = 1
@@ -145,7 +175,7 @@ mouse_filter = 2
 [node name="CoinLabel" type="Label" parent="Root/BottomBar/Columns/Status/CoinsPanel/CoinsRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.352941, 0.25098, 0.101961, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 text = "0"
 vertical_alignment = 1
 
@@ -183,6 +213,16 @@ theme_override_font_sizes/font_size = 11
 text = "0/12 listos"
 horizontal_alignment = 2
 
+[node name="TaskProgressBar" type="ProgressBar" parent="Root/BottomBar/Columns/Status/TaskPanel/TaskRows"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_progress_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_progress_fill")
+max_value = 12.0
+show_percentage = false
+
 [node name="TaskLabel" type="Label" parent="Root/BottomBar/Columns/Status/TaskPanel/TaskRows"]
 layout_mode = 2
 size_flags_vertical = 3
@@ -193,7 +233,7 @@ autowrap_mode = 2
 vertical_alignment = 1
 
 [node name="ToolsPanel" type="PanelContainer" parent="Root/BottomBar/Columns"]
-custom_minimum_size = Vector2(374, 0)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tools")
@@ -211,16 +251,19 @@ text = "HERRAMIENTAS"
 [node name="ToolButtons" type="HBoxContainer" parent="Root/BottomBar/Columns/ToolsPanel/ToolsRows"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 7
+theme_override_constants/separation = 12
 
 [node name="ToolsHint" type="Label" parent="Root/BottomBar/Columns/ToolsPanel/ToolsRows"]
+custom_minimum_size = Vector2(0, 16)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.541176, 0.431373, 0.321569, 1)
 theme_override_font_sizes/font_size = 10
 text = "Elige una herramienta y toca una parcela"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BasketPanel" type="PanelContainer" parent="Root/BottomBar/Columns"]
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -232,26 +275,35 @@ theme_override_constants/separation = 3
 
 [node name="BasketHeader" type="HBoxContainer" parent="Root/BottomBar/Columns/BasketPanel/BasketRows"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="BasketTitle" type="Label" parent="Root/BottomBar/Columns/BasketPanel/BasketRows/BasketHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.588235, 0.337255, 0.435294, 1)
 theme_override_font_sizes/font_size = 11
 text = "OBJETOS DEL HUERTO"
 
-[node name="HarvestLabel" type="Label" parent="Root/BottomBar/Columns/BasketPanel/BasketRows/BasketHeader"]
+[node name="HarvestPill" type="PanelContainer" parent="Root/BottomBar/Columns/BasketPanel/BasketRows/BasketHeader"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.447059, 0.309804, 0.364706, 1)
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="HarvestLabel" type="Label" parent="Root/BottomBar/Columns/BasketPanel/BasketRows/BasketHeader/HarvestPill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.247059, 0.419608, 0.196078, 1)
 theme_override_font_sizes/font_size = 11
 text = "Cosechados: 0"
-horizontal_alignment = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CropGrid" type="GridContainer" parent="Root/BottomBar/Columns/BasketPanel/BasketRows"]
+custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
-custom_minimum_size = Vector2(0, 78)
+size_flags_horizontal = 3
 size_flags_vertical = 0
-clip_contents = true
 theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+theme_override_constants/v_separation = 4
 columns = 6
